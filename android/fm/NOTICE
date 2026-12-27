@@ -1,0 +1,32 @@
+PetronusOperationalCentre file manager module (:fm)
+
+This module contains code ported from FileExplorer by SysAdminDoc
+  https://github.com/SysAdminDoc/FileExplorer (commit 6492cdc)
+  MIT License, Copyright (c) 2025 SysAdminDoc
+  The full text is in LICENSE-FileExplorer-MIT.txt in this directory.
+
+The original FileExplorer code remains under the MIT License. Changes made by the
+PetronusOperationalCentre project and its own files are covered by the PolyForm
+Noncommercial License 1.0.0 in the repository root.
+
+Ported Kotlin files keep the com.explorer.fileexplorer package names and the
+upstream MIT notice. The headers identify the licence for changes made here.
+
+File manager changes
+
+  - .MCC-Trash keeps files for the selected period (21 days by default).
+    purgeExpired removes expired items. Empty Trash and Delete Forever are unavailable.
+  - The port removes the Hilt dependency.
+  - Only local files are supported. SMB, FTP, cloud, root, archive and media viewers are excluded.
+
+Original PetronusOperationalCentre files under PolyForm Noncommercial 1.0.0
+
+  - src/main/java/mcc/fm/FileOps.kt
+  - src/main/java/mcc/fm/TrashPeriodSource.kt
+  - src/test/java/mcc/fm/FileOpsTest.kt
+  - src/test/java/com/explorer/fileexplorer/core/storage/FileOperationStagingForbiddenRootTest.kt
+
+The last test uses the upstream package name to exercise file recovery. It was
+written for PetronusOperationalCentre.
+
+In the app the attribution and the full MIT text are shown at About / Licences.

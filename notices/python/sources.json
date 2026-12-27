@@ -1,0 +1,84 @@
+{
+  "schema": "python-runtime-upstream-v1",
+  "files": {
+    "cpython-3.12.7/LICENSE": {
+      "url": "https://github.com/python/cpython/blob/v3.12.7/LICENSE",
+      "path": "LICENSE",
+      "tag": "v3.12.7",
+      "git_blob": "f26bcf4d2de6eb136e31006ca3ab447d5e488adf",
+      "sha256": "3b2f81fe21d181c499c59a256c8e1968455d6689d269aa85373bfb6af41da3bf",
+      "bytes": 13936
+    },
+    "cpython-3.12.7/Doc-license.rst.txt": {
+      "url": "https://github.com/python/cpython/blob/v3.12.7/Doc/license.rst",
+      "path": "Doc/license.rst",
+      "tag": "v3.12.7",
+      "git_blob": "21dbd8ebf4338832fbcb807a499915fa9ffbf1cf",
+      "sha256": "bad93f2d7f71f6729b12cf0080951ace371acaf5e3fd6835118d53cd4bfd9120",
+      "bytes": 53905
+    },
+    "openssl-1.1.1w/LICENSE": {
+      "url": "https://github.com/openssl/openssl/blob/OpenSSL_1_1_1w/LICENSE",
+      "path": "LICENSE",
+      "tag": "OpenSSL_1_1_1w",
+      "git_blob": "9601ab43575f9719ca6d2731580ec31ca5dfb0e7",
+      "sha256": "c32913b33252e71190af2066f08115c69bc9fddadf3bf29296e20c835389841c",
+      "bytes": 6121
+    },
+    "bzip2-1.0.6/LICENSE": {
+      "url": "https://github.com/python/cpython-source-deps/blob/bzip2-1.0.6/LICENSE",
+      "path": "LICENSE",
+      "tag": "bzip2-1.0.6",
+      "git_blob": "cc614178cf79580e04671c4d6acfbe95028b1842",
+      "sha256": "4919cfb14a73cd64fcef67b107613970cf1659a09aa675dba31314f373bc7204",
+      "bytes": 1901
+    }
+  },
+  "version_sources": {
+    "python": {
+      "file": "pyodide-lock.json",
+      "field": "info.python",
+      "version": "3.12.7"
+    },
+    "openssl": {
+      "file": "openssl-1.1.1w.zip",
+      "version": "1.1.1w",
+      "sha256": "20b92cd9b9adb1a739af9f93772b60c084203aacf63ae1b2353951bd80c97f08",
+      "members": [
+        {
+          "file": "libcrypto.so",
+          "bytes": 1633867,
+          "sha256": "3bd26190fb61af9c58a439017f72edcd2041debfe468bc1f718be65829459070",
+          "marker": "OpenSSL 1.1.1w  11 Sep 2023",
+          "offset": 1357499
+        },
+        {
+          "file": "libssl.so",
+          "bytes": 391836,
+          "sha256": "63079e4fd388460776ce64e714ebe33f5ec9d384f3d25697833ee5a385151ed5",
+          "marker": "OpenSSL 1.1.1w  11 Sep 2023",
+          "offset": 360499
+        }
+      ]
+    },
+    "bzip2": {
+      "file": "pyodide.asm.wasm",
+      "method": "embedded version strings, zero-based byte offsets",
+      "sha256": "a50dd1843f805a0b7c45b61037ee0d7b26dfe85efe0e18ef95a34ad24e401f5f",
+      "markers": [
+        {
+          "marker": "BZ2_bzlibVersion",
+          "offset": 98741
+        },
+        {
+          "marker": "1.0.6, 6-Sept-2010",
+          "offset": 5661088
+        },
+        {
+          "marker": "bzip2/libbzip2: internal error number %d.",
+          "offset": 5719462
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,2 @@
+  "author": "nicolas",
+  "license": "ISC",

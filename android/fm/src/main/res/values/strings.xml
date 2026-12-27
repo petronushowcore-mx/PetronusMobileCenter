@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- From FileExplorer (SysAdminDoc), MIT, see fm/LICENSE-FileExplorer-MIT.txt. Only the two strings FileIcon uses are kept. -->
+<!-- Any changes by PetronusOperationalCentre are licensed under PolyForm Noncommercial 1.0.0. -->
+<resources>
+    <string name="file_icon_description">File: %1$s</string>
+    <string name="folder_icon_description">Folder</string>
+</resources>

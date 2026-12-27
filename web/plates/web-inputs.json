@@ -1,0 +1,571 @@
+{
+  "format": 1,
+  "inputs": {
+    "plate/components.json": "e8f0653a1ca2b67b399e95351053237fcb7d9128676660c5081577ac7c765347",
+    "plate/eslint.config.js": "a487bf04a0350154cc978c7d31e72b3c28ef94782278a628a8c4d3918b744a54",
+    "plate/index.html": "c9c0ca21acbb11b99dca71de2c06081bf046142275c8f6f3a010bc7d3ee7bceb",
+    "plate/package-lock.json": "ea2611bada7be9c4f443751fcd3eb396fc6458cd87d22aaf12d4371cb6dcd463",
+    "plate/package.json": "d2cd0b465ae2720ed93d334681c4b39a3c23b39f1347a0ca54056f02b4b39e6d",
+    "plate/postcss.config.js": "190c877db466995bf1482f4a16abd06e04a89ede3119341e2a86ff96e1737b27",
+    "plate/src/App.css": "787a8c6892f7dc3c26f8ae63cb63ac74bef6e2161efaa8eeafdcbb18eb4236c6",
+    "plate/src/App.tsx": "0724f60767d6170a61238c03349dd87160b13c6e55a2bc100d2a74b29d75e01a",
+    "plate/src/components/AddFoodModal.tsx": "2b3f7acde49fa2cbf5e23d1239c9d0941ce725c177413bb7eaa074c48bd59a0b",
+    "plate/src/components/AnalysisView.tsx": "5ed4e998afba0350ae285733be9425bc27d33febb92cd4a15bd5380c5e391478",
+    "plate/src/components/AppErrorBoundary.tsx": "24caf4bce4869a5e47c22e7dc7c2e8e104624823f9995893f1b81b5eef3db1a5",
+    "plate/src/components/DiaryView.tsx": "668cea105b91a2dc9f3eee7bd5e84a0e0e375a4e43c3a9c0e261e65873e168a9",
+    "plate/src/components/GoalsModal.tsx": "c2277bd2ef5c46f57c4ff1a1ad23c79ff8eb31ae286ecd2eed21920577f94121",
+    "plate/src/components/GuideView.tsx": "2cff4f995c9c1f3aed6bb8d98998686a54a5b263b7deb74d2a62992b80eb1f4b",
+    "plate/src/components/Modal.tsx": "4a783f0763267fbb518b888ded8eae5b166ba73183ee408739caea1d01e56724",
+    "plate/src/components/RecoveryScreen.tsx": "e70369548ea1282e97e65266640f2050314007b66f50ad395c0400c47a8badbb",
+    "plate/src/components/ui/accordion.tsx": "1e00288c7eee72380002164ea3ff7589df5d92f2f1b8c7aa5077596ef680acdb",
+    "plate/src/components/ui/alert-dialog.tsx": "683cf8b6c3b0c29fb0e31f36e8c7794c63ab5b7ab431f7441ea2d478bbf9fe41",
+    "plate/src/components/ui/alert.tsx": "49d8311589b810b106aada8ef7b13f70b2b1f68cfce4e1458b7f31a191f420e9",
+    "plate/src/components/ui/aspect-ratio.tsx": "6a75117416aa89200cf31e8d61643b428e812f479caea857c80004b26d893e79",
+    "plate/src/components/ui/avatar.tsx": "e637ab3522c01631eac2e456588ef301314e2bb7940ebf7cd96e698a868d47bc",
+    "plate/src/components/ui/badge.tsx": "e7455feb113b38c59456ba29a9ec264b5ffa1daae8883866332ad637ffd57c31",
+    "plate/src/components/ui/breadcrumb.tsx": "22f3f4c13ed1085c4131379bfccc6fb173a474f861636bc2736506820153aa08",
+    "plate/src/components/ui/button-group.tsx": "ccbf09097f5ebf2eec86f1a96cb92e8dd39d251ebb5867394196c8b4fec68a5c",
+    "plate/src/components/ui/button.tsx": "5a5c4b8b60a8a80ba7b8b5d0319be2d3c61bfd2ce4fc2a645371dee9f6db0a77",
+    "plate/src/components/ui/calendar.tsx": "c8e67d15d8622135b72045d974a3234ea99f5ffcc1b981eafea8847a14ae1f12",
+    "plate/src/components/ui/card.tsx": "2040cdff27cd1ed771e0ebbd15abcd73d31f2f1e4be6664bd6816fffd2a87476",
+    "plate/src/components/ui/carousel.tsx": "10c5388b66d98f0c555dad2e5b89b9bc846fbc1a3de101ee8b98abc305ec2c51",
+    "plate/src/components/ui/chart.tsx": "39a2fde544144e0ed0e3e7f76eb3f3988f570f849f30f62208c6f3e2fc4e3e4f",
+    "plate/src/components/ui/checkbox.tsx": "a8292972a5b81eff164f621ac0bb66f4ed4419d1599e2d4901968e216574677f",
+    "plate/src/components/ui/collapsible.tsx": "661444318605c90d19e47e4d21289a68b4c5f7f01782be70dafa80d3f7a4cd08",
+    "plate/src/components/ui/command.tsx": "416cdc19eb9e7301b51f9665b4f1a797534769a6bb58a563808979f460b0b8a2",
+    "plate/src/components/ui/context-menu.tsx": "70e547a9bececcc98adf2fbfb2cae05c99179707ab0edb1ddfb5d2de329dab42",
+    "plate/src/components/ui/dialog.tsx": "6333f1124e85ff25bce5061ac9ab5981e5346782d5535c9dfeeb51b2d535a7cc",
+    "plate/src/components/ui/drawer.tsx": "0c9464ed4f95207ff6ec0b8f433f550388ea0fe57fecd36bbe100b084ee46a3e",
+    "plate/src/components/ui/dropdown-menu.tsx": "ba022169876b487c849d046ac577654ab61a4cfba158305c8790c572b704ed9e",
+    "plate/src/components/ui/empty.tsx": "584b491f9eb69f8041b3d3732a4d139f5af01de19a00b7a97656c7af7a78716a",
+    "plate/src/components/ui/field.tsx": "e9dcb51b16e5f235bdf23a0b4a092e55c05b2bad08a83126ac675b72aae5380d",
+    "plate/src/components/ui/form.tsx": "a12f73507ab613e9d797979b988a15e32d23458fc8dd4ba71b922aeee977a3b6",
+    "plate/src/components/ui/hover-card.tsx": "031f6a309d87c8e42a2282fccc277dde75e373de8c93dad881582c9dc13e05d0",
+    "plate/src/components/ui/input-group.tsx": "c0df02569e483db8ee86bd51b3b392a1ba62b276604d8c7ea90a9efc5faa9e25",
+    "plate/src/components/ui/input-otp.tsx": "7fd7ed5273f849cde558238148ee1bbae729aa1149407c7c732b6c65906933d2",
+    "plate/src/components/ui/input.tsx": "56b7fd30208addbcc2468cfda4f5bc0a55342211deaab61ee35b1c352b1622f1",
+    "plate/src/components/ui/item.tsx": "6d64b756260749245b3a1f292e2aaf2774d7ec0b8bb99403eb8c1be31bd26900",
+    "plate/src/components/ui/kbd.tsx": "886e04c83aaa016dfce924e461aa38aa68a9f5c83bdaedd6209dc358c32a8f22",
+    "plate/src/components/ui/label.tsx": "9ec42c8a57e82311118b794318409ee02b2cebfa49ba6cce8457cff6448cd471",
+    "plate/src/components/ui/menubar.tsx": "b4be4da586ce1288e8259b1e760a9e317eb0ee9183548c762d8b2a222bbdb3e5",
+    "plate/src/components/ui/navigation-menu.tsx": "d71f57fe0f365541fbf5d00196b0b78a461d8c4f38d35293e5754680d93b9245",
+    "plate/src/components/ui/pagination.tsx": "374ad135c3d4ff3ec080a0009cd9745cdd0e12faa89d2b0e86074f11e5127fd1",
+    "plate/src/components/ui/popover.tsx": "29a217781737bbf5c430859b3de46097a44ada81c4143c2d05543d2167de0ee1",
+    "plate/src/components/ui/progress.tsx": "9e36ca3f10bc56b69058d8edd342832b72c8c1b2d36cd142a0decb2445c3b724",
+    "plate/src/components/ui/radio-group.tsx": "b12ca5cef859dd75b274337234bae66e413b0f97845243254a1dedcb2d7a7237",
+    "plate/src/components/ui/resizable.tsx": "4634b0a700b91e5d422babc1f068b6d145b5f000c8aff62d5cfc9b5711fbff73",
+    "plate/src/components/ui/scroll-area.tsx": "1c5d0b242d0513848f4bfa9b57ba7f438d9b1120617029941bfaa137196ecead",
+    "plate/src/components/ui/select.tsx": "68fc754d3042f9fec3406895845e6fcc05d44f93a049478a9d3c706919100ebe",
+    "plate/src/components/ui/separator.tsx": "e9dddbd8dbbc0eccd683306481b0f0bbc8e2b60ea97817416ebb9fe7fbbbdca8",
+    "plate/src/components/ui/sheet.tsx": "fbe9b257fd95b9865e1aba651489899c959ed5c16cb8493fe8c2733f83b92ee1",
+    "plate/src/components/ui/sidebar.tsx": "6074d8027b4bc9ea2d5eb1527a8528a7fa69df96f6261b9c6441c3980d41700f",
+    "plate/src/components/ui/skeleton.tsx": "f2aea81d8baf2b621945382aabac150e3db40f20d19ac1abea7aff805f1dc33c",
+    "plate/src/components/ui/slider.tsx": "640996327017c3977e3c61eee8ec55230fa0bec509d0f4b44bdc9acdd8eca138",
+    "plate/src/components/ui/sonner.tsx": "a3868f2a8aafd8e2dc96b7ae145009939e9d8723cbb5a4b61d7b7d9bed9df478",
+    "plate/src/components/ui/spinner.tsx": "3e6e6e8d37fb4069f8e43e55318f8db06fbc36e6c8be0096da3c9337c1c798b9",
+    "plate/src/components/ui/switch.tsx": "17f2390d98e8ce4d9e90155eac1918266914d6a9ada7c276b5d1c917cef0e969",
+    "plate/src/components/ui/table.tsx": "95e3ef5db88b3bbfb68eed12f341fb942e40ca815f4342e1d5dbc8c8d47c783d",
+    "plate/src/components/ui/tabs.tsx": "e8469e599381cf021ce751c27cca3d8cb06440a45665ca9c2ef2efb0acef1fd9",
+    "plate/src/components/ui/textarea.tsx": "de4e9fb0fd8e8ed10ea2e475ffe202a922ffe77e3f3edb2c517b0781447ad1b4",
+    "plate/src/components/ui/toggle-group.tsx": "c63c671fe328f2c1e0d58e3df82a474e73834037c5a39a9ff566a4b3b2cf9010",
+    "plate/src/components/ui/toggle.tsx": "ab2e52debb86451889ac9519dfe27daf3a86d70aa2833da8ed8f6cf3146197ff",
+    "plate/src/components/ui/tooltip.tsx": "cbc12f4086448f8a307ed5fbb160f79467c84a44c48ca0dbd2c62e39a2db6f5d",
+    "plate/src/data/foods.ts": "d2dc3095cdda70f1a3f1fdb9d640e30199b49da8f8faaf392dac1098e32ceb4a",
+    "plate/src/hooks/use-mobile.ts": "ad0936f84f1df79d3697bfbff9c18f8ad58431c1cbaf2359c6a853b0fcc9f28b",
+    "plate/src/index.css": "b2a374d893a5434a482d83e5f9adaf83e74bb800468bb74d55961b1448da3e7e",
+    "plate/src/lib/analysis.ts": "949c225be871c75835f8d48490a76f57e3cffe79d6199591a2f707a76d2bd239",
+    "plate/src/lib/coreExport.d.ts": "c3b29588663dcf8ae0aa12e974555be0ffe5d7a15c1ca6801a6ed1aad46b2e34",
+    "plate/src/lib/coreExport.js": "f7d547124ff966315c7314eee2d70dea375ed1b7c400cf042f839249ac2a49cd",
+    "plate/src/lib/diary.ts": "cf5f1881c29f01d27d99267e353ae21f28b4b34c72bc84c20b8a761beb836146",
+    "plate/src/lib/nutrition.ts": "d3579bb065a1afeebdf114374d3251f7f6703b0ca42f45d2679468c09759f29a",
+    "plate/src/lib/photoStore.ts": "a643a19b383d86bdfb835b5710395ec80856d58b05ac67f855e4f4f12433f5f5",
+    "plate/src/lib/storage.ts": "e2b1fa2a55ec9d8c81a317a9c41374b6e478372a183121f799bc62266d6b8fe2",
+    "plate/src/lib/utils.ts": "7c8c3dfc0cdd370d44932828eb067ef771c8fe7996693221d5d4b90af6d54f2d",
+    "plate/src/lib/validation.ts": "fdef37e6b86193806c165454efb666e30f324ec0227026557384a1efa3a0401a",
+    "plate/src/main.tsx": "15502eb4cd7b026fb970a36718cb07e1f5cf93fadf74e4dab373ccb4b42d74fa",
+    "plate/src/pages/Home.tsx": "78438f1afef66cdf476168773f519ba2bb52d86cb30523aec75381ecac7d28e0",
+    "plate/src/types/nutrition.ts": "5d35d87e300dd7a7ce99ca41de9bd18194ec6c9f0e7a36612236b6d3eb4634ab",
+    "plate/src/workers/foodClassifier.worker.ts": "96bc32e702255b58bcd166bb3474adb4bfd2b192916ba94117e4f38c1c501956",
+    "plate/tailwind.config.js": "149b62bbe6c8c83d2f3dfb3196bbdb309156a63a7a289acc12f6c9066c763752",
+    "plate/tests/diary.test.mjs": "33cb641a76f618ac38866409a069fe5b92476a6706d40a8ccbe6c64c6e741fbd",
+    "plate/tsconfig.app.json": "6adc7ebeabae8e2f7280cacce1778b40a51743c240ffd7733b2efd4eb017c53a",
+    "plate/tsconfig.json": "a389bfb0309454cd0828a3c4a7431e56c3d6f50a70e648613fd0f51ae300057c",
+    "plate/tsconfig.node.json": "c3dd0fb522feba3596713f51b95bd53d781d845d24aedbfa2ac093d8b39c5120",
+    "plate/vite.config.ts": "ac1289ed9e89c3d1755501f25dd7ac84bf18e22794fd4e1691dde7fa6d488a93",
+    "core/components.json": "e8f0653a1ca2b67b399e95351053237fcb7d9128676660c5081577ac7c765347",
+    "core/core-module.json": "fb62169dc3a2b98b48152f62a6ce876f2864d875f44e3c3e4d6c81dd802f30a5",
+    "core/eslint.config.js": "a487bf04a0350154cc978c7d31e72b3c28ef94782278a628a8c4d3918b744a54",
+    "core/examples/diary.json": "0b030d5b819c8438b0fa2cfb535f62a6bd76dd08a0d821b21a76b118704c5a9b",
+    "core/index.html": "c9c0ca21acbb11b99dca71de2c06081bf046142275c8f6f3a010bc7d3ee7bceb",
+    "core/package-lock.json": "b93eead47404a662fcfefb24537dc889da8f97012c6c8e6b578ee0aa5d243874",
+    "core/package.json": "1b4b0c3b2b64de282ff03cf2e8ebcf7842de01a844c728b52a88d728e0021027",
+    "core/postcss.config.js": "190c877db466995bf1482f4a16abd06e04a89ede3119341e2a86ff96e1737b27",
+    "core/public/ocr/core/LICENSE": "c6596eb7be8581c18be736c846fb9173b69eccf6ef94c5135893ec56bd92ba08",
+    "core/public/ocr/core/tesseract-core-lstm.wasm.js": "eef5f8b2f8e20e150680b20adaec4a60babafee3adbe8a94583c81fee46e8680",
+    "core/public/ocr/core/tesseract-core-relaxedsimd-lstm.wasm.js": "861a536cf9ef8e63cb644d57bab39c388f37f7d6b6f60024b741c5f6b39a59b3",
+    "core/public/ocr/core/tesseract-core-relaxedsimd.wasm.js": "843074aa5bad1cc6421b74a86201768ced9f244795e4d81435435a61a40ce535",
+    "core/public/ocr/core/tesseract-core-simd-lstm.wasm.js": "c58b46a4c796c0b8afccf77591d5b875b6896b45d402bbce8caa6f5362447b38",
+    "core/public/ocr/core/tesseract-core-simd.wasm.js": "6b61ef4e911b5cf57e656bbfe983d6e2b3711a02dd164154ddda064566e8e09d",
+    "core/public/ocr/core/tesseract-core.wasm.js": "0bc6ce3e5fbbd0cd89706cf2fd70960e3372f4f01ee24265b26990808aaeb286",
+    "core/public/ocr/tessdata/eng.traineddata.gz": "45b4cb346724ac1774f1c36f42f182b887bcdb28ebe63e6fff90ac41f3fcff91",
+    "core/public/ocr/worker.min.js": "576b7df7e3393e137e51849357c9adb53fe7ac1bb69bfa06cf3d61520f182c6d",
+    "core/public/ocr/worker.min.js.LICENSE.txt": "45f54171aeaa1d10c0c1a66f374b7bba1f02472b1487fbe892eec04f840002ac",
+    "core/scripts/export-core.mjs": "309760234119e39aa372e69a1cc1664f50487370d3ec4e801d8f1cdac272256d",
+    "core/scripts/write-reports.mjs": "eaa91c022ba00fd03a0a707a59b07dad57d6d74386d1ad9cad75abfb63d9e2b9",
+    "core/scripts/write-reports.test.mjs": "b9dcde719fbc5bb6ee4a929c15f8c98a1a8129facc083418b2a0b850bb129ad0",
+    "core/src/App.css": "1f28a31b5b2c81770893ade69dd4a637a353308b1fc0ed9717f2830bf26a724b",
+    "core/src/App.tsx": "8ceb62e9d051f8b6be8122ebaafbb14cd360e4b51bcf725bd15ed2a36fb63c3c",
+    "core/src/components/AddFoodModal.tsx": "2b937184bfd325e2e4bd6b37daf95a7374242b9aee12d325c357a2f6fdb59e78",
+    "core/src/components/AnalysisView.tsx": "ab42e8cceb3c5c11e8a38d9d665d864b3ecca985222bdcc68a3fae5f3d020fdf",
+    "core/src/components/AppErrorBoundary.tsx": "24caf4bce4869a5e47c22e7dc7c2e8e104624823f9995893f1b81b5eef3db1a5",
+    "core/src/components/DiaryView.tsx": "668cea105b91a2dc9f3eee7bd5e84a0e0e375a4e43c3a9c0e261e65873e168a9",
+    "core/src/components/GoalsModal.tsx": "c2277bd2ef5c46f57c4ff1a1ad23c79ff8eb31ae286ecd2eed21920577f94121",
+    "core/src/components/GuideView.tsx": "2cff4f995c9c1f3aed6bb8d98998686a54a5b263b7deb74d2a62992b80eb1f4b",
+    "core/src/components/LabelFoodForm.tsx": "d92ec40886867e53de55a06e7c20adf771db7d1299773d8dbaca72ddc545e6ce",
+    "core/src/components/Modal.tsx": "4a783f0763267fbb518b888ded8eae5b166ba73183ee408739caea1d01e56724",
+    "core/src/components/RecoveryScreen.tsx": "e70369548ea1282e97e65266640f2050314007b66f50ad395c0400c47a8badbb",
+    "core/src/components/ui/accordion.tsx": "1e00288c7eee72380002164ea3ff7589df5d92f2f1b8c7aa5077596ef680acdb",
+    "core/src/components/ui/alert-dialog.tsx": "683cf8b6c3b0c29fb0e31f36e8c7794c63ab5b7ab431f7441ea2d478bbf9fe41",
+    "core/src/components/ui/alert.tsx": "49d8311589b810b106aada8ef7b13f70b2b1f68cfce4e1458b7f31a191f420e9",
+    "core/src/components/ui/aspect-ratio.tsx": "6a75117416aa89200cf31e8d61643b428e812f479caea857c80004b26d893e79",
+    "core/src/components/ui/avatar.tsx": "e637ab3522c01631eac2e456588ef301314e2bb7940ebf7cd96e698a868d47bc",
+    "core/src/components/ui/badge.tsx": "e7455feb113b38c59456ba29a9ec264b5ffa1daae8883866332ad637ffd57c31",
+    "core/src/components/ui/breadcrumb.tsx": "22f3f4c13ed1085c4131379bfccc6fb173a474f861636bc2736506820153aa08",
+    "core/src/components/ui/button-group.tsx": "ccbf09097f5ebf2eec86f1a96cb92e8dd39d251ebb5867394196c8b4fec68a5c",
+    "core/src/components/ui/button.tsx": "5a5c4b8b60a8a80ba7b8b5d0319be2d3c61bfd2ce4fc2a645371dee9f6db0a77",
+    "core/src/components/ui/calendar.tsx": "c8e67d15d8622135b72045d974a3234ea99f5ffcc1b981eafea8847a14ae1f12",
+    "core/src/components/ui/card.tsx": "2040cdff27cd1ed771e0ebbd15abcd73d31f2f1e4be6664bd6816fffd2a87476",
+    "core/src/components/ui/carousel.tsx": "10c5388b66d98f0c555dad2e5b89b9bc846fbc1a3de101ee8b98abc305ec2c51",
+    "core/src/components/ui/chart.tsx": "39a2fde544144e0ed0e3e7f76eb3f3988f570f849f30f62208c6f3e2fc4e3e4f",
+    "core/src/components/ui/checkbox.tsx": "a8292972a5b81eff164f621ac0bb66f4ed4419d1599e2d4901968e216574677f",
+    "core/src/components/ui/collapsible.tsx": "661444318605c90d19e47e4d21289a68b4c5f7f01782be70dafa80d3f7a4cd08",
+    "core/src/components/ui/command.tsx": "416cdc19eb9e7301b51f9665b4f1a797534769a6bb58a563808979f460b0b8a2",
+    "core/src/components/ui/context-menu.tsx": "70e547a9bececcc98adf2fbfb2cae05c99179707ab0edb1ddfb5d2de329dab42",
+    "core/src/components/ui/dialog.tsx": "6333f1124e85ff25bce5061ac9ab5981e5346782d5535c9dfeeb51b2d535a7cc",
+    "core/src/components/ui/drawer.tsx": "0c9464ed4f95207ff6ec0b8f433f550388ea0fe57fecd36bbe100b084ee46a3e",
+    "core/src/components/ui/dropdown-menu.tsx": "ba022169876b487c849d046ac577654ab61a4cfba158305c8790c572b704ed9e",
+    "core/src/components/ui/empty.tsx": "584b491f9eb69f8041b3d3732a4d139f5af01de19a00b7a97656c7af7a78716a",
+    "core/src/components/ui/field.tsx": "e9dcb51b16e5f235bdf23a0b4a092e55c05b2bad08a83126ac675b72aae5380d",
+    "core/src/components/ui/form.tsx": "a12f73507ab613e9d797979b988a15e32d23458fc8dd4ba71b922aeee977a3b6",
+    "core/src/components/ui/hover-card.tsx": "031f6a309d87c8e42a2282fccc277dde75e373de8c93dad881582c9dc13e05d0",
+    "core/src/components/ui/input-group.tsx": "c0df02569e483db8ee86bd51b3b392a1ba62b276604d8c7ea90a9efc5faa9e25",
+    "core/src/components/ui/input-otp.tsx": "7fd7ed5273f849cde558238148ee1bbae729aa1149407c7c732b6c65906933d2",
+    "core/src/components/ui/input.tsx": "56b7fd30208addbcc2468cfda4f5bc0a55342211deaab61ee35b1c352b1622f1",
+    "core/src/components/ui/item.tsx": "6d64b756260749245b3a1f292e2aaf2774d7ec0b8bb99403eb8c1be31bd26900",
+    "core/src/components/ui/kbd.tsx": "886e04c83aaa016dfce924e461aa38aa68a9f5c83bdaedd6209dc358c32a8f22",
+    "core/src/components/ui/label.tsx": "9ec42c8a57e82311118b794318409ee02b2cebfa49ba6cce8457cff6448cd471",
+    "core/src/components/ui/menubar.tsx": "b4be4da586ce1288e8259b1e760a9e317eb0ee9183548c762d8b2a222bbdb3e5",
+    "core/src/components/ui/navigation-menu.tsx": "d71f57fe0f365541fbf5d00196b0b78a461d8c4f38d35293e5754680d93b9245",
+    "core/src/components/ui/pagination.tsx": "374ad135c3d4ff3ec080a0009cd9745cdd0e12faa89d2b0e86074f11e5127fd1",
+    "core/src/components/ui/popover.tsx": "29a217781737bbf5c430859b3de46097a44ada81c4143c2d05543d2167de0ee1",
+    "core/src/components/ui/progress.tsx": "9e36ca3f10bc56b69058d8edd342832b72c8c1b2d36cd142a0decb2445c3b724",
+    "core/src/components/ui/radio-group.tsx": "b12ca5cef859dd75b274337234bae66e413b0f97845243254a1dedcb2d7a7237",
+    "core/src/components/ui/resizable.tsx": "4634b0a700b91e5d422babc1f068b6d145b5f000c8aff62d5cfc9b5711fbff73",
+    "core/src/components/ui/scroll-area.tsx": "1c5d0b242d0513848f4bfa9b57ba7f438d9b1120617029941bfaa137196ecead",
+    "core/src/components/ui/select.tsx": "68fc754d3042f9fec3406895845e6fcc05d44f93a049478a9d3c706919100ebe",
+    "core/src/components/ui/separator.tsx": "e9dddbd8dbbc0eccd683306481b0f0bbc8e2b60ea97817416ebb9fe7fbbbdca8",
+    "core/src/components/ui/sheet.tsx": "fbe9b257fd95b9865e1aba651489899c959ed5c16cb8493fe8c2733f83b92ee1",
+    "core/src/components/ui/sidebar.tsx": "6074d8027b4bc9ea2d5eb1527a8528a7fa69df96f6261b9c6441c3980d41700f",
+    "core/src/components/ui/skeleton.tsx": "f2aea81d8baf2b621945382aabac150e3db40f20d19ac1abea7aff805f1dc33c",
+    "core/src/components/ui/slider.tsx": "640996327017c3977e3c61eee8ec55230fa0bec509d0f4b44bdc9acdd8eca138",
+    "core/src/components/ui/sonner.tsx": "a3868f2a8aafd8e2dc96b7ae145009939e9d8723cbb5a4b61d7b7d9bed9df478",
+    "core/src/components/ui/spinner.tsx": "3e6e6e8d37fb4069f8e43e55318f8db06fbc36e6c8be0096da3c9337c1c798b9",
+    "core/src/components/ui/switch.tsx": "17f2390d98e8ce4d9e90155eac1918266914d6a9ada7c276b5d1c917cef0e969",
+    "core/src/components/ui/table.tsx": "95e3ef5db88b3bbfb68eed12f341fb942e40ca815f4342e1d5dbc8c8d47c783d",
+    "core/src/components/ui/tabs.tsx": "e8469e599381cf021ce751c27cca3d8cb06440a45665ca9c2ef2efb0acef1fd9",
+    "core/src/components/ui/textarea.tsx": "de4e9fb0fd8e8ed10ea2e475ffe202a922ffe77e3f3edb2c517b0781447ad1b4",
+    "core/src/components/ui/toggle-group.tsx": "c63c671fe328f2c1e0d58e3df82a474e73834037c5a39a9ff566a4b3b2cf9010",
+    "core/src/components/ui/toggle.tsx": "ab2e52debb86451889ac9519dfe27daf3a86d70aa2833da8ed8f6cf3146197ff",
+    "core/src/components/ui/tooltip.tsx": "cbc12f4086448f8a307ed5fbb160f79467c84a44c48ca0dbd2c62e39a2db6f5d",
+    "core/src/data/foods.ts": "d2dc3095cdda70f1a3f1fdb9d640e30199b49da8f8faaf392dac1098e32ceb4a",
+    "core/src/hooks/use-mobile.ts": "ad0936f84f1df79d3697bfbff9c18f8ad58431c1cbaf2359c6a853b0fcc9f28b",
+    "core/src/index.css": "b2a374d893a5434a482d83e5f9adaf83e74bb800468bb74d55961b1448da3e7e",
+    "core/src/lib/analysis.ts": "949c225be871c75835f8d48490a76f57e3cffe79d6199591a2f707a76d2bd239",
+    "core/src/lib/coreExport.d.ts": "c3b29588663dcf8ae0aa12e974555be0ffe5d7a15c1ca6801a6ed1aad46b2e34",
+    "core/src/lib/coreExport.js": "f7d547124ff966315c7314eee2d70dea375ed1b7c400cf042f839249ac2a49cd",
+    "core/src/lib/coreExport.test.ts": "6a5c9291dc4a9ceb9fe70ef8e68dd6564a44150963388315e8b2406e5598303e",
+    "core/src/lib/diary.ts": "cf5f1881c29f01d27d99267e353ae21f28b4b34c72bc84c20b8a761beb836146",
+    "core/src/lib/exportCli.test.ts": "be04e81950d3cd9314995250fafbd9c4b8e81296f86d74ce31086e8a7293e40e",
+    "core/src/lib/label.test.ts": "e2e44cea116391fa9d2a995c01984aa8c35f646dccffad2d6a6ecd45c3aa2959",
+    "core/src/lib/label.ts": "5b2c6a588b901109a758b1527f1e6711032f135f051b25b1c149ea243a362905",
+    "core/src/lib/labelOcr.ts": "c9f0983a70d415f1f5c7ed1fd009ca75ef8b9c5f9f178242d557a46f4e2a110c",
+    "core/src/lib/nutrition.test.ts": "2f8e1ca68da367860e486f58a795cf7773d890b9cca2aadcac6233eac7a393df",
+    "core/src/lib/nutrition.ts": "d3579bb065a1afeebdf114374d3251f7f6703b0ca42f45d2679468c09759f29a",
+    "core/src/lib/photoStore.test.ts": "4938859dc1a79745a68b3e6169fa456611bab9abdc87ae7018330b7be5135d98",
+    "core/src/lib/photoStore.ts": "a643a19b383d86bdfb835b5710395ec80856d58b05ac67f855e4f4f12433f5f5",
+    "core/src/lib/requestGate.test.ts": "5878f41619eb3c39f5cd67709e5b21ad1239bae90e56f6842c9284f5f6e2a747",
+    "core/src/lib/storage.test.ts": "857b892af931bc67afe68b83262af3840ae4451a2e36339ebd418b6095f6c8e9",
+    "core/src/lib/storage.ts": "e2b1fa2a55ec9d8c81a317a9c41374b6e478372a183121f799bc62266d6b8fe2",
+    "core/src/lib/utils.ts": "7c8c3dfc0cdd370d44932828eb067ef771c8fe7996693221d5d4b90af6d54f2d",
+    "core/src/lib/validation.ts": "fdef37e6b86193806c165454efb666e30f324ec0227026557384a1efa3a0401a",
+    "core/src/main.tsx": "15502eb4cd7b026fb970a36718cb07e1f5cf93fadf74e4dab373ccb4b42d74fa",
+    "core/src/pages/Home.tsx": "78438f1afef66cdf476168773f519ba2bb52d86cb30523aec75381ecac7d28e0",
+    "core/src/types/nutrition.ts": "5d35d87e300dd7a7ce99ca41de9bd18194ec6c9f0e7a36612236b6d3eb4634ab",
+    "core/src/workers/foodClassifier.worker.ts": "96bc32e702255b58bcd166bb3474adb4bfd2b192916ba94117e4f38c1c501956",
+    "core/tailwind.config.js": "149b62bbe6c8c83d2f3dfb3196bbdb309156a63a7a289acc12f6c9066c763752",
+    "core/tsconfig.app.json": "6adc7ebeabae8e2f7280cacce1778b40a51743c240ffd7733b2efd4eb017c53a",
+    "core/tsconfig.json": "a389bfb0309454cd0828a3c4a7431e56c3d6f50a70e648613fd0f51ae300057c",
+    "core/tsconfig.node.json": "c3dd0fb522feba3596713f51b95bd53d781d845d24aedbfa2ac093d8b39c5120",
+    "core/vite.config.ts": "ac1289ed9e89c3d1755501f25dd7ac84bf18e22794fd4e1691dde7fa6d488a93",
+    "core/vitest.config.ts": "290f94a178c652ca030bf1279e1dc6957df81038e4a4e03261544f9cf2d26fde"
+  },
+  "ocr": {
+    "core/public/ocr/core/LICENSE": "tesseract.js-core/LICENSE",
+    "core/public/ocr/core/tesseract-core-lstm.wasm.js": "tesseract.js-core/tesseract-core-lstm.wasm.js",
+    "core/public/ocr/core/tesseract-core-relaxedsimd-lstm.wasm.js": "tesseract.js-core/tesseract-core-relaxedsimd-lstm.wasm.js",
+    "core/public/ocr/core/tesseract-core-relaxedsimd.wasm.js": "tesseract.js-core/tesseract-core-relaxedsimd.wasm.js",
+    "core/public/ocr/core/tesseract-core-simd-lstm.wasm.js": "tesseract.js-core/tesseract-core-simd-lstm.wasm.js",
+    "core/public/ocr/core/tesseract-core-simd.wasm.js": "tesseract.js-core/tesseract-core-simd.wasm.js",
+    "core/public/ocr/core/tesseract-core.wasm.js": "tesseract.js-core/tesseract-core.wasm.js",
+    "core/public/ocr/tessdata/eng.traineddata.gz": "@tesseract.js-data/eng/4.0.0_best_int/eng.traineddata.gz",
+    "core/public/ocr/worker.min.js": "tesseract.js/dist/worker.min.js",
+    "core/public/ocr/worker.min.js.LICENSE.txt": "tesseract.js/dist/worker.min.js.LICENSE.txt"
+  },
+  "fonts": {
+    "manrope/CHANGELOG.md": "85fdcfc37da22374dfc9bba5ea81e9bb99f7afb1f78521cd374156aef6f158fd",
+    "manrope/files/manrope-cyrillic-ext-wght-normal.woff2": "de37de877dc17e4577341fa68bb5cb526b53d54cb29721e674208546a3c7849d",
+    "manrope/files/manrope-cyrillic-wght-normal.woff2": "c268b459a9329e59fecf39a17618efd44c71735532048d60b12aab76a8c14914",
+    "manrope/files/manrope-greek-wght-normal.woff2": "2fb2e8cbfd52ae46179a8b6024eb162f1f9c6de3d22d6e3a30d8f395de7220be",
+    "manrope/files/manrope-latin-ext-wght-normal.woff2": "3911b66d9f2e005a4b989223405d0e5032619c668597ba467cc76a23c8fffcfb",
+    "manrope/files/manrope-latin-wght-normal.woff2": "a30ddcd349703aff7464c34bef3fffdff405ee50c113440d7c8693c02d210972",
+    "manrope/files/manrope-vietnamese-wght-normal.woff2": "6bbb044ab420e07edb0a3042d2eb314b85e83a0182e945a15ab3b9092668dfd5",
+    "manrope/index.css": "03d544deda503a08efdac89ca0f7a11b7c04cee7ebf4572d3e657db6db15d091",
+    "manrope/index.d.css.ts": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+    "manrope/LICENSE": "d826ab6583b12c26807d8716a545bdbbb672df04f48608a364ba9efdbe501c30",
+    "manrope/metadata.json": "c6037aab7bc8eb94ab1b158d55b1015c3e150d19d5ee80f889d863061d8ab14a",
+    "manrope/package.json": "e226b126393572108b6bbb22d2a74e041ae9f82e85c8cd05391d8b21247c4698",
+    "manrope/README.md": "1a3bedbe211af44556a27323c1c0811944f9cbaea8420fe4a43e00118ff04be5",
+    "manrope/scss/metadata.scss": "da5356d90c30ff75d3a2f03262bc3b8cdc750e8d2c1990264fd017d3994ef13a",
+    "manrope/scss/mixins.scss": "7c978d8fa8d971fc220363b404ba9e9087e0d5dd4614c29d645285c5150ad867",
+    "manrope/unicode.json": "a7e2d66563f1df5909abf3a583589c9d0270f28838c3b9320eaf13fdaef06988",
+    "manrope/wght.css": "03d544deda503a08efdac89ca0f7a11b7c04cee7ebf4572d3e657db6db15d091",
+    "unbounded/CHANGELOG.md": "85fdcfc37da22374dfc9bba5ea81e9bb99f7afb1f78521cd374156aef6f158fd",
+    "unbounded/files/unbounded-cyrillic-ext-wght-normal.woff2": "f25c38d28da3d57b68419590e7165c382e99bab3548baf4a498af93f87d3e518",
+    "unbounded/files/unbounded-cyrillic-wght-normal.woff2": "e30bf6a6063b6a47232bbd657e24c7cf4fdaf76fc2c50d92d9ee63e2ad2087cf",
+    "unbounded/files/unbounded-latin-ext-wght-normal.woff2": "845e1c9fe2e9a7bfbedfeb447fbeba4bc1b5ecd6246277910ccdaad35a7a532c",
+    "unbounded/files/unbounded-latin-wght-normal.woff2": "22f9b928aa3928a896340422b54d690fbb5875c30eae4c106f029c61f2289fd6",
+    "unbounded/files/unbounded-vietnamese-wght-normal.woff2": "aa6b9cba3768a781df88a462a85ca40c6644662bb7d59ab4375ad1ff64f51251",
+    "unbounded/index.css": "8356201293b421f3d4596ccd1e78a9c094760d9b11bd67d2eac9ddb1642783d5",
+    "unbounded/index.d.css.ts": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881",
+    "unbounded/LICENSE": "48a780bc857729859e54d1e691b05792894a26634edc1c4b5dbeabffe6941758",
+    "unbounded/metadata.json": "e9dc7b2d0fffb341a497c508c406ec3e0e4bc0b1b29163bef2bee067a737e034",
+    "unbounded/package.json": "c252359f78e8dc7fe6a364f9aebc9b37e48528b13c785155e4c84fe23000e821",
+    "unbounded/README.md": "915c00f2dddd3378726a477995e0149bae7aea1f78705918f3ef175874b48307",
+    "unbounded/scss/metadata.scss": "e20bbb06fd8a50aabbe4f9d66e65c0039f13b4d1dd2cc3f6b1ff31d876c97d4d",
+    "unbounded/scss/mixins.scss": "7c978d8fa8d971fc220363b404ba9e9087e0d5dd4614c29d645285c5150ad867",
+    "unbounded/unicode.json": "0fec16233c1ca8d35c9d37b7dc221316d82c625ba9a68310ad6ad17167ae5eaa",
+    "unbounded/wght.css": "8356201293b421f3d4596ccd1e78a9c094760d9b11bd67d2eac9ddb1642783d5"
+  },
+  "dist": {
+    "plate": {
+      "assets/foodClassifier.worker-C8R6j2BI.js": [
+        "8b743f79d41ed49aad262cf75c28f1fc00095aa1309ce4a72080b869b0e48242",
+        524998
+      ],
+      "assets/index-3IRRn31O.css": [
+        "7aae566da3686d143d09995eb170f265fb74d570a5c1d5ba4c48ef6dacdd6d0d",
+        124138
+      ],
+      "assets/index-hi5hMYYC.js": [
+        "31bbb72716a90e4a4abe5146d6ec35aa017071d2fe76fd1b65736412e8059929",
+        373127
+      ],
+      "assets/manrope-cyrillic-wght-normal-Dvxsihut.woff2": [
+        "c268b459a9329e59fecf39a17618efd44c71735532048d60b12aab76a8c14914",
+        14500
+      ],
+      "assets/manrope-greek-wght-normal-DL7QRZyv.woff2": [
+        "2fb2e8cbfd52ae46179a8b6024eb162f1f9c6de3d22d6e3a30d8f395de7220be",
+        9444
+      ],
+      "assets/manrope-latin-ext-wght-normal-Ch3YOpNY.woff2": [
+        "3911b66d9f2e005a4b989223405d0e5032619c668597ba467cc76a23c8fffcfb",
+        15120
+      ],
+      "assets/manrope-latin-wght-normal-DHIcAJRg.woff2": [
+        "a30ddcd349703aff7464c34bef3fffdff405ee50c113440d7c8693c02d210972",
+        24836
+      ],
+      "assets/manrope-vietnamese-wght-normal-usUDDRr7.woff2": [
+        "6bbb044ab420e07edb0a3042d2eb314b85e83a0182e945a15ab3b9092668dfd5",
+        8520
+      ],
+      "assets/ort-wasm-simd-threaded-4byDm7i3.wasm": [
+        "06ba057753da3847e4c24f02d91ab133455b0817c69a44993a9a53a2146df9e3",
+        14264838
+      ],
+      "assets/ort-wasm-simd-threaded-BQJNh0bu.mjs": [
+        "c57ca56328877353a575e51bbca6f18450027d6c9bf2307a2cb2c41363b4de9f",
+        24381
+      ],
+      "assets/ort-wasm-simd-threaded.asyncify-CxOG5pUO.wasm": [
+        "49871f5a4409519797e127440868a6d1923339d9185907f301a5b2a1d90af082",
+        26861777
+      ],
+      "assets/ort-wasm-simd-threaded.asyncify-DXIbolS2.mjs": [
+        "0966b6105cd936744498aa60df7a22cbd47af3374dbc64a9ab561c08a71e3611",
+        53057
+      ],
+      "assets/unbounded-cyrillic-wght-normal-C627f1f8.woff2": [
+        "e30bf6a6063b6a47232bbd657e24c7cf4fdaf76fc2c50d92d9ee63e2ad2087cf",
+        31424
+      ],
+      "assets/unbounded-latin-ext-wght-normal-D6H-S6MW.woff2": [
+        "845e1c9fe2e9a7bfbedfeb447fbeba4bc1b5ecd6246277910ccdaad35a7a532c",
+        118348
+      ],
+      "assets/unbounded-latin-wght-normal-D5afBTBx.woff2": [
+        "22f9b928aa3928a896340422b54d690fbb5875c30eae4c106f029c61f2289fd6",
+        50904
+      ],
+      "assets/unbounded-vietnamese-wght-normal-rat7GD3o.woff2": [
+        "aa6b9cba3768a781df88a462a85ca40c6644662bb7d59ab4375ad1ff64f51251",
+        13884
+      ],
+      "index.html": [
+        "b7d1917ae2158e49e23e4b1f04539673e7f969a4ce67777af1149a6c4f34ecbf",
+        643
+      ]
+    },
+    "core": {
+      "assets/foodClassifier.worker-C8R6j2BI.js": [
+        "8b743f79d41ed49aad262cf75c28f1fc00095aa1309ce4a72080b869b0e48242",
+        524998
+      ],
+      "assets/index-C6xHUsg2.js": [
+        "c8b748e5accdfebed43c2c7ad18321c7bd37d2a568dde049f46f0c070e1c7759",
+        15829
+      ],
+      "assets/index-CRf_05aO.css": [
+        "6026e102482115343c20b9b3bbdbe0aaed0decccaf39882e977a37fd423883d6",
+        126209
+      ],
+      "assets/index-CXKXK8wT.js": [
+        "e1ab3f33a45b49542648e241742e8e32aba54f3c9e2e40a353a5cdbfa18ee997",
+        395554
+      ],
+      "assets/manrope-cyrillic-wght-normal-Dvxsihut.woff2": [
+        "c268b459a9329e59fecf39a17618efd44c71735532048d60b12aab76a8c14914",
+        14500
+      ],
+      "assets/manrope-greek-wght-normal-DL7QRZyv.woff2": [
+        "2fb2e8cbfd52ae46179a8b6024eb162f1f9c6de3d22d6e3a30d8f395de7220be",
+        9444
+      ],
+      "assets/manrope-latin-ext-wght-normal-Ch3YOpNY.woff2": [
+        "3911b66d9f2e005a4b989223405d0e5032619c668597ba467cc76a23c8fffcfb",
+        15120
+      ],
+      "assets/manrope-latin-wght-normal-DHIcAJRg.woff2": [
+        "a30ddcd349703aff7464c34bef3fffdff405ee50c113440d7c8693c02d210972",
+        24836
+      ],
+      "assets/manrope-vietnamese-wght-normal-usUDDRr7.woff2": [
+        "6bbb044ab420e07edb0a3042d2eb314b85e83a0182e945a15ab3b9092668dfd5",
+        8520
+      ],
+      "assets/ort-wasm-simd-threaded-4byDm7i3.wasm": [
+        "06ba057753da3847e4c24f02d91ab133455b0817c69a44993a9a53a2146df9e3",
+        14264838
+      ],
+      "assets/ort-wasm-simd-threaded-BQJNh0bu.mjs": [
+        "c57ca56328877353a575e51bbca6f18450027d6c9bf2307a2cb2c41363b4de9f",
+        24381
+      ],
+      "assets/ort-wasm-simd-threaded.asyncify-CxOG5pUO.wasm": [
+        "49871f5a4409519797e127440868a6d1923339d9185907f301a5b2a1d90af082",
+        26861777
+      ],
+      "assets/ort-wasm-simd-threaded.asyncify-DXIbolS2.mjs": [
+        "0966b6105cd936744498aa60df7a22cbd47af3374dbc64a9ab561c08a71e3611",
+        53057
+      ],
+      "assets/unbounded-cyrillic-wght-normal-C627f1f8.woff2": [
+        "e30bf6a6063b6a47232bbd657e24c7cf4fdaf76fc2c50d92d9ee63e2ad2087cf",
+        31424
+      ],
+      "assets/unbounded-latin-ext-wght-normal-D6H-S6MW.woff2": [
+        "845e1c9fe2e9a7bfbedfeb447fbeba4bc1b5ecd6246277910ccdaad35a7a532c",
+        118348
+      ],
+      "assets/unbounded-latin-wght-normal-D5afBTBx.woff2": [
+        "22f9b928aa3928a896340422b54d690fbb5875c30eae4c106f029c61f2289fd6",
+        50904
+      ],
+      "assets/unbounded-vietnamese-wght-normal-rat7GD3o.woff2": [
+        "aa6b9cba3768a781df88a462a85ca40c6644662bb7d59ab4375ad1ff64f51251",
+        13884
+      ],
+      "index.html": [
+        "f299e7770871f45b062711cfb2e43a7afa07143e6f315b6c378312bdebbb722b",
+        643
+      ],
+      "ocr/core/LICENSE": [
+        "c6596eb7be8581c18be736c846fb9173b69eccf6ef94c5135893ec56bd92ba08",
+        11358
+      ],
+      "ocr/core/tesseract-core-lstm.wasm.js": [
+        "eef5f8b2f8e20e150680b20adaec4a60babafee3adbe8a94583c81fee46e8680",
+        3896484
+      ],
+      "ocr/core/tesseract-core-relaxedsimd-lstm.wasm.js": [
+        "861a536cf9ef8e63cb644d57bab39c388f37f7d6b6f60024b741c5f6b39a59b3",
+        3905767
+      ],
+      "ocr/core/tesseract-core-relaxedsimd.wasm.js": [
+        "843074aa5bad1cc6421b74a86201768ced9f244795e4d81435435a61a40ce535",
+        4697227
+      ],
+      "ocr/core/tesseract-core-simd-lstm.wasm.js": [
+        "c58b46a4c796c0b8afccf77591d5b875b6896b45d402bbce8caa6f5362447b38",
+        3899472
+      ],
+      "ocr/core/tesseract-core-simd.wasm.js": [
+        "6b61ef4e911b5cf57e656bbfe983d6e2b3711a02dd164154ddda064566e8e09d",
+        4690932
+      ],
+      "ocr/core/tesseract-core.wasm.js": [
+        "0bc6ce3e5fbbd0cd89706cf2fd70960e3372f4f01ee24265b26990808aaeb286",
+        4687944
+      ],
+      "ocr/tessdata/eng.traineddata.gz": [
+        "45b4cb346724ac1774f1c36f42f182b887bcdb28ebe63e6fff90ac41f3fcff91",
+        2952873
+      ],
+      "ocr/worker.min.js": [
+        "576b7df7e3393e137e51849357c9adb53fe7ac1bb69bfa06cf3d61520f182c6d",
+        111307
+      ],
+      "ocr/worker.min.js.LICENSE.txt": [
+        "45f54171aeaa1d10c0c1a66f374b7bba1f02472b1487fbe892eec04f840002ac",
+        466
+      ]
+    }
+  },
+  "assets": {
+    "assets/foodClassifier.worker-C8R6j2BI.js": [
+      "8b743f79d41ed49aad262cf75c28f1fc00095aa1309ce4a72080b869b0e48242",
+      524998
+    ],
+    "assets/index-3IRRn31O.css": [
+      "7aae566da3686d143d09995eb170f265fb74d570a5c1d5ba4c48ef6dacdd6d0d",
+      124138
+    ],
+    "assets/index-hi5hMYYC.js": [
+      "31bbb72716a90e4a4abe5146d6ec35aa017071d2fe76fd1b65736412e8059929",
+      373127
+    ],
+    "assets/manrope-cyrillic-wght-normal-Dvxsihut.woff2": [
+      "c268b459a9329e59fecf39a17618efd44c71735532048d60b12aab76a8c14914",
+      14500
+    ],
+    "assets/manrope-greek-wght-normal-DL7QRZyv.woff2": [
+      "2fb2e8cbfd52ae46179a8b6024eb162f1f9c6de3d22d6e3a30d8f395de7220be",
+      9444
+    ],
+    "assets/manrope-latin-ext-wght-normal-Ch3YOpNY.woff2": [
+      "3911b66d9f2e005a4b989223405d0e5032619c668597ba467cc76a23c8fffcfb",
+      15120
+    ],
+    "assets/manrope-latin-wght-normal-DHIcAJRg.woff2": [
+      "a30ddcd349703aff7464c34bef3fffdff405ee50c113440d7c8693c02d210972",
+      24836
+    ],
+    "assets/manrope-vietnamese-wght-normal-usUDDRr7.woff2": [
+      "6bbb044ab420e07edb0a3042d2eb314b85e83a0182e945a15ab3b9092668dfd5",
+      8520
+    ],
+    "assets/ort-wasm-simd-threaded-4byDm7i3.wasm": [
+      "06ba057753da3847e4c24f02d91ab133455b0817c69a44993a9a53a2146df9e3",
+      14264838
+    ],
+    "assets/ort-wasm-simd-threaded-BQJNh0bu.mjs": [
+      "c57ca56328877353a575e51bbca6f18450027d6c9bf2307a2cb2c41363b4de9f",
+      24381
+    ],
+    "assets/ort-wasm-simd-threaded.asyncify-CxOG5pUO.wasm": [
+      "49871f5a4409519797e127440868a6d1923339d9185907f301a5b2a1d90af082",
+      26861777
+    ],
+    "assets/ort-wasm-simd-threaded.asyncify-DXIbolS2.mjs": [
+      "0966b6105cd936744498aa60df7a22cbd47af3374dbc64a9ab561c08a71e3611",
+      53057
+    ],
+    "assets/unbounded-cyrillic-wght-normal-C627f1f8.woff2": [
+      "e30bf6a6063b6a47232bbd657e24c7cf4fdaf76fc2c50d92d9ee63e2ad2087cf",
+      31424
+    ],
+    "assets/unbounded-latin-ext-wght-normal-D6H-S6MW.woff2": [
+      "845e1c9fe2e9a7bfbedfeb447fbeba4bc1b5ecd6246277910ccdaad35a7a532c",
+      118348
+    ],
+    "assets/unbounded-latin-wght-normal-D5afBTBx.woff2": [
+      "22f9b928aa3928a896340422b54d690fbb5875c30eae4c106f029c61f2289fd6",
+      50904
+    ],
+    "assets/unbounded-vietnamese-wght-normal-rat7GD3o.woff2": [
+      "aa6b9cba3768a781df88a462a85ca40c6644662bb7d59ab4375ad1ff64f51251",
+      13884
+    ],
+    "plate.html": [
+      "b7d1917ae2158e49e23e4b1f04539673e7f969a4ce67777af1149a6c4f34ecbf",
+      643
+    ],
+    "assets/index-C6xHUsg2.js": [
+      "c8b748e5accdfebed43c2c7ad18321c7bd37d2a568dde049f46f0c070e1c7759",
+      15829
+    ],
+    "assets/index-CRf_05aO.css": [
+      "6026e102482115343c20b9b3bbdbe0aaed0decccaf39882e977a37fd423883d6",
+      126209
+    ],
+    "assets/index-CXKXK8wT.js": [
+      "e1ab3f33a45b49542648e241742e8e32aba54f3c9e2e40a353a5cdbfa18ee997",
+      395554
+    ],
+    "core.html": [
+      "f299e7770871f45b062711cfb2e43a7afa07143e6f315b6c378312bdebbb722b",
+      643
+    ],
+    "ocr/core/LICENSE": [
+      "c6596eb7be8581c18be736c846fb9173b69eccf6ef94c5135893ec56bd92ba08",
+      11358
+    ],
+    "ocr/core/tesseract-core-lstm.wasm.js": [
+      "eef5f8b2f8e20e150680b20adaec4a60babafee3adbe8a94583c81fee46e8680",
+      3896484
+    ],
+    "ocr/core/tesseract-core-relaxedsimd-lstm.wasm.js": [
+      "861a536cf9ef8e63cb644d57bab39c388f37f7d6b6f60024b741c5f6b39a59b3",
+      3905767
+    ],
+    "ocr/core/tesseract-core-relaxedsimd.wasm.js": [
+      "843074aa5bad1cc6421b74a86201768ced9f244795e4d81435435a61a40ce535",
+      4697227
+    ],
+    "ocr/core/tesseract-core-simd-lstm.wasm.js": [
+      "c58b46a4c796c0b8afccf77591d5b875b6896b45d402bbce8caa6f5362447b38",
+      3899472
+    ],
+    "ocr/core/tesseract-core-simd.wasm.js": [
+      "6b61ef4e911b5cf57e656bbfe983d6e2b3711a02dd164154ddda064566e8e09d",
+      4690932
+    ],
+    "ocr/core/tesseract-core.wasm.js": [
+      "0bc6ce3e5fbbd0cd89706cf2fd70960e3372f4f01ee24265b26990808aaeb286",
+      4687944
+    ],
+    "ocr/tessdata/eng.traineddata.gz.bin": [
+      "45b4cb346724ac1774f1c36f42f182b887bcdb28ebe63e6fff90ac41f3fcff91",
+      2952873
+    ],
+    "ocr/worker.min.js": [
+      "576b7df7e3393e137e51849357c9adb53fe7ac1bb69bfa06cf3d61520f182c6d",
+      111307
+    ],
+    "ocr/worker.min.js.LICENSE.txt": [
+      "45f54171aeaa1d10c0c1a66f374b7bba1f02472b1487fbe892eec04f840002ac",
+      466
+    ]
+  }
+}

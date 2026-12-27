@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- the app's own cache/share folder (the vocab passport copy for the share sheet).
+     v0.7.0: “Files” opens a file in another app through this provider: phone memory (external-path) and SD cards / USB
+     (root-path, /storage/XXXX-XXXX). Every grant is read-only and only for the one file in the ACTION_VIEW intent. -->
+<paths>
+    <cache-path name="share" path="share/" />
+    <external-path name="storage" path="." />
+    <root-path name="volumes" path="/storage/" />
+</paths>

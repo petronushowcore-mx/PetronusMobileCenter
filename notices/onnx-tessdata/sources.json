@@ -1,0 +1,170 @@
+{
+  "schema": "ocr-upstream-v1",
+  "files": {
+    "onnxruntime/LICENSE": {
+      "bytes": 1073,
+      "sha256": "2f07c72751aed99790b8a4869cf2311df85a860b22ded05fa22803587a48922c",
+      "git_blob": "48bc6bb4996ac924359e8e28b9ae88970e5ed3fc",
+      "urls": [
+        "https://github.com/microsoft/onnxruntime/blob/8d85527a010e294a26b274749f74294b2a32cec5/LICENSE",
+        "https://github.com/microsoft/onnxruntime/blob/2a43ec07e67df9263c7c56c15da76cc7f74d7b32/LICENSE"
+      ]
+    },
+    "onnxruntime/ThirdPartyNotices.txt": {
+      "bytes": 338088,
+      "sha256": "143764b952fdb1a7c69ce653bfba74a7744d6a8a573bfb73e235fba356c83de3",
+      "git_blob": "75af6ad7e3db5c34e9ff923734ea49056c578d5f",
+      "urls": [
+        "https://github.com/microsoft/onnxruntime/blob/8d85527a010e294a26b274749f74294b2a32cec5/ThirdPartyNotices.txt",
+        "https://github.com/microsoft/onnxruntime/blob/2a43ec07e67df9263c7c56c15da76cc7f74d7b32/ThirdPartyNotices.txt"
+      ]
+    },
+    "tessdata/LICENSE": {
+      "bytes": 11357,
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "git_blob": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+      "urls": [
+        "https://github.com/naptha/tessdata/blob/806cd9adc8c6e8abc11c782db1818c990576bebc/LICENSE"
+      ]
+    }
+  },
+  "onnxruntime_index": [
+    {
+      "package": "onnxruntime-web",
+      "version": "1.31.0-dev.20260914-8d85527a0",
+      "ref": "8d85527a010e294a26b274749f74294b2a32cec5",
+      "index_url": "https://github.com/microsoft/onnxruntime/blob/8d85527a010e294a26b274749f74294b2a32cec5/js/web/lib/index.ts",
+      "index_git_blob": "59a5151960a1fe035c89d7452ddc0670e613b8f6",
+      "index_local_sha256": "899268fa21c915b1c07cc7d66d0d76aa94a6abdeb3db5bad83b6e96ad5540f01",
+      "index_upstream_sha256": "899268fa21c915b1c07cc7d66d0d76aa94a6abdeb3db5bad83b6e96ad5540f01",
+      "same": true,
+      "lf": true
+    },
+    {
+      "package": "onnxruntime-web/node_modules/onnxruntime-common",
+      "version": "1.31.0-dev.20260911-2a43ec07e",
+      "ref": "2a43ec07e67df9263c7c56c15da76cc7f74d7b32",
+      "index_url": "https://github.com/microsoft/onnxruntime/blob/2a43ec07e67df9263c7c56c15da76cc7f74d7b32/js/common/lib/index.ts",
+      "index_git_blob": "d75e6a477258d36b6b46e4f0304815d4d59e815c",
+      "index_local_sha256": "fd6f0206ca6e6d5068547925c889b955fd4a6beaf83675da74c22b96fd631354",
+      "index_upstream_sha256": "fd6f0206ca6e6d5068547925c889b955fd4a6beaf83675da74c22b96fd631354",
+      "same": true,
+      "lf": true
+    }
+  ],
+  "tessdata_readme": {
+    "source": "https://github.com/naptha/tessdata/blob/806cd9adc8c6e8abc11c782db1818c990576bebc/README.md",
+    "git_blob": "927d463bdd0cf7441bc7903f30c03939efcc7314",
+    "sha256": "7e83e5899fd3883f10cc44c5b1b57550910b13ee759ed9a8ac57831e960cd7dd",
+    "bytes": 4408
+  },
+  "language_data": [
+    {
+      "package": "@tesseract.js-data/eng",
+      "version": "1.0.0",
+      "package_license": "MIT",
+      "source": "https://github.com/naptha/tessdata/blob/806cd9adc8c6e8abc11c782db1818c990576bebc/4.0.0_best_int/eng.traineddata.gz",
+      "revision": "806cd9adc8c6e8abc11c782db1818c990576bebc",
+      "git_blob": "730a6a59010b9440e38dd85f9fe6b6bf0637e6eb",
+      "bytes": 2952873,
+      "sha256": "45b4cb346724ac1774f1c36f42f182b887bcdb28ebe63e6fff90ac41f3fcff91",
+      "sha256_uncompressed": "5dc5d8d640a212c9d6184921ba103b186f50e0fed9ee716c53e6b312b400d747",
+      "data_version": "4.00.00alpha:eng:synth20170629:[1,36,0,1Ct3,3,16Mp3,3Lfys64Lfx96Lrx96Lfx512O1c1]",
+      "comparison": {
+        "source": "https://github.com/tesseract-ocr/tessdata_best/blob/e9f15884bc503cf905c8a1dbbc9cb14458152628/eng.traineddata",
+        "gitBlob": "176dc3220de7db34d3b3aecbfa42043a6038348b",
+        "bytes": 15400601,
+        "sha256": "8280aed0782fe27257a68ea10fe7ef324ca0f8d85bd2fd145d1c2b560bcb66ba",
+        "sections": [
+          {
+            "index": 17,
+            "inputLength": 11689099,
+            "outputLength": 1487596,
+            "inputSha256": "6b134d2386fc322b24df1f9d6bd768fe481a8c9c7657e31f4cfc6de3bf540cbc",
+            "outputSha256": "98174ddb48d3c1815c3ef404ed912b8ff1fef7bc2a9b1a99d9d41525b68bd703",
+            "equal": false
+          },
+          {
+            "index": 18,
+            "inputLength": 4322,
+            "outputLength": 4322,
+            "inputSha256": "c3e90e22c6bfc25365e5f5cdf09397e9e3fd58e07903b6d1f76a4450893601bf",
+            "outputSha256": "c3e90e22c6bfc25365e5f5cdf09397e9e3fd58e07903b6d1f76a4450893601bf",
+            "equal": true
+          },
+          {
+            "index": 19,
+            "inputLength": 3694794,
+            "outputLength": 3694794,
+            "inputSha256": "a5dabb1725487e85b364a49b095b5a9af5cc2720ef29c962189e4cf5294fc81c",
+            "outputSha256": "a5dabb1725487e85b364a49b095b5a9af5cc2720ef29c962189e4cf5294fc81c",
+            "equal": true
+          },
+          {
+            "index": 20,
+            "inputLength": 4738,
+            "outputLength": 4738,
+            "inputSha256": "7104fc60ebd9093f2ebfefd5bd27347a68fe9b6ce03be3135c8cbdabcdd99994",
+            "outputSha256": "7104fc60ebd9093f2ebfefd5bd27347a68fe9b6ce03be3135c8cbdabcdd99994",
+            "equal": true
+          },
+          {
+            "index": 21,
+            "inputLength": 6360,
+            "outputLength": 6360,
+            "inputSha256": "3a18fb4e5d2df0ffa66092609a4b07434c23160c90c2b9a315e3992e389a95fa",
+            "outputSha256": "3a18fb4e5d2df0ffa66092609a4b07434c23160c90c2b9a315e3992e389a95fa",
+            "equal": true
+          },
+          {
+            "index": 22,
+            "inputLength": 1012,
+            "outputLength": 1012,
+            "inputSha256": "a481e4cb27c2b832269a0578a1438c243a13228a70f9556162b7f06131d2e664",
+            "outputSha256": "a481e4cb27c2b832269a0578a1438c243a13228a70f9556162b7f06131d2e664",
+            "equal": true
+          },
+          {
+            "index": 23,
+            "inputLength": 80,
+            "outputLength": 80,
+            "inputSha256": "ed5d7a9fb300e22e52a742a84c8e700733065cb85c4f71f29460c27a4f6b740e",
+            "outputSha256": "ed5d7a9fb300e22e52a742a84c8e700733065cb85c4f71f29460c27a4f6b740e",
+            "equal": true
+          }
+        ]
+      }
+    }
+  ],
+  "originalModels": {
+    "submodule": "tesseract-ocr/tessdata_best",
+    "revision": "e9f15884bc503cf905c8a1dbbc9cb14458152628",
+    "parent": "https://github.com/naptha/tessdata/commit/b86746569320a6103cea84cc2b8d9ee74f0f45d3",
+    "script": {
+      "url": "https://github.com/naptha/tessdata/blob/b86746569320a6103cea84cc2b8d9ee74f0f45d3/gzip-integerize-traineddata.sh",
+      "gitBlob": "9033e777ee83db88dea75c3110f473ef5e407345",
+      "bytes": 601,
+      "sha256": "662e3170052d9f8e23d854be24069ae94c00e4c527df7fef2f62c355294faf1e"
+    },
+    "readme": {
+      "url": "https://github.com/tesseract-ocr/tessdata_best/blob/e9f15884bc503cf905c8a1dbbc9cb14458152628/README.md",
+      "gitBlob": "90ab65b4bab1c14c202ce685a85cb223d54d3de0",
+      "bytes": 473,
+      "sha256": "d414e9235b9222962c3bb33864f2d4d5d6cbe3aaff5bf858ee8dd513298b27c7"
+    },
+    "license": {
+      "url": "https://github.com/tesseract-ocr/tessdata_best/blob/e9f15884bc503cf905c8a1dbbc9cb14458152628/LICENSE",
+      "gitBlob": "d9a10c0d8e868ebf8da0b3dc95bb0be634c34bfe",
+      "bytes": 10173,
+      "sha256": "a6cba85bc92e0cff7a450b1d873c0eaa2e9fc96bf472df0247a26bec77bf3ff9"
+    },
+    "includedLicense": {
+      "path": "tessdata/LICENSE",
+      "start": 0,
+      "endExclusive": 10173
+    },
+    "converterInvocationRecorded": false,
+    "structure": "https://github.com/tesseract-ocr/tesseract/blob/5.3.2/src/ccutil/tessdatamanager.h",
+    "conversionExample": "https://github.com/tesseract-ocr/tesseract/blob/5.3.2/src/training/combine_tessdata.cpp#L201-L222"
+  }
+}

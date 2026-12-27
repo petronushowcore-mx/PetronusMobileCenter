@@ -1,0 +1,86 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 105 23% 96%;
+    --foreground: 155 24% 15%;
+    --card: 90 20% 99%;
+    --card-foreground: 155 24% 15%;
+    --popover: 90 20% 99%;
+    --popover-foreground: 155 24% 15%;
+    --primary: 151 26% 18%;
+    --primary-foreground: 90 30% 98%;
+    --secondary: 100 18% 92%;
+    --secondary-foreground: 155 24% 15%;
+    --muted: 100 15% 93%;
+    --muted-foreground: 150 8% 39%;
+    --accent: 83 75% 76%;
+    --accent-foreground: 155 24% 15%;
+    --destructive: 7 66% 48%;
+    --destructive-foreground: 0 20% 98%;
+    --border: 110 13% 86%;
+    --input: 110 13% 86%;
+    --ring: 132 48% 40%;
+    --radius: 0.875rem;
+  }
+
+  * {
+    @apply border-border;
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    margin: 0;
+    min-width: 320px;
+    min-height: 100dvh;
+    font-family: 'Manrope Variable', 'Segoe UI', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  button,
+  input,
+  select {
+    font: inherit;
+  }
+
+  button,
+  a,
+  input,
+  select {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button,
+  select {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  select:disabled {
+    cursor: not-allowed;
+  }
+
+  img {
+    max-width: 100%;
+  }
+
+  ::selection {
+    background: oklch(0.86 0.17 125);
+    color: oklch(0.24 0.04 155);
+  }
+
+  :focus-visible {
+    outline: 3px solid oklch(0.62 0.15 135);
+    outline-offset: 3px;
+  }
+}

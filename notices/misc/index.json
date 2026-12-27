@@ -1,0 +1,614 @@
+{
+  "packages": [
+    {
+      "name": "@esbuild/win32-x64",
+      "version": "0.27.2",
+      "dev": true,
+      "license": "MIT",
+      "npm": "https://registry.npmjs.org/@esbuild%2fwin32-x64/0.27.2",
+      "archive": "https://registry.npmjs.org/@esbuild/win32-x64/-/win32-x64-0.27.2.tgz",
+      "integrity": "sha512-sRdU18mcKf7F+YgheI/zGf5alZatMUTKj/jNS6l744f9u3WFu4v7twcUI9vu4mknF4Y9aDlblIie0IM+5xxaqQ==",
+      "repository": "https://github.com/evanw/esbuild",
+      "gitHead": "cd832972927f1f67b6d2cc895c06a8759c1cf309",
+      "files": [
+        {
+          "path": "texts/esbuild-xxhash.txt",
+          "bytes": 1068,
+          "sha256": "f566a9f97bacdaf00d9f21dd991e81dc11201c4e016c86b470799429a1c9a79c",
+          "url": "https://github.com/evanw/esbuild/blob/cd832972927f1f67b6d2cc895c06a8759c1cf309/internal/xxhash/LICENSE.txt",
+          "gitBlob": "24b53065f40b5d7d277a64375956ec19cb2123c5",
+          "role": "internal/xxhash"
+        },
+        {
+          "path": "texts/esbuild.txt",
+          "bytes": 1069,
+          "sha256": "b40ec5baec7bb34fa5b1c09521fa3cd52d5fad7adafed74932a2010d3612a681",
+          "url": "https://github.com/evanw/esbuild/blob/cd832972927f1f67b6d2cc895c06a8759c1cf309/LICENSE.md",
+          "gitBlob": "2027e8dcf3787f5aac9fcd835e2b80cb75a39211",
+          "role": "project"
+        }
+      ],
+      "source": {
+        "commit": "cd832972927f1f67b6d2cc895c06a8759c1cf309",
+        "match": "npm gitHead"
+      },
+      "uses": [
+        "plates/plate",
+        "plates/core",
+        "modules/typing"
+      ],
+      "archiveHashVerified": true,
+      "coverage": "license-and-notices"
+    },
+    {
+      "name": "@humanfs/types",
+      "version": "0.15.0",
+      "dev": true,
+      "license": "Apache-2.0",
+      "npm": "https://registry.npmjs.org/@humanfs%2ftypes/0.15.0",
+      "archive": "https://registry.npmjs.org/@humanfs/types/-/types-0.15.0.tgz",
+      "integrity": "sha512-ZZ1w0aoQkwuUuC7Yf+7sdeaNfqQiiLcSRbfI08oAxqLtpXQr9AIVX7Ay7HLDuiLYAaFPu8oBYNq/QIi9URHJ3Q==",
+      "repository": "https://github.com/humanwhocodes/humanfs",
+      "gitHead": "85069f193cbacc371c3beb649ce746f8c5a493be",
+      "files": [
+        {
+          "path": "texts/humanfs-apache.txt",
+          "bytes": 11357,
+          "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+          "url": "https://github.com/humanwhocodes/humanfs/blob/85069f193cbacc371c3beb649ce746f8c5a493be/packages/core/LICENSE",
+          "gitBlob": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+          "role": "same-project-license-example"
+        },
+        {
+          "path": "texts/humanfs-types-readme.txt",
+          "bytes": 23,
+          "sha256": "d2b58ab7545711127fbbda1c5b518822d03ae782a4a64a5f49104893e893d6ca",
+          "archivePath": "package/README.md",
+          "sourceSha256": "e1076e47ea96eef79e05496912ad03a9fa8031e1bf4847aab1a9554aef5cc5c0",
+          "start": 474,
+          "endExclusive": 497
+        }
+      ],
+      "source": {
+        "commit": "85069f193cbacc371c3beb649ce746f8c5a493be",
+        "match": "npm gitHead",
+        "files": [
+          {
+            "archivePath": "package/package.json",
+            "gitPath": "packages/types/package.json",
+            "gitBlob": "bdbeff88fcf6c95e546c3868975296b9f83005b2"
+          },
+          {
+            "archivePath": "package/README.md",
+            "gitPath": "packages/types/README.md",
+            "gitBlob": "7a476fce766818297091124810ff69e8414032e0"
+          }
+        ]
+      },
+      "packageAuthor": "Nicholas C. Zakas",
+      "uses": [
+        "plates/core"
+      ],
+      "archiveHashVerified": true,
+      "coverage": "declared-license-with-same-repository-text"
+    },
+    {
+      "name": "dlv",
+      "version": "1.1.3",
+      "dev": true,
+      "license": "MIT",
+      "npm": "https://registry.npmjs.org/dlv/1.1.3",
+      "archive": "https://registry.npmjs.org/dlv/-/dlv-1.1.3.tgz",
+      "integrity": "sha512-+HlytyjlPKnIG8XuRG8WvmBP8xs8P71y+SKKS6ZXWoEgLuePxtDoUEiH7WkdePWrQ5JBpE6aoVqfZfJUQkjXwA==",
+      "repository": "https://github.com/developit/dlv",
+      "gitHead": "e636db817a96e4ca4710b407163fb992748b3b80",
+      "files": [
+        {
+          "path": "texts/dlv-package.txt",
+          "bytes": 127,
+          "sha256": "5eb96a2156a740f90897e57ec79ab6bbc2e5813ab2162dc0608d730530c002aa",
+          "archivePath": "package/package.json",
+          "sourceSha256": "d0355a98f75d3547e341ff1cbade270c5d5e9b109dd2b03163178c58b8d525d2",
+          "start": 609,
+          "endExclusive": 736,
+          "role": "package-metadata"
+        },
+        {
+          "path": "texts/dlv.txt",
+          "bytes": 53,
+          "sha256": "7b728b208b5df952ad69b3fc863f86d236a4610164af284cd9adc1f164ee4c73",
+          "archivePath": "package/README.md",
+          "sourceSha256": "9c859d9401ff1e3c62d84595ae8fb368787a6e89cd819b811be06abb2cde26db",
+          "start": 1857,
+          "endExclusive": 1910
+        }
+      ],
+      "source": {
+        "commit": "e636db817a96e4ca4710b407163fb992748b3b80",
+        "match": "npm gitHead",
+        "files": [
+          {
+            "archivePath": "package/README.md",
+            "gitPath": "README.md",
+            "gitBlob": "6a8429d367f7b954a184d571dc24a22b63b792cd"
+          },
+          {
+            "archivePath": "package/package.json",
+            "gitPath": "package.json",
+            "gitBlob": "0aaeb6ffd14a966d3b17299f9d85e2fa24deac30"
+          }
+        ]
+      },
+      "packageAuthor": "Jason Miller",
+      "uses": [
+        "plates/plate",
+        "plates/core",
+        "modules/typing"
+      ],
+      "archiveHashVerified": true,
+      "coverage": "metadata-and-link",
+      "licenseLink": {
+        "readme": {
+          "url": "https://github.com/developit/dlv/blob/e636db817a96e4ca4710b407163fb992748b3b80/README.md",
+          "gitBlob": "6a8429d367f7b954a184d571dc24a22b63b792cd",
+          "bytes": 2020,
+          "sha256": "9c859d9401ff1e3c62d84595ae8fb368787a6e89cd819b811be06abb2cde26db"
+        },
+        "package": {
+          "url": "https://github.com/developit/dlv/blob/e636db817a96e4ca4710b407163fb992748b3b80/package.json",
+          "gitBlob": "0aaeb6ffd14a966d3b17299f9d85e2fa24deac30",
+          "bytes": 794,
+          "sha256": "d0355a98f75d3547e341ff1cbade270c5d5e9b109dd2b03163178c58b8d525d2"
+        },
+        "generator": {
+          "url": "https://github.com/developit/oss.ninja/blob/92643be13a90935a93b0c51e4ebf54e24371de1e/README.md",
+          "gitBlob": "47cb98b6a04f5e277c89ad5dd1acff596dfd3d74",
+          "bytes": 1049,
+          "sha256": "c26530cffd4a440bf06821ecb95b3969f19fc7e6a9f74b8e2f1266e097507e05"
+        },
+        "fields": {
+          "url": "https://github.com/developit/oss.ninja/blob/92643be13a90935a93b0c51e4ebf54e24371de1e/src/routes/license/index.js",
+          "gitBlob": "7761c570cb622693bcbdf9e61776525025796814",
+          "bytes": 2340,
+          "sha256": "4c94d0b4f84d0c44050f13c0af7c2dd94dbcaea96ac9c5c428c5d21fb7ddb630"
+        },
+        "historicalRenderedTextVerified": false
+      }
+    },
+    {
+      "name": "esrecurse",
+      "version": "4.3.0",
+      "dev": true,
+      "license": "BSD-2-Clause",
+      "npm": "https://registry.npmjs.org/esrecurse/4.3.0",
+      "archive": "https://registry.npmjs.org/esrecurse/-/esrecurse-4.3.0.tgz",
+      "integrity": "sha512-KmfKL3b6G+RXvP8N1vr3Tq1kL/oCFgn2NYXEtqP8/L3pKapUA4G8cFVaoF3SU323CD4XypR/ffioHmkti6/Tag==",
+      "repository": "https://github.com/estools/esrecurse",
+      "gitHead": "8ceb63797813d9ac69572a671b95cf58ffdf35b6",
+      "files": [
+        {
+          "path": "texts/esrecurse-header.txt",
+          "bytes": 1330,
+          "sha256": "93a2af4d556efacc486b1b5863376a874463de44ae6f7e3e3d3d454a0589a374",
+          "archivePath": "package/esrecurse.js",
+          "sourceSha256": "aa99847033c240a621fe987f0e06b754f388f22abd11a05bdf9cdd00794b7350",
+          "start": 0,
+          "endExclusive": 1330
+        },
+        {
+          "path": "texts/esrecurse.txt",
+          "bytes": 1403,
+          "sha256": "cb1764d4708e870cc694de13d499af2e6ee98d2751026e3a3f79de608f4f4ea0",
+          "archivePath": "package/README.md",
+          "sourceSha256": "a7007c78c9d9da690ef6cdb0e7a3427d05832edb00abd1f5a9882700d73be4ad",
+          "start": 3699,
+          "endExclusive": 5102
+        }
+      ],
+      "source": {
+        "commit": "8ceb63797813d9ac69572a671b95cf58ffdf35b6",
+        "match": "npm gitHead",
+        "files": [
+          {
+            "archivePath": "package/README.md",
+            "gitPath": "README.md",
+            "gitBlob": "ffea6b434a4a633020ae0c35c729772069be0f16"
+          },
+          {
+            "archivePath": "package/package.json",
+            "gitPath": "package.json",
+            "gitBlob": "dec5b1bc1fd3ac43e74d7a575cc6bb98b453b2e3"
+          }
+        ]
+      },
+      "uses": [
+        "plates/plate",
+        "plates/core",
+        "modules/typing"
+      ],
+      "archiveHashVerified": true,
+      "coverage": "license-and-notices"
+    },
+    {
+      "name": "guid-typescript",
+      "version": "1.0.9",
+      "dev": false,
+      "license": "ISC",
+      "npm": "https://registry.npmjs.org/guid-typescript/1.0.9",
+      "archive": "https://registry.npmjs.org/guid-typescript/-/guid-typescript-1.0.9.tgz",
+      "integrity": "sha512-Y8T4vYhEfwJOTbouREvG+3XDsjr8E3kIr7uf+JZ0BYloFsttiHU0WfvANVsR7TxNUJa/WpCnw/Ino/p+DeBhBQ==",
+      "repository": "https://github.com/NicolasDeveloper/guid-typescript",
+      "gitHead": "1870de806c3db7ba46c5b8a1387c60fc9dda9284",
+      "files": [
+        {
+          "path": "texts/guid-typescript.txt",
+          "bytes": 45,
+          "sha256": "7cc0560830d2c4133612f94a2815dc0ee284034ff4c85683593e27403ef22f13",
+          "sourceSha256": "ed86856ee95fe87eadd8552b6803a85b7fb4f6cce08603bf9c8385972b5badb6",
+          "start": 351,
+          "endExclusive": 396,
+          "role": "package-metadata",
+          "archivePath": "package/package.json"
+        }
+      ],
+      "registryAuthor": "nicolas",
+      "comparison": {
+        "repository": "https://github.com/snico-dev/guid-typescript",
+        "commit": "f110c1f42b5c784511e322531e97928c2d8ffb1c",
+        "observedPackageVersion": "1.0.8",
+        "packageJsonGitBlob": "02e9b012749000ad3751160a6c99c31745f7a637"
+      },
+      "uses": [
+        "plates/plate",
+        "plates/core"
+      ],
+      "archiveHashVerified": true,
+      "coverage": "metadata-only"
+    },
+    {
+      "name": "imurmurhash",
+      "version": "0.1.4",
+      "dev": true,
+      "license": "MIT",
+      "npm": "https://registry.npmjs.org/imurmurhash/0.1.4",
+      "archive": "https://registry.npmjs.org/imurmurhash/-/imurmurhash-0.1.4.tgz",
+      "integrity": "sha512-JmXMZ6wuvDmLiHEml9ykzqO6lwFbof0GG4IkcGaENdCRDDmMVnny7s5HsIgHCbaq0w2MyPhDqkhTUgS2LU2PHA==",
+      "repository": "https://github.com/jensyt/imurmurhash-js",
+      "gitHead": null,
+      "files": [
+        {
+          "path": "texts/imurmurhash-license.txt",
+          "bytes": 1090,
+          "sha256": "fa0943ddcaa857d901a9eb92254d89876297ecdfbc884d294a927df08ebcbbe8",
+          "url": "https://github.com/jensyt/imurmurhash-js/blob/9f40361c7e2835a9b7b8eaa1cbab2a9f94ee22a2/LICENSE",
+          "gitBlob": "3976989301b8efebc6140f6bd929ba1109e3f2f3",
+          "role": "project"
+        },
+        {
+          "path": "texts/imurmurhash.txt",
+          "bytes": 1095,
+          "sha256": "338b862a4b5959b1583d99ab35801b23375150693c6cc3bf8fcd9156a0e25ddd",
+          "archivePath": "package/README.md",
+          "sourceSha256": "4491517f7deb68d0b2a3bb590e785e276a60f12448447a9650d0bd50161a101c",
+          "start": 3668,
+          "endExclusive": 4763
+        }
+      ],
+      "source": {
+        "commit": "9f40361c7e2835a9b7b8eaa1cbab2a9f94ee22a2",
+        "match": "tag 0.1.4",
+        "files": [
+          {
+            "archivePath": "package/README.md",
+            "gitPath": "README.md",
+            "gitBlob": "f35b20a0ef5bfeb5e8159dae696f8d5034bb3bf1"
+          },
+          {
+            "archivePath": "package/package.json",
+            "gitPath": "package.json",
+            "gitBlob": "8a93edb55a22452c643c85e6ad8e8a8bf0a3fad9"
+          }
+        ]
+      },
+      "uses": [
+        "plates/plate",
+        "plates/core",
+        "modules/typing"
+      ],
+      "archiveHashVerified": true,
+      "coverage": "license-and-notices"
+    },
+    {
+      "name": "keyv",
+      "version": "4.5.4",
+      "dev": true,
+      "license": "MIT",
+      "npm": "https://registry.npmjs.org/keyv/4.5.4",
+      "archive": "https://registry.npmjs.org/keyv/-/keyv-4.5.4.tgz",
+      "integrity": "sha512-oxVHkHR/EJf2CNXnWxRLW6mg7JyCCUcG0DtEGmL2ctUo1PNTin1PUil+r/+4r5MpVgC/fn1kjsx7mjSujKqIpw==",
+      "repository": "https://github.com/jaredwray/keyv",
+      "gitHead": null,
+      "files": [
+        {
+          "path": "texts/keyv-readme.txt",
+          "bytes": 30,
+          "sha256": "7c52c9115673b3e47e2a78c9c911558b7b2f23b144a3927e5fa862e1409727ba",
+          "archivePath": "package/README.md",
+          "sourceSha256": "c39e1b3f735bb9302eb3cbd84aeb48c4311db64381f9e0a1aa4a61ddf59ce890",
+          "start": 15601,
+          "endExclusive": 15631
+        },
+        {
+          "path": "texts/keyv.txt",
+          "bytes": 1108,
+          "sha256": "1f7dca26d2d328c3dbb9b6fe3b15ec3cda08ffe2288e47b73d617454b256f959",
+          "url": "https://github.com/jaredwray/keyv/blob/e4d608eccdfc094b80f6e9545c5307ee0810af72/LICENSE",
+          "gitBlob": "a6bad1d22eee07f080af7cfd70e9958d556d9303",
+          "role": "project"
+        }
+      ],
+      "source": {
+        "commit": "e4d608eccdfc094b80f6e9545c5307ee0810af72",
+        "match": "4.5.4 release commit",
+        "files": [
+          {
+            "archivePath": "package/README.md",
+            "gitPath": "packages/keyv/README.md",
+            "gitBlob": "294a30efb22c3c35cfa87b5b3a8de7ab629a967e"
+          },
+          {
+            "archivePath": "package/package.json",
+            "gitPath": "packages/keyv/package.json",
+            "gitBlob": "a830461131e125429eff465235f2de04e33219aa"
+          }
+        ]
+      },
+      "uses": [
+        "plates/plate",
+        "plates/core",
+        "modules/typing"
+      ],
+      "archiveHashVerified": true,
+      "coverage": "license-and-notices"
+    },
+    {
+      "name": "natural-compare",
+      "version": "1.4.0",
+      "dev": true,
+      "license": "MIT",
+      "npm": "https://registry.npmjs.org/natural-compare/1.4.0",
+      "archive": "https://registry.npmjs.org/natural-compare/-/natural-compare-1.4.0.tgz",
+      "integrity": "sha512-OWND8ei3VtNC9h7V60qff3SVobHr996CTwgxubgyQYEpg290h9J0buyECNNJexkFm5sOajh5G116RYA1c8ZMSw==",
+      "repository": "https://github.com/litejs/natural-compare-lite",
+      "gitHead": "eec83eee67cfac84d6db30cdd65363f155673770",
+      "files": [
+        {
+          "path": "texts/natural-compare-later.txt",
+          "bytes": 1087,
+          "sha256": "353fe762ba595bf1ffe786acf0f5984bb164205901d74f258af195fc8228c67d",
+          "url": "https://github.com/litejs/natural-compare-lite/blob/6b42bc713dca62f35b927cd06b69a82e297f019b/LICENSE",
+          "gitBlob": "984718959d98ce1a536922445739207b7944c8b9",
+          "role": "project-later"
+        },
+        {
+          "path": "texts/natural-compare.txt",
+          "bytes": 140,
+          "sha256": "b1a41a2bed2722f10267002c9cc5d3675622962ad8487c4de28ee720ac92bd2e",
+          "archivePath": "package/README.md",
+          "sourceSha256": "ced6cb1fe6ee15a32c63ea8c7e0425454e80456a890c6df3909429530566d40a",
+          "start": 3212,
+          "endExclusive": 3352
+        }
+      ],
+      "source": {
+        "commit": "eec83eee67cfac84d6db30cdd65363f155673770",
+        "match": "npm gitHead"
+      },
+      "supplement": {
+        "commit": "6b42bc713dca62f35b927cd06b69a82e297f019b",
+        "packageName": "natural-compare-lite",
+        "packageVersion": "1.4.0",
+        "packageJsonGitBlob": "8f204463f2f1607ee8a9763fea98887cab60345d",
+        "releaseDate": "2016-07-22",
+        "licenseDate": "2024-10-11"
+      },
+      "packageAuthor": "Lauri Rooden",
+      "uses": [
+        "plates/plate",
+        "plates/core",
+        "modules/typing"
+      ],
+      "archiveHashVerified": true,
+      "coverage": "notice-with-later-project-license"
+    },
+    {
+      "name": "tr46",
+      "version": "0.0.3",
+      "dev": false,
+      "license": "MIT",
+      "npm": "https://registry.npmjs.org/tr46/0.0.3",
+      "archive": "https://registry.npmjs.org/tr46/-/tr46-0.0.3.tgz",
+      "integrity": "sha512-N3WMsuqV66lT30CrXNbEjx4GEwlow3v6rr4mCcv6prnfwhS01rkgyFdjPNBYd9br7LpXV1+Emh01fHnq2Gdgrw==",
+      "repository": "https://github.com/Sebmaster/tr46.js",
+      "gitHead": "a8009f9ce80ff5dbe71dd71e203afe4e4c878d28",
+      "files": [
+        {
+          "path": "texts/tr46-package.txt",
+          "bytes": 67,
+          "sha256": "18d39fe865715cb25e80b28d6fa73f784b972a2a692ea07ae9d53e3b8c050e66",
+          "archivePath": "package/package.json",
+          "sourceSha256": "615087f58ee138fd35c2b414c355b72e36e5919725b8aecc1c34f6a5585b9779",
+          "start": 453,
+          "endExclusive": 520,
+          "role": "package-metadata"
+        },
+        {
+          "path": "texts/tr46.txt",
+          "bytes": 1081,
+          "sha256": "eeed1ca176eebad5c73870e233cfff03981fecd319c969475dfa3633036c336b",
+          "url": "https://github.com/jsdom/tr46/blob/3a6f29721e7063b9ffd421e461a54beae6170001/LICENSE.md",
+          "gitBlob": "e90f20a5cc7763e1ad07e5c15c193c51cdf3182b",
+          "role": "project-later-same-package-json"
+        }
+      ],
+      "source": {
+        "commit": "a8009f9ce80ff5dbe71dd71e203afe4e4c878d28",
+        "match": "npm gitHead",
+        "files": [
+          {
+            "archivePath": "package/package.json",
+            "gitPath": "package.json",
+            "gitBlob": "b6826da1f7817f97ad6d307d698ad2004807c40a"
+          }
+        ]
+      },
+      "supplement": {
+        "commit": "3a6f29721e7063b9ffd421e461a54beae6170001",
+        "packageJsonGitBlob": "b6826da1f7817f97ad6d307d698ad2004807c40a",
+        "releaseDate": "2016-01-20",
+        "licenseDate": "2016-08-02"
+      },
+      "packageAuthor": "Sebastian Mayr",
+      "uses": [
+        "plates/core"
+      ],
+      "archiveHashVerified": true,
+      "coverage": "declaration-with-later-project-license"
+    },
+    {
+      "name": "victory-vendor",
+      "version": "36.9.2",
+      "dev": false,
+      "license": "MIT AND ISC",
+      "npm": "https://registry.npmjs.org/victory-vendor/36.9.2",
+      "archive": "https://registry.npmjs.org/victory-vendor/-/victory-vendor-36.9.2.tgz",
+      "integrity": "sha512-PnpQQMuxlwYdocC8fIJqVXvkeViHYzotI+NJrCuav0ZYFoq912ZHBk3mCeuj+5/VpodOjPe1z0Fk2ihgzlXqjQ==",
+      "repository": "https://github.com/FormidableLabs/victory",
+      "gitHead": null,
+      "files": [
+        {
+          "path": "texts/victory-vendor-readme.txt",
+          "bytes": 181,
+          "sha256": "89a1b11ed159d4757d550e4d3ecd156016bec7b16a80031122de0a2a62a684fc",
+          "archivePath": "package/README.md",
+          "sourceSha256": "f5f116bca6bb3ea302bede231b04725a41199136b6b168d9c22c15f06297dc81",
+          "start": 2014,
+          "endExclusive": 2195
+        },
+        {
+          "path": "texts/victory-vendor/d3-array.txt",
+          "bytes": 731,
+          "sha256": "faa682e3e430941f958d26180458f5934a62f58dac4d70ccdd15608c15d0f884",
+          "archivePath": "package/lib-vendor/d3-array/LICENSE"
+        },
+        {
+          "path": "texts/victory-vendor/d3-color.txt",
+          "bytes": 731,
+          "sha256": "faa682e3e430941f958d26180458f5934a62f58dac4d70ccdd15608c15d0f884",
+          "archivePath": "package/lib-vendor/d3-color/LICENSE"
+        },
+        {
+          "path": "texts/victory-vendor/d3-ease.txt",
+          "bytes": 1504,
+          "sha256": "b989d9085148d21ff64a75e14462aefa06b2589a55553b07b1460c70081c7d08",
+          "archivePath": "package/lib-vendor/d3-ease/LICENSE"
+        },
+        {
+          "path": "texts/victory-vendor/d3-format.txt",
+          "bytes": 731,
+          "sha256": "e008c5e25a6be382593089c29bfabbc553c6378eee02895aec46ce396cc404ee",
+          "archivePath": "package/lib-vendor/d3-format/LICENSE"
+        },
+        {
+          "path": "texts/victory-vendor/d3-interpolate.txt",
+          "bytes": 731,
+          "sha256": "e008c5e25a6be382593089c29bfabbc553c6378eee02895aec46ce396cc404ee",
+          "archivePath": "package/lib-vendor/d3-interpolate/LICENSE"
+        },
+        {
+          "path": "texts/victory-vendor/d3-path.txt",
+          "bytes": 731,
+          "sha256": "0ab21426fad1e8b819ea8ab4c7faf5a24d4fca9c01572fe722490d600bba0d22",
+          "archivePath": "package/lib-vendor/d3-path/LICENSE"
+        },
+        {
+          "path": "texts/victory-vendor/d3-scale.txt",
+          "bytes": 731,
+          "sha256": "e008c5e25a6be382593089c29bfabbc553c6378eee02895aec46ce396cc404ee",
+          "archivePath": "package/lib-vendor/d3-scale/LICENSE"
+        },
+        {
+          "path": "texts/victory-vendor/d3-shape.txt",
+          "bytes": 731,
+          "sha256": "e008c5e25a6be382593089c29bfabbc553c6378eee02895aec46ce396cc404ee",
+          "archivePath": "package/lib-vendor/d3-shape/LICENSE"
+        },
+        {
+          "path": "texts/victory-vendor/d3-time-format.txt",
+          "bytes": 731,
+          "sha256": "e008c5e25a6be382593089c29bfabbc553c6378eee02895aec46ce396cc404ee",
+          "archivePath": "package/lib-vendor/d3-time-format/LICENSE"
+        },
+        {
+          "path": "texts/victory-vendor/d3-time.txt",
+          "bytes": 731,
+          "sha256": "e008c5e25a6be382593089c29bfabbc553c6378eee02895aec46ce396cc404ee",
+          "archivePath": "package/lib-vendor/d3-time/LICENSE"
+        },
+        {
+          "path": "texts/victory-vendor/d3-timer.txt",
+          "bytes": 731,
+          "sha256": "e008c5e25a6be382593089c29bfabbc553c6378eee02895aec46ce396cc404ee",
+          "archivePath": "package/lib-vendor/d3-timer/LICENSE"
+        },
+        {
+          "path": "texts/victory-vendor/d3-voronoi.txt",
+          "bytes": 2656,
+          "sha256": "ad6cf57648385d6c40a29f73c55e42922dd793823df5ea265ccd834873bf09b9",
+          "archivePath": "package/lib-vendor/d3-voronoi/LICENSE"
+        },
+        {
+          "path": "texts/victory-vendor/internmap.txt",
+          "bytes": 726,
+          "sha256": "9ea8903938dab5f12c4572d60725069bec2d1b0dc3bcc210b09bae946a5ebb1f",
+          "archivePath": "package/lib-vendor/internmap/LICENSE"
+        },
+        {
+          "path": "texts/victory.txt",
+          "bytes": 1626,
+          "sha256": "34dee5fd5e5cc756efb5ad4d64652bce719bdf5e900ca5d7538253e737930bc4",
+          "url": "https://github.com/FormidableLabs/victory/blob/dd86278d205f3f306e2ab38c317a6f9c56f0a6f8/LICENSE.txt",
+          "gitBlob": "4d33f1aba85636b665016cabb1b991209177c606",
+          "role": "project"
+        }
+      ],
+      "source": {
+        "commit": "dd86278d205f3f306e2ab38c317a6f9c56f0a6f8",
+        "match": "tag v36.9.2",
+        "files": [
+          {
+            "archivePath": "package/README.md",
+            "gitPath": "packages/victory-vendor/README.md",
+            "gitBlob": "66e08af8f9de821777ad3dff4badc0d08e2ba2f0"
+          }
+        ],
+        "packageMetadata": {
+          "path": "packages/victory-vendor/package.json",
+          "gitBlob": "4a690e2c87f9547610517a04b08a9d35519f4d3f",
+          "fields": [
+            "name",
+            "version",
+            "license"
+          ]
+        }
+      },
+      "uses": [
+        "plates/plate",
+        "plates/core",
+        "modules/typing"
+      ],
+      "archiveHashVerified": true,
+      "coverage": "license-and-notices"
+    }
+  ]
+}

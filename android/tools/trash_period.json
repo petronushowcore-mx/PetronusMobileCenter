@@ -1,0 +1,19 @@
+{
+  "_": "Single source of retention periods. Default 21 days, range 1 to 3650. Zero is invalid. The maximum in years is a display label.",
+  "default_days": 21,
+  "min_days": 1,
+  "max_days": 3650,
+  "max_years": 10,
+  "_auto": "Automatic cleanup is off by default. Each bin has its own setting. Permanent deletion requires manual action unless the user enables that setting.",
+  "auto_clean_default": false,
+  "auto_kinds_server": [
+    "mcc",
+    "exec",
+    "task",
+    "app"
+  ],
+  "auto_kinds_app": [
+    "ideas",
+    "files"
+  ]
+}

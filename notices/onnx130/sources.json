@@ -1,0 +1,116 @@
+{
+  "schema": "onnxruntime-notices-v1",
+  "release": {
+    "tag": "v1.30.0",
+    "url": "https://github.com/microsoft/onnxruntime/releases/tag/v1.30.0",
+    "commit": "f2c39fe2f838cf35ce7da92824f5a5e3ee6e88a7"
+  },
+  "packages": [
+    {
+      "slot": "onnxruntime-node",
+      "lock_entry": "node_modules/onnxruntime-node",
+      "npm": {
+        "name": "onnxruntime-node",
+        "version": "1.30.0",
+        "license": "MIT",
+        "metadata": "https://registry.npmjs.org/onnxruntime-node/1.30.0",
+        "repository": "git+https://github.com/Microsoft/onnxruntime.git",
+        "gitHead": null,
+        "dist": {
+          "tarball": "https://registry.npmjs.org/onnxruntime-node/-/onnxruntime-node-1.30.0.tgz",
+          "integrity": "sha512-twhs1C2C/BFkz1yc5OY0KIU2GUq6DURO7hD4bx5Q2Qy3nAMJwRXW8xU3NVczE29VA9lolLOYepoD8fjTGOfIqw==",
+          "shasum": "8d4c4a75f31088ec846f08cccb62f3272a7bf44a"
+        },
+        "dependencies_checked": {
+          "onnxruntime-common": "1.30.0"
+        }
+      },
+      "release_manifest": {
+        "path": "js/node/package.json",
+        "git_blob": "03c8868e8244c2a5aafbb5394a92b516718047d3",
+        "bytes": 1601,
+        "sha256": "0b8e0299db98e9b6d91272e696cc6f5579eefa146dcc9133d79b1c95b7a42569",
+        "name": "onnxruntime-node",
+        "version": "1.30.0",
+        "license": "MIT",
+        "url": "https://github.com/microsoft/onnxruntime/blob/f2c39fe2f838cf35ce7da92824f5a5e3ee6e88a7/js/node/package.json"
+      }
+    },
+    {
+      "slot": "onnxruntime-common",
+      "lock_entry": "node_modules/onnxruntime-common",
+      "npm": {
+        "name": "onnxruntime-common",
+        "version": "1.30.0",
+        "license": "MIT",
+        "metadata": "https://registry.npmjs.org/onnxruntime-common/1.30.0",
+        "repository": "git+https://github.com/Microsoft/onnxruntime.git",
+        "gitHead": null,
+        "dist": {
+          "tarball": "https://registry.npmjs.org/onnxruntime-common/-/onnxruntime-common-1.30.0.tgz",
+          "integrity": "sha512-7fdVWjAID1dVhH/G8qK3APARunV4VkBFoCQAP7qp4Wkab0mrorvmc+sqiT+mKXOzDqdjN5j+/Z9nb4gzNPWcyA==",
+          "shasum": "acbfc14f84a8cdfa087535212ae5f01255469441"
+        }
+      },
+      "release_manifest": {
+        "path": "js/common/package.json",
+        "git_blob": "b0cda8ab4e74bd32c8f2bbc8188bf4204cfcf581",
+        "bytes": 977,
+        "sha256": "4266741a80346e25820ccc494fbffb95e2f652b6dfb5585025be44df3b0d6722",
+        "name": "onnxruntime-common",
+        "version": "1.30.0",
+        "license": "MIT",
+        "url": "https://github.com/microsoft/onnxruntime/blob/f2c39fe2f838cf35ce7da92824f5a5e3ee6e88a7/js/common/package.json"
+      }
+    }
+  ],
+  "files": [
+    {
+      "path": "LICENSE",
+      "git_blob": "48bc6bb4996ac924359e8e28b9ae88970e5ed3fc",
+      "bytes": 1073,
+      "sha256": "2f07c72751aed99790b8a4869cf2311df85a860b22ded05fa22803587a48922c",
+      "url": "https://github.com/microsoft/onnxruntime/blob/f2c39fe2f838cf35ce7da92824f5a5e3ee6e88a7/LICENSE",
+      "local": "../onnx-tessdata/onnxruntime/LICENSE",
+      "git_blob_match": true
+    },
+    {
+      "path": "ThirdPartyNotices.txt",
+      "git_blob": "75af6ad7e3db5c34e9ff923734ea49056c578d5f",
+      "bytes": 338088,
+      "sha256": "143764b952fdb1a7c69ce653bfba74a7744d6a8a573bfb73e235fba356c83de3",
+      "url": "https://github.com/microsoft/onnxruntime/blob/f2c39fe2f838cf35ce7da92824f5a5e3ee6e88a7/ThirdPartyNotices.txt",
+      "local": "../onnx-tessdata/onnxruntime/ThirdPartyNotices.txt",
+      "git_blob_match": true
+    }
+  ],
+  "inputs": [
+    {
+      "path": "../../web/plates/third-party.json",
+      "sha256": "327f5b98efc6ae3c93c576712587cf6e934093f8c7af1ae5b5f9f030b661e5f4",
+      "bytes": 146142
+    },
+    {
+      "path": "../../web/plates/core/package-lock.json",
+      "sha256": "c612c10e927c1eb4051910667df0196eb3061ac34734707d640758db65a00705",
+      "bytes": 288123
+    },
+    {
+      "path": "../../web/plates/plate/package-lock.json",
+      "sha256": "ea2611bada7be9c4f443751fcd3eb396fc6458cd87d22aaf12d4371cb6dcd463",
+      "bytes": 270202
+    }
+  ],
+  "checks": {
+    "npm_name_version_license_match_release": true,
+    "npm_integrity_and_tarball_url_match_both_locks": true,
+    "npm_gitHead_available": false,
+    "npm_archives_inspected": false,
+    "git_blob_algorithm": "sha1('blob ' + byte_length + NUL + file_bytes)"
+  },
+  "readme": {
+    "path": "README.md",
+    "sha256": "3f46d6bb2409204a3395f71e874407226dd1892aca1685a086e9b24468c7bf5c",
+    "bytes": 2265
+  }
+}

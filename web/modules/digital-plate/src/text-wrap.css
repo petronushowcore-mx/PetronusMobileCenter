@@ -1,0 +1,11 @@
+/* Wrap long names from scans, imports and recognition results without widening the page. */
+.result-heading, .result-heading > *, .ingredient-main, .ingredient-main > div, .meal-info, .selected-product, .product-result > span,
+.mine-pick > span, .review-panel, .save-bar-total, .toast span, .data-notice p, .modal-header > div { min-width: 0; }
+.result-heading h2, .ingredient-main strong, .meal-info h3, .meal-info > p, .selected-product h3, .product-result strong,
+.review-panel h2, .review-panel p, .alternatives button, .save-bar-total span, .toast span, .data-notice p, .modal-header h2, .modal-header p { overflow-wrap: anywhere; }
+.alternatives button { max-width: 100%; text-align: left; }
+
+.form-warning { margin: 0; padding: 10px 12px; border: 1px solid oklch(0.78 0.12 70); border-radius: 10px; background: oklch(0.96 0.05 85); color: oklch(0.36 0.08 60); font-size: 13px; }
+:root[data-theme="dark"] .form-warning { border-color: oklch(0.6 0.1 70); background: oklch(0.3 0.05 70); color: oklch(0.93 0.06 85); }
+
+.app-loading { min-height: 40vh; display: flex; align-items: center; justify-content: center; color: var(--muted); }

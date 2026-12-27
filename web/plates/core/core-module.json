@@ -1,0 +1,8 @@
+{
+  "schema_version": "1.0",
+  "module_id": "tarelka",
+  "name": "Plate — food diary",
+  "version": "1.1.0",
+  "export": "exports/core.jsonl",
+  "generator": ["node", "scripts/export-core.mjs", "examples/diary.json", "exports/core.jsonl"]
+}

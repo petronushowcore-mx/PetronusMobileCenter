@@ -1,0 +1,694 @@
+{
+  "format": 1,
+  "scope": "Keys typing tutor. File paths start at the repository root. Byte offsets start at zero and count unmodified UTF-8 bytes within each copy of DEPENDENCY-LICENSES.md.",
+  "copies": [
+    "web/modules/typing/mobile/DEPENDENCY-LICENSES.md",
+    "android/app/src/main/assets/typing/DEPENDENCY-LICENSES.md"
+  ],
+  "bytes": 89893,
+  "sha256": "6fb6716d38084e0cb0645d5f21674f0f6a3762d4922c4c909c4eea5965054984",
+  "package_lock": "web/modules/typing/package-lock.json",
+  "indexes": [
+    "web/modules/licenses/index.json",
+    "notices/ui/sources.json",
+    "notices/misc/index.json",
+    "notices/ui-ocr-runtime/sources.json"
+  ],
+  "stylesheet_sources": [
+    {
+      "name": "tailwindcss",
+      "version": "3.4.19",
+      "license": "MIT",
+      "archive": {
+        "url": "https://registry.npmjs.org/tailwindcss/-/tailwindcss-3.4.19.tgz",
+        "integrity": "sha512-3ofp+LL8E+pK/JuPLPggVAIaEuhvIz4qNcf3nA1Xn2o/7fb7s/TYpHhwGDv1ZU3PkBluUVaF8PyCHcm48cKLWQ==",
+        "bytes": 811358,
+        "sha256": "f5d5b1e9df84e5bcfea5383a178c9ae11873eb7810e591aeda19353d3678fab8"
+      },
+      "notice": {
+        "member": "package/LICENSE",
+        "file": "notices/typing/tailwindcss-3.4.19-MIT.txt",
+        "bytes": 1071,
+        "sha256": "60e0b68c0f35c078eef3a5d29419d0b03ff84ec1df9c3f9d6e39a519a5ae7985"
+      }
+    },
+    {
+      "name": "tailwindcss-animate",
+      "version": "1.0.7",
+      "license": "MIT",
+      "archive": {
+        "url": "https://registry.npmjs.org/tailwindcss-animate/-/tailwindcss-animate-1.0.7.tgz",
+        "integrity": "sha512-bl6mpH3T7I3UFxuvDEXLxy/VuFxBk5bbzplh7tXI68mwMokNYd1t9qPBHlnyTwfa4JGC4zP516I1hYYtQ/vspA==",
+        "bytes": 4049,
+        "sha256": "7f21107de460a37d5d0af5ecc44b1c632137e92cdb843e870f724235da215529"
+      },
+      "notice": {
+        "member": "package/LICENSE",
+        "file": "notices/typing/tailwindcss-animate-1.0.7-MIT.txt",
+        "bytes": 1067,
+        "sha256": "d06945a5d85f4f6062393af30ad07d8afd1efa190c46cea6819b85c11764c7cd"
+      }
+    }
+  ],
+  "inline_texts": [
+    {
+      "components": [
+        "tailwindcss 3.4.19 (MIT)"
+      ],
+      "source": "notices/typing/tailwindcss-3.4.19-MIT.txt",
+      "start_byte": 664,
+      "bytes": 1071,
+      "sha256": "60e0b68c0f35c078eef3a5d29419d0b03ff84ec1df9c3f9d6e39a519a5ae7985"
+    },
+    {
+      "components": [
+        "tailwindcss-animate 1.0.7 (MIT)"
+      ],
+      "source": "notices/typing/tailwindcss-animate-1.0.7-MIT.txt",
+      "start_byte": 1784,
+      "bytes": 1067,
+      "sha256": "d06945a5d85f4f6062393af30ad07d8afd1efa190c46cea6819b85c11764c7cd"
+    },
+    {
+      "components": [
+        "shadcn/ui (MIT)"
+      ],
+      "source": "notices/ui-ocr-runtime/shadcn-ui-MIT.txt",
+      "start_byte": 2884,
+      "bytes": 1063,
+      "sha256": "1564074e13439397221ffd522e2e504d56561994a23d371aa5e3ad43e4f5423f"
+    },
+    {
+      "components": [
+        "@babel/runtime 7.28.4 (MIT)"
+      ],
+      "source": "web/modules/licenses/texts/babel-runtime-7.28.4.txt",
+      "start_byte": 3992,
+      "bytes": 1106,
+      "sha256": "117da2af0d4ce0fe1c8e19b5cff9dcd806adf973d328d27b11d4448c4ff24f76"
+    },
+    {
+      "components": [
+        "@date-fns/tz 1.4.1 (MIT)"
+      ],
+      "source": "web/modules/licenses/texts/date-fns-tz-1.4.1.txt",
+      "start_byte": 5140,
+      "bytes": 1074,
+      "sha256": "cc7267726f809c066c35c81a17d7525bccf588ecc826b15ca65a15d34106c804"
+    },
+    {
+      "components": [
+        "@floating-ui/core 1.7.3 (MIT)",
+        "@floating-ui/dom 1.7.4 (MIT)",
+        "@floating-ui/react-dom 2.1.6 (MIT)",
+        "@floating-ui/utils 0.2.10 (MIT)"
+      ],
+      "source": "web/modules/licenses/texts/floating-ui-core-1.7.3.txt",
+      "start_byte": 6364,
+      "bytes": 1089,
+      "sha256": "0e4c9a9b6c71019cbbea3bdc20b01223110a9035700f9c960c8fcbf78c2325ce"
+    },
+    {
+      "components": [
+        "@fontsource/jetbrains-mono 5.3.0 (OFL-1.1)"
+      ],
+      "source": "web/modules/licenses/texts/fontsource-jetbrains-mono-5.3.0.txt",
+      "start_byte": 7513,
+      "bytes": 4524,
+      "sha256": "403581b69dac5cff4079205e01c6b467e56af449ecbd7247693ddb1baafa005b"
+    },
+    {
+      "components": [
+        "@fontsource/manrope 5.3.0 (OFL-1.1)"
+      ],
+      "source": "web/modules/licenses/texts/fontsource-manrope-5.3.0.txt",
+      "start_byte": 12090,
+      "bytes": 4383,
+      "sha256": "d826ab6583b12c26807d8716a545bdbbb672df04f48608a364ba9efdbe501c30"
+    },
+    {
+      "components": [
+        "@hookform/resolvers 5.2.2 (MIT)",
+        "react-hook-form 7.70.0 (MIT)"
+      ],
+      "source": "web/modules/licenses/texts/hookform-resolvers-5.2.2.txt",
+      "start_byte": 16554,
+      "bytes": 1080,
+      "sha256": "e8eeb472f0a5889c2c51625b86a3f9b8630680adb9f49a125352e2e426392780"
+    },
+    {
+      "components": [
+        "@radix-ui/number 1.1.1 (MIT)",
+        "@radix-ui/primitive 1.1.3 (MIT)",
+        "@radix-ui/react-accordion 1.2.12 (MIT)",
+        "@radix-ui/react-alert-dialog 1.1.15 (MIT)",
+        "@radix-ui/react-slot 1.2.3 (MIT)",
+        "@radix-ui/react-arrow 1.1.7 (MIT)",
+        "@radix-ui/react-aspect-ratio 1.1.8 (MIT)",
+        "@radix-ui/react-primitive 2.1.4 (MIT)",
+        "@radix-ui/react-avatar 1.1.11 (MIT)",
+        "@radix-ui/react-context 1.1.3 (MIT)",
+        "@radix-ui/react-checkbox 1.3.3 (MIT)",
+        "@radix-ui/react-collapsible 1.1.12 (MIT)",
+        "@radix-ui/react-collection 1.1.7 (MIT)",
+        "@radix-ui/react-compose-refs 1.1.2 (MIT)",
+        "@radix-ui/react-context 1.1.2 (MIT)",
+        "@radix-ui/react-context-menu 2.2.16 (MIT)",
+        "@radix-ui/react-dialog 1.1.15 (MIT)",
+        "@radix-ui/react-direction 1.1.1 (MIT)",
+        "@radix-ui/react-dismissable-layer 1.1.11 (MIT)",
+        "@radix-ui/react-dropdown-menu 2.1.16 (MIT)",
+        "@radix-ui/react-focus-guards 1.1.3 (MIT)",
+        "@radix-ui/react-focus-scope 1.1.7 (MIT)",
+        "@radix-ui/react-hover-card 1.1.15 (MIT)",
+        "@radix-ui/react-id 1.1.1 (MIT)",
+        "@radix-ui/react-label 2.1.8 (MIT)",
+        "@radix-ui/react-menu 2.1.16 (MIT)",
+        "@radix-ui/react-menubar 1.1.16 (MIT)",
+        "@radix-ui/react-navigation-menu 1.2.14 (MIT)",
+        "@radix-ui/react-popover 1.1.15 (MIT)",
+        "@radix-ui/react-popper 1.2.8 (MIT)",
+        "@radix-ui/react-portal 1.1.9 (MIT)",
+        "@radix-ui/react-presence 1.1.5 (MIT)",
+        "@radix-ui/react-primitive 2.1.3 (MIT)",
+        "@radix-ui/react-progress 1.1.8 (MIT)",
+        "@radix-ui/react-radio-group 1.3.8 (MIT)",
+        "@radix-ui/react-roving-focus 1.1.11 (MIT)",
+        "@radix-ui/react-scroll-area 1.2.10 (MIT)",
+        "@radix-ui/react-select 2.2.6 (MIT)",
+        "@radix-ui/react-separator 1.1.8 (MIT)",
+        "@radix-ui/react-slider 1.3.6 (MIT)",
+        "@radix-ui/react-slot 1.2.4 (MIT)",
+        "@radix-ui/react-switch 1.2.6 (MIT)",
+        "@radix-ui/react-tabs 1.1.13 (MIT)",
+        "@radix-ui/react-toggle 1.1.10 (MIT)",
+        "@radix-ui/react-toggle-group 1.1.11 (MIT)",
+        "@radix-ui/react-tooltip 1.2.8 (MIT)",
+        "@radix-ui/react-use-callback-ref 1.1.1 (MIT)",
+        "@radix-ui/react-use-controllable-state 1.2.2 (MIT)",
+        "@radix-ui/react-use-effect-event 0.0.2 (MIT)",
+        "@radix-ui/react-use-escape-keydown 1.1.1 (MIT)",
+        "@radix-ui/react-use-is-hydrated 0.1.0 (MIT)",
+        "@radix-ui/react-use-layout-effect 1.1.1 (MIT)",
+        "@radix-ui/react-use-previous 1.1.1 (MIT)",
+        "@radix-ui/react-use-rect 1.1.1 (MIT)",
+        "@radix-ui/react-use-size 1.1.1 (MIT)",
+        "@radix-ui/react-visually-hidden 1.2.3 (MIT)",
+        "@radix-ui/rect 1.1.1 (MIT)"
+      ],
+      "source": "notices/ui/texts/radix-ui-LICENSE.txt",
+      "start_byte": 19956,
+      "bytes": 1063,
+      "sha256": "0e80a2d229d2fd4fc7e8636142ec5d0ff0bc031f14c15b682e2ac01dfd5b5138"
+    },
+    {
+      "components": [
+        "@standard-schema/utils 0.3.0 (MIT)"
+      ],
+      "source": "web/modules/licenses/texts/standard-schema-utils-0.3.0.txt",
+      "start_byte": 21071,
+      "bytes": 1069,
+      "sha256": "9cf2166507311f427e083ef7671da566949391cb745789abcff8bd43ac26d1f1"
+    },
+    {
+      "components": [
+        "@types/d3-array 3.2.2 (MIT)",
+        "@types/d3-color 3.1.3 (MIT)",
+        "@types/d3-ease 3.0.2 (MIT)",
+        "@types/d3-interpolate 3.0.4 (MIT)",
+        "@types/d3-path 3.1.1 (MIT)",
+        "@types/d3-scale 4.0.9 (MIT)",
+        "@types/d3-shape 3.1.7 (MIT)",
+        "@types/d3-time 3.0.4 (MIT)",
+        "@types/d3-timer 3.0.2 (MIT)",
+        "@types/react 19.2.7 (MIT)",
+        "@types/react-dom 19.2.3 (MIT)"
+      ],
+      "source": "web/modules/licenses/texts/types-d3-array-3.2.2.txt",
+      "start_byte": 22490,
+      "bytes": 1141,
+      "sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383"
+    },
+    {
+      "components": [
+        "aria-hidden 1.2.6 (MIT)",
+        "react-remove-scroll 2.7.2 (MIT)",
+        "react-style-singleton 2.2.3 (MIT)",
+        "use-callback-ref 1.3.3 (MIT)",
+        "use-sidecar 1.1.3 (MIT)"
+      ],
+      "source": "web/modules/licenses/texts/aria-hidden-1.2.6.txt",
+      "start_byte": 23800,
+      "bytes": 1071,
+      "sha256": "30f0cfddf483d1128e3610205020f2041a6c5e837aa999e0aa82e5576187d4a9"
+    },
+    {
+      "components": [
+        "class-variance-authority 0.7.1 (Apache-2.0)"
+      ],
+      "source": "web/modules/licenses/texts/class-variance-authority-0.7.1.txt",
+      "start_byte": 24932,
+      "bytes": 10753,
+      "sha256": "0ccbf956cffc8dcf515809433cb5242ee67c94513d46e48c261d68d0880de406"
+    },
+    {
+      "components": [
+        "clsx 2.1.1 (MIT)"
+      ],
+      "source": "web/modules/licenses/texts/clsx-2.1.1.txt",
+      "start_byte": 35719,
+      "bytes": 1104,
+      "sha256": "9a9edad7baae52622bddf3c15b2ef8a33d2c89f2d25408ad13e8a7481c6b0c97"
+    },
+    {
+      "components": [
+        "cmdk 1.1.1 (MIT)",
+        "next-themes 0.4.6 (MIT)"
+      ],
+      "source": "web/modules/licenses/texts/cmdk-1.1.1.txt",
+      "start_byte": 36884,
+      "bytes": 1069,
+      "sha256": "b5acfd21b3b61508365224c40ec1b03ec71091248baaf989d4be916551e7d532"
+    },
+    {
+      "components": [
+        "cookie 1.1.1 (MIT)"
+      ],
+      "source": "web/modules/licenses/texts/cookie-1.1.1.txt",
+      "start_byte": 37989,
+      "bytes": 1175,
+      "sha256": "c02110eedc16c7114f1a9bdc026c65626ce1d9c7e27fd51a8e0feee8a48a6858"
+    },
+    {
+      "components": [
+        "csstype 3.2.3 (MIT)"
+      ],
+      "source": "web/modules/licenses/texts/csstype-3.2.3.txt",
+      "start_byte": 39201,
+      "bytes": 1062,
+      "sha256": "11d55bd4541c75ee7879547ac49089c489163dae49551389713c3d026cab383e"
+    },
+    {
+      "components": [
+        "d3-array 3.2.4 (ISC)"
+      ],
+      "source": "web/modules/licenses/texts/d3-array-3.2.4.txt",
+      "start_byte": 40301,
+      "bytes": 731,
+      "sha256": "3e6849627f74ff73c257a3ae1efb574015d94fc1035c05ec3c15805165efcbc4"
+    },
+    {
+      "components": [
+        "d3-color 3.1.0 (ISC)",
+        "d3-shape 3.2.0 (ISC)",
+        "d3-time 3.1.0 (ISC)",
+        "victory-vendor 36.9.2 / d3-array",
+        "victory-vendor 36.9.2 / d3-color"
+      ],
+      "source": "web/modules/licenses/texts/d3-color-3.1.0.txt",
+      "start_byte": 41186,
+      "bytes": 731,
+      "sha256": "faa682e3e430941f958d26180458f5934a62f58dac4d70ccdd15608c15d0f884"
+    },
+    {
+      "components": [
+        "d3-ease 3.0.1 (BSD-3-Clause)",
+        "victory-vendor 36.9.2 / d3-ease"
+      ],
+      "source": "web/modules/licenses/texts/d3-ease-3.0.1.txt",
+      "start_byte": 41998,
+      "bytes": 1504,
+      "sha256": "b989d9085148d21ff64a75e14462aefa06b2589a55553b07b1460c70081c7d08"
+    },
+    {
+      "components": [
+        "d3-format 3.1.0 (ISC)",
+        "d3-interpolate 3.0.1 (ISC)",
+        "d3-scale 4.0.2 (ISC)",
+        "d3-time-format 4.1.0 (ISC)",
+        "d3-timer 3.0.1 (ISC)",
+        "victory-vendor 36.9.2 / d3-format",
+        "victory-vendor 36.9.2 / d3-interpolate",
+        "victory-vendor 36.9.2 / d3-scale",
+        "victory-vendor 36.9.2 / d3-shape",
+        "victory-vendor 36.9.2 / d3-time-format",
+        "victory-vendor 36.9.2 / d3-time",
+        "victory-vendor 36.9.2 / d3-timer"
+      ],
+      "source": "web/modules/licenses/texts/d3-format-3.1.0.txt",
+      "start_byte": 43903,
+      "bytes": 731,
+      "sha256": "e008c5e25a6be382593089c29bfabbc553c6378eee02895aec46ce396cc404ee"
+    },
+    {
+      "components": [
+        "d3-path 3.1.0 (ISC)"
+      ],
+      "source": "web/modules/licenses/texts/d3-path-3.1.0.txt",
+      "start_byte": 44671,
+      "bytes": 731,
+      "sha256": "a09b0d6d76e768fca2085fad05743ee81ddd11946bcda160a3cf5e1081a479aa"
+    },
+    {
+      "components": [
+        "date-fns 4.1.0 (MIT)",
+        "date-fns-jalali 4.1.0-0 (MIT)"
+      ],
+      "source": "web/modules/licenses/texts/date-fns-4.1.0.txt",
+      "start_byte": 45473,
+      "bytes": 1117,
+      "sha256": "8d3951c38967b964b1fe259bfd200c2647cc04c858b55a4414e3122a60f1ef4b"
+    },
+    {
+      "components": [
+        "decimal.js-light 2.5.1 (MIT)"
+      ],
+      "source": "web/modules/licenses/texts/decimal.js-light-2.5.1.txt",
+      "start_byte": 46636,
+      "bytes": 1110,
+      "sha256": "fc0397fbd5c128bec7edef4e8d3f45e15db5fd043cdd0a2edfc4f14d47fbc3e4"
+    },
+    {
+      "components": [
+        "detect-node-es 1.1.0 (MIT)"
+      ],
+      "source": "web/modules/licenses/texts/detect-node-es-1.1.0.txt",
+      "start_byte": 47790,
+      "bytes": 1068,
+      "sha256": "54b32293ea560d22cd9b62af9b2cda1a030d910a48c6601d227c5ff2338d95f8"
+    },
+    {
+      "components": [
+        "dom-helpers 5.2.1 (MIT)"
+      ],
+      "source": "web/modules/licenses/texts/dom-helpers-5.2.1.txt",
+      "start_byte": 48899,
+      "bytes": 1078,
+      "sha256": "1b0a9ba95a67bc484e028b13c61b83fc5aa1ca7957d1e2d43c2b0f70d9e9dd45"
+    },
+    {
+      "components": [
+        "embla-carousel 8.6.0 (MIT)",
+        "embla-carousel-react 8.6.0 (MIT)",
+        "embla-carousel-reactive-utils 8.6.0 (MIT)"
+      ],
+      "source": "notices/ui/texts/embla-carousel-LICENSE.txt",
+      "start_byte": 50102,
+      "bytes": 1066,
+      "sha256": "992490064b90ec94c302fe5f29dcc14cb44145857064e46f9ffe6c8f511c1093"
+    },
+    {
+      "components": [
+        "eventemitter3 4.0.7 (MIT)"
+      ],
+      "source": "web/modules/licenses/texts/eventemitter3-4.0.7.txt",
+      "start_byte": 51211,
+      "bytes": 1082,
+      "sha256": "3aecc12b1cb28832b5f65ab64291de96568c3f236a74d646281b4491f7bcadbf"
+    },
+    {
+      "components": [
+        "fast-equals 5.4.0 (MIT)"
+      ],
+      "source": "web/modules/licenses/texts/fast-equals-5.4.0.txt",
+      "start_byte": 52334,
+      "bytes": 1069,
+      "sha256": "c0af1c3e74a891b408dc4365897482cc8c284365808e3837c56ea3c337ed7a2c"
+    },
+    {
+      "components": [
+        "get-nonce 1.0.1 (MIT)"
+      ],
+      "source": "web/modules/licenses/texts/get-nonce-1.0.1.txt",
+      "start_byte": 53442,
+      "bytes": 1071,
+      "sha256": "acf3b087b348d2f2e731b9d4131af185aad694c1204ce14a46909483fd42da05"
+    },
+    {
+      "components": [
+        "input-otp 1.4.2 (MIT)"
+      ],
+      "source": "notices/ui/texts/input-otp-LICENSE.txt",
+      "start_byte": 54552,
+      "bytes": 1071,
+      "sha256": "079031192fea535a245aa64a637d8433c406b82a14f91c3606b1d63e41c00152"
+    },
+    {
+      "components": [
+        "internmap 2.0.3 (ISC)",
+        "victory-vendor 36.9.2 / internmap"
+      ],
+      "source": "web/modules/licenses/texts/internmap-2.0.3.txt",
+      "start_byte": 55699,
+      "bytes": 726,
+      "sha256": "9ea8903938dab5f12c4572d60725069bec2d1b0dc3bcc210b09bae946a5ebb1f"
+    },
+    {
+      "components": [
+        "js-tokens 4.0.0 (MIT)"
+      ],
+      "source": "web/modules/licenses/texts/js-tokens-4.0.0.txt",
+      "start_byte": 56464,
+      "bytes": 1103,
+      "sha256": "2213d91c606205c71eb051a199478cdc2adde945893404d7f1421436dd6d5cc1"
+    },
+    {
+      "components": [
+        "lodash 4.18.1 (MIT)"
+      ],
+      "source": "web/modules/licenses/texts/lodash-4.18.1.txt",
+      "start_byte": 57604,
+      "bytes": 1952,
+      "sha256": "f71e8ed126b46346494aad5486874cd8f0aafe95092ed67d2e3cb6110f939abc"
+    },
+    {
+      "components": [
+        "loose-envify 1.4.0 (MIT)"
+      ],
+      "source": "web/modules/licenses/texts/loose-envify-1.4.0.txt",
+      "start_byte": 59598,
+      "bytes": 1100,
+      "sha256": "4eb7543b08d955a6d23fcc224601d43ff566e775be918805e26210d7f6eb4893"
+    },
+    {
+      "components": [
+        "lucide-react 0.562.0 (ISC)"
+      ],
+      "source": "web/modules/licenses/texts/lucide-react-0.562.0.txt",
+      "start_byte": 60742,
+      "bytes": 2004,
+      "sha256": "3c57143f22dac950efebf84002e360bba5458c7b90fe583b0667aaaef1a7256e"
+    },
+    {
+      "components": [
+        "object-assign 4.1.1 (MIT)"
+      ],
+      "source": "web/modules/licenses/texts/object-assign-4.1.1.txt",
+      "start_byte": 62789,
+      "bytes": 1119,
+      "sha256": "6fb9754611c20f6649f68805e8c990e83261f29316e29de9e6cedae607b8634c"
+    },
+    {
+      "components": [
+        "prop-types 15.8.1 (MIT)"
+      ],
+      "source": "web/modules/licenses/texts/prop-types-15.8.1.txt",
+      "start_byte": 63949,
+      "bytes": 1080,
+      "sha256": "f657f99d3fb9647db92628e96007aabb46e5f04f33e49999075aab8e250ca7ce"
+    },
+    {
+      "components": [
+        "react-is 16.13.1 (MIT)",
+        "react-is 18.3.1 (MIT)"
+      ],
+      "source": "web/modules/licenses/texts/react-is-16.13.1.txt",
+      "start_byte": 65094,
+      "bytes": 1086,
+      "sha256": "52412d7bc7ce4157ea628bbaacb8829e0a9cb3c58f57f99176126bc8cf2bfc85"
+    },
+    {
+      "components": [
+        "react 19.2.3 (MIT)",
+        "react-dom 19.2.3 (MIT)",
+        "scheduler 0.27.0 (MIT)",
+        "use-sync-external-store 1.6.0 (MIT)"
+      ],
+      "source": "web/modules/licenses/texts/react-19.2.3.txt",
+      "start_byte": 66305,
+      "bytes": 1088,
+      "sha256": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93"
+    },
+    {
+      "components": [
+        "react-day-picker 9.13.0 (MIT)"
+      ],
+      "source": "web/modules/licenses/texts/react-day-picker-9.13.0.txt",
+      "start_byte": 67440,
+      "bytes": 1122,
+      "sha256": "45d115f88e2b50de2113bafbc5e877f8e85dc9236d5d304a855ed4756f7e4439"
+    },
+    {
+      "components": [
+        "react-remove-scroll-bar 2.3.8 (MIT)"
+      ],
+      "source": "notices/ui/texts/react-remove-scroll-bar-repository-LICENSE.txt",
+      "start_byte": 68615,
+      "bytes": 1093,
+      "sha256": "a79aae0c0f21990d9d963bb3c5a79cdcea9a46f8523ba55c58d7fe776b6ebc84"
+    },
+    {
+      "components": [
+        "react-resizable-panels 4.2.2 (MIT)"
+      ],
+      "source": "web/modules/licenses/texts/react-resizable-panels-4.2.2.txt",
+      "start_byte": 69760,
+      "bytes": 1079,
+      "sha256": "a8f1e0280bf14adcf5d017547db85eb5c3bac0feb1690ca98650874002eaa8ea"
+    },
+    {
+      "components": [
+        "react-router 7.18.7 (MIT)"
+      ],
+      "source": "web/modules/licenses/texts/react-router-7.18.7.txt",
+      "start_byte": 70882,
+      "bytes": 1161,
+      "sha256": "77c9ee6a9c5d5782fb0c50b50d101189116314c14f7df0a1b0d385fc96a7ba49"
+    },
+    {
+      "components": [
+        "react-smooth 4.0.4 (MIT)"
+      ],
+      "source": "web/modules/licenses/texts/react-smooth-4.0.4.txt",
+      "start_byte": 72085,
+      "bytes": 1075,
+      "sha256": "258fe95d585e52a42eb5bec05b103a78400532103c4d01f94bc4cfca59486540"
+    },
+    {
+      "components": [
+        "react-transition-group 4.4.5 (BSD-3-Clause)"
+      ],
+      "source": "web/modules/licenses/texts/react-transition-group-4.4.5.txt",
+      "start_byte": 73221,
+      "bytes": 1608,
+      "sha256": "b9adc17ad75a847d8743be2843935f0842a0ea4f45e7b0c7e17ed0be98614b9b"
+    },
+    {
+      "components": [
+        "recharts 2.15.4 (MIT)"
+      ],
+      "source": "web/modules/licenses/texts/recharts-2.15.4.txt",
+      "start_byte": 74868,
+      "bytes": 1084,
+      "sha256": "2d3aa48a8d1d3b93093680e8e68d3a64cfb590c3ade377ffcaefc69dac7c2ce5"
+    },
+    {
+      "components": [
+        "recharts-scale 0.4.5 (MIT)"
+      ],
+      "source": "web/modules/licenses/texts/recharts-scale-0.4.5.txt",
+      "start_byte": 75996,
+      "bytes": 1076,
+      "sha256": "9b0d4666d301c53eb4be4e2fec89e5589a7e5da450026153c27e34c2b3115921"
+    },
+    {
+      "components": [
+        "set-cookie-parser 2.7.3 (MIT)"
+      ],
+      "source": "web/modules/licenses/texts/set-cookie-parser-2.7.3.txt",
+      "start_byte": 77119,
+      "bytes": 1126,
+      "sha256": "c5c6c5183a789d122f267c405f685037efb87e27fcde28ab1dd7378a2d2f5962"
+    },
+    {
+      "components": [
+        "sonner 2.0.7 (MIT)"
+      ],
+      "source": "web/modules/licenses/texts/sonner-2.0.7.txt",
+      "start_byte": 78281,
+      "bytes": 1070,
+      "sha256": "da9201378c36ffd81f51ad0b305f3f0981e90bc558789210ad65d1161eec3b7d"
+    },
+    {
+      "components": [
+        "tailwind-merge 3.4.0 (MIT)"
+      ],
+      "source": "web/modules/licenses/texts/tailwind-merge-3.4.0.txt",
+      "start_byte": 79395,
+      "bytes": 1070,
+      "sha256": "d4c70c7ce38cea8778f0aed3fc0bef0a9dbd27f13bd8b6773cbd6d37941971e5"
+    },
+    {
+      "components": [
+        "tiny-invariant 1.3.3 (MIT)"
+      ],
+      "source": "web/modules/licenses/texts/tiny-invariant-1.3.3.txt",
+      "start_byte": 80509,
+      "bytes": 1073,
+      "sha256": "b1c501095de70182748cb8e8d97ac5577701a4ef3b755ba30d59fd87b24bdb0f"
+    },
+    {
+      "components": [
+        "tslib 2.8.1 (0BSD)"
+      ],
+      "source": "web/modules/licenses/texts/tslib-2.8.1.txt",
+      "start_byte": 81619,
+      "bytes": 655,
+      "sha256": "210b19e543130388c68654b7497e967119ce17145f66ab7d85688fbd70f08751"
+    },
+    {
+      "components": [
+        "vaul 1.1.2 (MIT)"
+      ],
+      "source": "web/modules/licenses/texts/vaul-1.1.2.txt",
+      "start_byte": 82309,
+      "bytes": 1070,
+      "sha256": "b09b9ccf866cc09b502d9cf4679e2461beb1469709ea0c6a30009766e10b3acf"
+    },
+    {
+      "components": [
+        "victory-vendor 36.9.2 / package notice"
+      ],
+      "source": "notices/misc/texts/victory-vendor-readme.txt",
+      "start_byte": 83435,
+      "bytes": 181,
+      "sha256": "89a1b11ed159d4757d550e4d3ecd156016bec7b16a80031122de0a2a62a684fc"
+    },
+    {
+      "components": [
+        "victory-vendor 36.9.2 / d3-path"
+      ],
+      "source": "notices/misc/texts/victory-vendor/d3-path.txt",
+      "start_byte": 83665,
+      "bytes": 731,
+      "sha256": "0ab21426fad1e8b819ea8ab4c7faf5a24d4fca9c01572fe722490d600bba0d22"
+    },
+    {
+      "components": [
+        "victory-vendor 36.9.2 / d3-voronoi"
+      ],
+      "source": "notices/misc/texts/victory-vendor/d3-voronoi.txt",
+      "start_byte": 84448,
+      "bytes": 2656,
+      "sha256": "ad6cf57648385d6c40a29f73c55e42922dd793823df5ea265ccd834873bf09b9"
+    },
+    {
+      "components": [
+        "victory-vendor 36.9.2 (MIT AND ISC)"
+      ],
+      "source": "notices/misc/texts/victory.txt",
+      "start_byte": 87157,
+      "bytes": 1626,
+      "sha256": "34dee5fd5e5cc756efb5ad4d64652bce719bdf5e900ca5d7538253e737930bc4"
+    },
+    {
+      "components": [
+        "zod 4.3.5 (MIT)"
+      ],
+      "source": "web/modules/licenses/texts/zod-4.3.5.txt",
+      "start_byte": 88817,
+      "bytes": 1072,
+      "sha256": "3f1189b28e3866e0d979968d466b78f813f76827cfdca1fbb124cc0a5c8841f8"
+    }
+  ]
+}

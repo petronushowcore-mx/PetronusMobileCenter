@@ -1,0 +1,1019 @@
+{
+  "news": {
+    "entry": "mcc_news",
+    "actions": [
+      {
+        "title": "Import feed from file",
+        "argv": [
+          "import-feed",
+          "$feed",
+          "$name",
+          "$url"
+        ],
+        "fields": [
+          {
+            "id": "feed",
+            "label": "RSS, Atom or JSON Feed (first 60 items)",
+            "type": "file"
+          },
+          {
+            "id": "name",
+            "label": "Source name",
+            "type": "text"
+          },
+          {
+            "id": "url",
+            "label": "Original feed URL for resolving relative links",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "title": "Build digest",
+        "argv": [
+          "digest",
+          "--hours",
+          "$hours"
+        ],
+        "fields": [
+          {
+            "id": "hours",
+            "label": "Period in hours",
+            "type": "select",
+            "options": [
+              "24",
+              "48",
+              "168",
+              "744"
+            ]
+          }
+        ],
+        "outputFile": "news_data/latest.md"
+      },
+      {
+        "title": "Export to core",
+        "argv": [
+          "export"
+        ],
+        "fields": [],
+        "outputFile": "exports/core.jsonl"
+      }
+    ],
+    "title": "News digest"
+  },
+  "sport": {
+    "entry": "sport",
+    "actions": [
+      {
+        "title": "Log workout",
+        "argv": [
+          "add",
+          "$phrase"
+        ],
+        "fields": [
+          {
+            "id": "phrase",
+            "label": "Exercises, e.g. 10 burpees and 2 km walking",
+            "type": "textarea"
+          }
+        ]
+      },
+      {
+        "title": "Workout summary",
+        "argv": [
+          "$period",
+          "--date",
+          "$date"
+        ],
+        "fields": [
+          {
+            "id": "period",
+            "label": "Period",
+            "type": "select",
+            "options": [
+              "day",
+              "week",
+              "month"
+            ]
+          },
+          {
+            "id": "date",
+            "label": "Date within the period",
+            "type": "date"
+          }
+        ]
+      },
+      {
+        "title": "Import metrics from CSV",
+        "argv": [
+          "import-csv",
+          "$csv"
+        ],
+        "fields": [
+          {
+            "id": "csv",
+            "label": "Sleep, activity and wellbeing CSV",
+            "type": "file"
+          }
+        ]
+      },
+      {
+        "title": "Export to core",
+        "argv": [
+          "export",
+          "--output",
+          "exports/core.jsonl"
+        ],
+        "fields": [],
+        "outputFile": "exports/core.jsonl"
+      }
+    ],
+    "title": "Sport"
+  },
+  "navigation": {
+    "entry": "navcore.__main__",
+    "actions": [
+      {
+        "title": "Analyse trip",
+        "argv": [
+          "analyze",
+          "$track",
+          "--output",
+          "out/analysis.json"
+        ],
+        "fields": [
+          {
+            "id": "track",
+            "label": "CSV or GeoJSON track",
+            "type": "file"
+          }
+        ],
+        "outputFile": "out/analysis.json"
+      },
+      {
+        "title": "Compare speed with limits in the file",
+        "argv": [
+          "analyze",
+          "$track",
+          "--limits",
+          "--output",
+          "out/speed-analysis.json"
+        ],
+        "fields": [
+          {
+            "id": "track",
+            "label": "Track with a maxspeed_kmh field",
+            "type": "file"
+          }
+        ],
+        "outputFile": "out/speed-analysis.json"
+      },
+      {
+        "title": "Export trip to core",
+        "argv": [
+          "analyze",
+          "$track",
+          "--output",
+          "out/analysis.json",
+          "--core-export",
+          "exports/core.jsonl"
+        ],
+        "fields": [
+          {
+            "id": "track",
+            "label": "CSV or GeoJSON track",
+            "type": "file"
+          }
+        ],
+        "outputFile": "exports/core.jsonl"
+      }
+    ],
+    "title": "Navigation"
+  },
+  "money": {
+    "entry": "finance",
+    "actions": [
+      {
+        "title": "Set up database",
+        "argv": [
+          "init",
+          "--db",
+          "data/money.db",
+          "--timezone",
+          "$zone"
+        ],
+        "fields": [
+          {
+            "id": "zone",
+            "label": "Time zone, e.g. +01:00",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "title": "Import bank CSV",
+        "argv": [
+          "import",
+          "--db",
+          "data/money.db",
+          "--csv",
+          "$csv",
+          "--config",
+          "$config"
+        ],
+        "fields": [
+          {
+            "id": "csv",
+            "label": "Bank statement CSV",
+            "type": "file"
+          },
+          {
+            "id": "config",
+            "label": "Column mapping JSON",
+            "type": "file"
+          }
+        ]
+      },
+      {
+        "title": "Spending analysis",
+        "argv": [
+          "analyze",
+          "--db",
+          "data/money.db",
+          "--month",
+          "$month",
+          "--as-of",
+          "$asof",
+          "--output",
+          "exports/analysis.json"
+        ],
+        "fields": [
+          {
+            "id": "month",
+            "label": "Month (YYYY-MM)",
+            "type": "text"
+          },
+          {
+            "id": "asof",
+            "label": "As of",
+            "type": "date"
+          }
+        ],
+        "outputFile": "exports/analysis.json"
+      },
+      {
+        "title": "Export to core",
+        "argv": [
+          "export",
+          "--db",
+          "data/money.db",
+          "--output",
+          "exports/core.jsonl"
+        ],
+        "fields": [],
+        "outputFile": "exports/core.jsonl"
+      }
+    ],
+    "title": "Money"
+  },
+  "goals": {
+    "entry": "goals",
+    "actions": [
+      {
+        "title": "List goals",
+        "argv": [
+          "--db",
+          "data/goals.db",
+          "list-goals"
+        ],
+        "fields": []
+      },
+      {
+        "title": "Add goal",
+        "argv": [
+          "--db",
+          "data/goals.db",
+          "add-goal",
+          "$title",
+          "--target-date",
+          "$date"
+        ],
+        "fields": [
+          {
+            "id": "title",
+            "label": "Title",
+            "type": "text"
+          },
+          {
+            "id": "date",
+            "label": "Target date",
+            "type": "date"
+          }
+        ]
+      },
+      {
+        "title": "Add task",
+        "argv": [
+          "--db",
+          "data/goals.db",
+          "add-task",
+          "$title",
+          "--goal",
+          "$goal",
+          "--next-action",
+          "$step"
+        ],
+        "fields": [
+          {
+            "id": "title",
+            "label": "Title",
+            "type": "text"
+          },
+          {
+            "id": "goal",
+            "label": "Goal ID from the list",
+            "type": "text"
+          },
+          {
+            "id": "step",
+            "label": "Next action",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "title": "List tasks",
+        "argv": [
+          "--db",
+          "data/goals.db",
+          "list-tasks"
+        ],
+        "fields": []
+      },
+      {
+        "title": "Complete task",
+        "argv": [
+          "--db",
+          "data/goals.db",
+          "update-task",
+          "$task",
+          "--status",
+          "done"
+        ],
+        "fields": [
+          {
+            "id": "task",
+            "label": "Task ID",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "title": "Log time",
+        "argv": [
+          "--db",
+          "data/goals.db",
+          "log-time",
+          "$task",
+          "$minutes"
+        ],
+        "fields": [
+          {
+            "id": "task",
+            "label": "Task ID",
+            "type": "text"
+          },
+          {
+            "id": "minutes",
+            "label": "Minutes",
+            "type": "number"
+          }
+        ]
+      },
+      {
+        "title": "Import calendar CSV",
+        "argv": [
+          "--db",
+          "data/goals.db",
+          "import-csv",
+          "$file"
+        ],
+        "fields": [
+          {
+            "id": "file",
+            "label": "CSV file",
+            "type": "file"
+          }
+        ]
+      },
+      {
+        "title": "Goal report",
+        "argv": [
+          "--db",
+          "data/goals.db",
+          "report"
+        ],
+        "fields": []
+      },
+      {
+        "title": "Export JSONL",
+        "argv": [
+          "--db",
+          "data/goals.db",
+          "export",
+          "--output",
+          "exports/core.jsonl"
+        ],
+        "fields": [],
+        "outputFile": "exports/core.jsonl"
+      }
+    ],
+    "title": "Goals"
+  },
+  "household_radar": {
+    "entry": "household_radar",
+    "actions": [
+      {
+        "title": "Upcoming deadlines",
+        "argv": [
+          "--db",
+          "data/radar.db",
+          "radar"
+        ],
+        "fields": []
+      },
+      {
+        "title": "Add asset",
+        "argv": [
+          "--db",
+          "data/radar.db",
+          "add-asset",
+          "--category",
+          "$category",
+          "--title",
+          "$title"
+        ],
+        "fields": [
+          {
+            "id": "category",
+            "label": "Category",
+            "type": "select",
+            "options": [
+              "housing",
+              "vehicle",
+              "appliance",
+              "equipment",
+              "other"
+            ]
+          },
+          {
+            "id": "title",
+            "label": "Title",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "title": "Add document",
+        "argv": [
+          "--db",
+          "data/radar.db",
+          "add-document",
+          "--category",
+          "$category",
+          "--title",
+          "$title",
+          "--secure-ref",
+          "$ref",
+          "--expires-on",
+          "$date"
+        ],
+        "fields": [
+          {
+            "id": "category",
+            "label": "Category",
+            "type": "select",
+            "options": [
+              "document",
+              "insurance",
+              "warranty",
+              "certificate",
+              "domain",
+              "renewal"
+            ]
+          },
+          {
+            "id": "title",
+            "label": "Title",
+            "type": "text"
+          },
+          {
+            "id": "ref",
+            "label": "Storage location reference",
+            "type": "text"
+          },
+          {
+            "id": "date",
+            "label": "Valid until",
+            "type": "date"
+          }
+        ]
+      },
+      {
+        "title": "Log maintenance",
+        "argv": [
+          "--db",
+          "data/radar.db",
+          "add-maintenance",
+          "--asset-id",
+          "$asset",
+          "--title",
+          "$title",
+          "--performed-on",
+          "$date"
+        ],
+        "fields": [
+          {
+            "id": "asset",
+            "label": "Asset ID",
+            "type": "text"
+          },
+          {
+            "id": "title",
+            "label": "Title",
+            "type": "text"
+          },
+          {
+            "id": "date",
+            "label": "Service date",
+            "type": "date"
+          }
+        ]
+      },
+      {
+        "title": "Show records",
+        "argv": [
+          "--db",
+          "data/radar.db",
+          "list",
+          "$kind"
+        ],
+        "fields": [
+          {
+            "id": "kind",
+            "label": "Record type",
+            "type": "select",
+            "options": [
+              "assets",
+              "documents",
+              "maintenance",
+              "repairs",
+              "meters",
+              "readings"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Export JSONL",
+        "argv": [
+          "--db",
+          "data/radar.db",
+          "export",
+          "--output",
+          "exports/core.jsonl"
+        ],
+        "fields": [],
+        "outputFile": "exports/core.jsonl"
+      }
+    ],
+    "title": "Documents"
+  },
+  "learning": {
+    "entry": "learning",
+    "actions": [
+      {
+        "title": "Add resource",
+        "argv": [
+          "--db",
+          "data/learning.json",
+          "add-material",
+          "--id",
+          "$id",
+          "--title",
+          "$title",
+          "--type",
+          "$type"
+        ],
+        "fields": [
+          {
+            "id": "id",
+            "label": "ID in Latin characters",
+            "type": "text"
+          },
+          {
+            "id": "title",
+            "label": "Title",
+            "type": "text"
+          },
+          {
+            "id": "type",
+            "label": "Resource type",
+            "type": "select",
+            "options": [
+              "course",
+              "book",
+              "article"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Log study session",
+        "argv": [
+          "--db",
+          "data/learning.json",
+          "log-session",
+          "--material",
+          "$material",
+          "--minutes",
+          "$minutes",
+          "--at",
+          "$at"
+        ],
+        "fields": [
+          {
+            "id": "material",
+            "label": "Resource ID",
+            "type": "text"
+          },
+          {
+            "id": "minutes",
+            "label": "Minutes",
+            "type": "number"
+          },
+          {
+            "id": "at",
+            "label": "Date and time with offset (2026-12-16T18:00:00+01:00)",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "title": "Add flashcard",
+        "argv": [
+          "--db",
+          "data/learning.json",
+          "add-card",
+          "--id",
+          "$id",
+          "--skill",
+          "$skill",
+          "--prompt",
+          "$front",
+          "--answer",
+          "$back",
+          "--at",
+          "$at"
+        ],
+        "fields": [
+          {
+            "id": "id",
+            "label": "ID in Latin characters",
+            "type": "text"
+          },
+          {
+            "id": "skill",
+            "label": "Skill",
+            "type": "text"
+          },
+          {
+            "id": "front",
+            "label": "Question",
+            "type": "textarea"
+          },
+          {
+            "id": "back",
+            "label": "Answer",
+            "type": "textarea"
+          },
+          {
+            "id": "at",
+            "label": "Date and time with offset (2026-12-16T18:00:00+01:00)",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "title": "Show flashcards with answers",
+        "argv": [
+          "--db",
+          "data/learning.json",
+          "cards",
+          "--show-answer",
+          "--at",
+          "$at"
+        ],
+        "fields": [
+          {
+            "id": "at",
+            "label": "Date and time with offset (2026-12-16T18:00:00+01:00)",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "title": "Grade review",
+        "argv": [
+          "--db",
+          "data/learning.json",
+          "review-card",
+          "--card",
+          "$card",
+          "--quality",
+          "$quality",
+          "--at",
+          "$at"
+        ],
+        "fields": [
+          {
+            "id": "card",
+            "label": "Flashcard ID",
+            "type": "text"
+          },
+          {
+            "id": "quality",
+            "label": "Answer score from 0 to 5",
+            "type": "select",
+            "options": [
+              "0",
+              "1",
+              "2",
+              "3",
+              "4",
+              "5"
+            ]
+          },
+          {
+            "id": "at",
+            "label": "Date and time with offset (2026-12-16T18:00:00+01:00)",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "title": "Learning progress",
+        "argv": [
+          "--db",
+          "data/learning.json",
+          "status",
+          "--at",
+          "$at"
+        ],
+        "fields": [
+          {
+            "id": "at",
+            "label": "Date and time with offset (2026-12-16T18:00:00+01:00)",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "title": "Export JSONL",
+        "argv": [
+          "--db",
+          "data/learning.json",
+          "export",
+          "--output",
+          "exports/core.jsonl"
+        ],
+        "fields": [],
+        "outputFile": "exports/core.jsonl"
+      }
+    ],
+    "title": "Learning"
+  },
+  "digital_household": {
+    "entry": "digital_household",
+    "actions": [
+      {
+        "title": "Summary and reminders",
+        "argv": [
+          "--state",
+          "data/state.json",
+          "status"
+        ],
+        "fields": []
+      },
+      {
+        "title": "Add or update item",
+        "argv": [
+          "--state",
+          "data/state.json",
+          "metadata",
+          "set",
+          "--category",
+          "$category",
+          "--id",
+          "$id",
+          "--title",
+          "$title",
+          "--status",
+          "$status"
+        ],
+        "fields": [
+          {
+            "id": "category",
+            "label": "Category",
+            "type": "select",
+            "options": [
+              "domain",
+              "certificate",
+              "update"
+            ]
+          },
+          {
+            "id": "id",
+            "label": "ID in Latin characters",
+            "type": "text"
+          },
+          {
+            "id": "title",
+            "label": "Title",
+            "type": "text"
+          },
+          {
+            "id": "status",
+            "label": "Status",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "title": "Log domain or certificate expiry",
+        "argv": [
+          "--state",
+          "data/state.json",
+          "metadata",
+          "set",
+          "--category",
+          "$category",
+          "--id",
+          "$id",
+          "--title",
+          "$title",
+          "--expires-at",
+          "$at"
+        ],
+        "fields": [
+          {
+            "id": "category",
+            "label": "Category",
+            "type": "select",
+            "options": [
+              "domain",
+              "certificate"
+            ]
+          },
+          {
+            "id": "id",
+            "label": "ID in Latin characters",
+            "type": "text"
+          },
+          {
+            "id": "title",
+            "label": "Title",
+            "type": "text"
+          },
+          {
+            "id": "at",
+            "label": "Date and time with offset (2026-12-16T18:00:00+01:00)",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "title": "Service status",
+        "argv": [
+          "--state",
+          "data/state.json",
+          "service",
+          "report",
+          "--id",
+          "$id",
+          "--title",
+          "$title",
+          "--status",
+          "$status"
+        ],
+        "fields": [
+          {
+            "id": "id",
+            "label": "ID in Latin characters",
+            "type": "text"
+          },
+          {
+            "id": "title",
+            "label": "Title",
+            "type": "text"
+          },
+          {
+            "id": "status",
+            "label": "State",
+            "type": "select",
+            "options": [
+              "healthy",
+              "degraded",
+              "failed",
+              "stopped",
+              "unknown"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Job result",
+        "argv": [
+          "--state",
+          "data/state.json",
+          "job",
+          "report",
+          "--id",
+          "$id",
+          "--title",
+          "$title",
+          "--status",
+          "$status"
+        ],
+        "fields": [
+          {
+            "id": "id",
+            "label": "ID in Latin characters",
+            "type": "text"
+          },
+          {
+            "id": "title",
+            "label": "Title",
+            "type": "text"
+          },
+          {
+            "id": "status",
+            "label": "Result",
+            "type": "select",
+            "options": [
+              "succeeded",
+              "failed",
+              "running",
+              "unknown"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Log error",
+        "argv": [
+          "--state",
+          "data/state.json",
+          "error",
+          "add",
+          "--module",
+          "$module",
+          "--code",
+          "$code",
+          "--message",
+          "$message"
+        ],
+        "fields": [
+          {
+            "id": "module",
+            "label": "Module ID in Latin characters",
+            "type": "text"
+          },
+          {
+            "id": "code",
+            "label": "Error code in Latin characters",
+            "type": "text"
+          },
+          {
+            "id": "message",
+            "label": "Description",
+            "type": "textarea"
+          }
+        ]
+      },
+      {
+        "title": "Export JSONL",
+        "argv": [
+          "--state",
+          "data/state.json",
+          "export",
+          "--output",
+          "exports/core.jsonl"
+        ],
+        "fields": [],
+        "outputFile": "exports/core.jsonl"
+      }
+    ],
+    "title": "Digital Household"
+  }
+}

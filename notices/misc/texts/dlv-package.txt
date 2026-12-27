@@ -1,0 +1,3 @@
+  "author": "Jason Miller <jason@developit.ca> (http://jasonformat.com)",
+  "repository": "developit/dlv",
+  "license": "MIT",

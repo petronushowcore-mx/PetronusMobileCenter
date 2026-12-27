@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.Mcc" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">#FF0B0C0E</item>
+        <item name="android:statusBarColor">#FF0B0C0E</item>
+        <item name="android:navigationBarColor">#FF0B0C0E</item>
+    </style>
+    <!-- Show rings on a dark splash screen using native support on Android 12+ and core-splashscreen on earlier releases. -->
+    <style name="Theme.Mcc.Starting" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">#FF0B0C0E</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_splash_rings</item>
+        <item name="postSplashScreenTheme">@style/Theme.Mcc</item>
+    </style>
+</resources>

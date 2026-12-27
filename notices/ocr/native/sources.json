@@ -1,0 +1,759 @@
+{
+  "schema": "tesseract-wasm-notices-v1",
+  "project": "PetronusOperationalCentre",
+  "assetDirectory": "android/app/src/main/assets/plate-projects/ocr/core/",
+  "package": {
+    "name": "tesseract.js-core",
+    "version": "7.0.0",
+    "tag": "v7.0.0",
+    "tagObject": "3128cf5bc831d61f0664903db766406f1eb3b81c",
+    "commit": "acffef2b66eb44a31df297e11d905f4b39001068",
+    "gitTreeAPI": "https://api.github.com/repos/naptha/tesseract.js-core/git/trees/acffef2b66eb44a31df297e11d905f4b39001068?recursive=1",
+    "packageLock": "web/plates/core/package-lock.json",
+    "distribution": {
+      "version": "7.0.0",
+      "resolved": "https://registry.npmjs.org/tesseract.js-core/-/tesseract.js-core-7.0.0.tgz",
+      "integrity": "sha512-WnNH518NzmbSq9zgTPeoF8c+xmilS8rFIl1YKbk/ptuuc7p6cLNELNuPAzcmsYw450ca6bLa8j3t0VAtq435Vw==",
+      "license": "Apache-2.0"
+    },
+    "notice": {
+      "localPath": "notices/ocr/ocr/Tesseract.js-core-LICENSE.txt",
+      "path": "LICENSE",
+      "url": "https://raw.githubusercontent.com/naptha/tesseract.js-core/acffef2b66eb44a31df297e11d905f4b39001068/LICENSE",
+      "bytes": 11358,
+      "sha256": "c6596eb7be8581c18be736c846fb9173b69eccf6ef94c5135893ec56bd92ba08",
+      "gitBlob": "8f71f43fee3f78649d238238cbde51e6d7055c82"
+    }
+  },
+  "sourceRule": "Gitlinks identify source revisions. Versions are the upstream values at those revisions. A version string does not identify a released tarball. URLs pin the revision used to read each text. Each gitBlob is the upstream Git object ID for that file.",
+  "buildFiles": [
+    {
+      "path": ".gitmodules",
+      "url": "https://raw.githubusercontent.com/naptha/tesseract.js-core/acffef2b66eb44a31df297e11d905f4b39001068/.gitmodules",
+      "bytes": 985,
+      "sha256": "dd9ed52c9d60c2aeecc606fdeeea8a65509a28a850229ee5e884a3856c74fa01",
+      "gitBlob": "ba227a58a54f541684a0b7b2b2a81fcad4b28348"
+    },
+    {
+      "path": "build.sh",
+      "url": "https://raw.githubusercontent.com/naptha/tesseract.js-core/acffef2b66eb44a31df297e11d905f4b39001068/build.sh",
+      "bytes": 696,
+      "sha256": "e47ead7c2a36307bbecd859f428c1287ab991f0556a81ca61200dca28ac0293a",
+      "gitBlob": "bd0802250afacd8dd503c63286c80a231c8edb95"
+    },
+    {
+      "path": "build-with-docker.sh",
+      "url": "https://raw.githubusercontent.com/naptha/tesseract.js-core/acffef2b66eb44a31df297e11d905f4b39001068/build-with-docker.sh",
+      "bytes": 239,
+      "sha256": "639c2bdec2d29ed50a52ac16f7ceb8bd0f425a5c976bd3a06c1abd01e68fe5de",
+      "gitBlob": "3f77057cc861b503044c0e89612a8c80d79d731d"
+    },
+    {
+      "path": "package.json",
+      "url": "https://raw.githubusercontent.com/naptha/tesseract.js-core/acffef2b66eb44a31df297e11d905f4b39001068/package.json",
+      "bytes": 1784,
+      "sha256": "554b867684677c81aa3ffab61f31e83618445fa09adee99e8fff3515cee6ca54",
+      "gitBlob": "c6ddc08f5cffa754a409a5ce3c22f0ca58df467b"
+    },
+    {
+      "path": "build-scripts/build-giflib.sh",
+      "url": "https://raw.githubusercontent.com/naptha/tesseract.js-core/acffef2b66eb44a31df297e11d905f4b39001068/build-scripts/build-giflib.sh",
+      "bytes": 515,
+      "sha256": "e4331d50cd4c70438128410c9ea85bb951e0de638c08d9692791b0455d8afeb7",
+      "gitBlob": "86aba69ffe2465612e626f8ad9eb7c0d5b8d6b1d"
+    },
+    {
+      "path": "build-scripts/build-leptonica.sh",
+      "url": "https://raw.githubusercontent.com/naptha/tesseract.js-core/acffef2b66eb44a31df297e11d905f4b39001068/build-scripts/build-leptonica.sh",
+      "bytes": 1029,
+      "sha256": "d1a31bfa6c47a2db4f621a415799d308b6b85eebe2bbe70a0350fb44a15df451",
+      "gitBlob": "ea99d1b49b1c065ac4bdda7997cf3a6a46bd8be2"
+    },
+    {
+      "path": "build-scripts/build-libjpeg.sh",
+      "url": "https://raw.githubusercontent.com/naptha/tesseract.js-core/acffef2b66eb44a31df297e11d905f4b39001068/build-scripts/build-libjpeg.sh",
+      "bytes": 544,
+      "sha256": "f201cc4c152c8b2f4b3eb8e98f1b4a79a139a3a24ea783cbd0ea01ba0ebb81ff",
+      "gitBlob": "c46ceecb03ac1c4c507dee31ceaec1840abc2ed9"
+    },
+    {
+      "path": "build-scripts/build-libpng.sh",
+      "url": "https://raw.githubusercontent.com/naptha/tesseract.js-core/acffef2b66eb44a31df297e11d905f4b39001068/build-scripts/build-libpng.sh",
+      "bytes": 560,
+      "sha256": "1fee48e326c5003570b0f95f810892285c14c999a7818d122d9db26481b598bf",
+      "gitBlob": "ec1ea99965d18668f2f318eaabaf1582911e9014"
+    },
+    {
+      "path": "build-scripts/build-libtiff.sh",
+      "url": "https://raw.githubusercontent.com/naptha/tesseract.js-core/acffef2b66eb44a31df297e11d905f4b39001068/build-scripts/build-libtiff.sh",
+      "bytes": 514,
+      "sha256": "3749810a2d219b61986c31df7d7c3c46e28f14f3abf1064d471a4046fb9361ad",
+      "gitBlob": "28879b41bff5fe658da18cf16e9998770a331f4c"
+    },
+    {
+      "path": "build-scripts/build-libwebp.sh",
+      "url": "https://raw.githubusercontent.com/naptha/tesseract.js-core/acffef2b66eb44a31df297e11d905f4b39001068/build-scripts/build-libwebp.sh",
+      "bytes": 1227,
+      "sha256": "3ec8db15e61f8dec95b850404695ec1ac5dcfe7c0d7cbcbbdcb4dc235b10aa0e",
+      "gitBlob": "1cc8cdc3a9fc2cbe8e5d10e2ad8301540bd2d05f"
+    },
+    {
+      "path": "build-scripts/build-openlibm.sh",
+      "url": "https://raw.githubusercontent.com/naptha/tesseract.js-core/acffef2b66eb44a31df297e11d905f4b39001068/build-scripts/build-openlibm.sh",
+      "bytes": 229,
+      "sha256": "81f52aa043000633cf939340f84acd7bc104cd788116b13d4d55ca45e1dcb9b5",
+      "gitBlob": "f2b06811bcd17deff091a4d94bc7ff3990c8ddea"
+    },
+    {
+      "path": "build-scripts/build-tesseract.sh",
+      "url": "https://raw.githubusercontent.com/naptha/tesseract.js-core/acffef2b66eb44a31df297e11d905f4b39001068/build-scripts/build-tesseract.sh",
+      "bytes": 1707,
+      "sha256": "73e9f3c6ac911e2e43a0fb2732f7fa44429e1b0f3185b0d4b8dc5bdb5d79f5d4",
+      "gitBlob": "78c16dab4ae438f22f49f99777c1ba4d6f885f78"
+    },
+    {
+      "path": "build-scripts/build-zlib.sh",
+      "url": "https://raw.githubusercontent.com/naptha/tesseract.js-core/acffef2b66eb44a31df297e11d905f4b39001068/build-scripts/build-zlib.sh",
+      "bytes": 641,
+      "sha256": "434fa59a567b8e354b8d9114b9b2ef7e8b622d0d8b575757d63fa51f7468d9ec",
+      "gitBlob": "139128a867ba49721cf05217c9b263f0e709add6"
+    },
+    {
+      "path": "build-scripts/var.sh",
+      "url": "https://raw.githubusercontent.com/naptha/tesseract.js-core/acffef2b66eb44a31df297e11d905f4b39001068/build-scripts/var.sh",
+      "bytes": 2054,
+      "sha256": "afa32cc3ea8effe04bcc3f7aad0f4315f20f6145f70f98f8515283315223da31",
+      "gitBlob": "557f0bc2701486467e82c92b3c10162bb7698eb6"
+    },
+    {
+      "path": "build-scripts/install-deps.sh",
+      "url": "https://raw.githubusercontent.com/naptha/tesseract.js-core/acffef2b66eb44a31df297e11d905f4b39001068/build-scripts/install-deps.sh",
+      "bytes": 387,
+      "sha256": "e9694f673e0e3f677b2559ae7da4103b9449f4b714dd66c3eaf918d385b7da0f",
+      "gitBlob": "c961dba86160ff071c70c32039270db8dcdce9d8"
+    }
+  ],
+  "components": {
+    "tesseract": {
+      "name": "Tesseract (Balearica fork)",
+      "version": "5.3.0",
+      "source": "https://github.com/Balearica/tesseract",
+      "revision": "2a9c1c49c360462733c386d2a44fcd22c4e21411",
+      "gitlink": "third_party/tesseract",
+      "linkInputs": [
+        "libtesseract"
+      ],
+      "versionEvidence": {
+        "path": "VERSION",
+        "url": "https://raw.githubusercontent.com/Balearica/tesseract/2a9c1c49c360462733c386d2a44fcd22c4e21411/VERSION",
+        "bytes": 6,
+        "sha256": "d92973800706e6107fce68570df8589348db4a4127663e491f5bc2ff630f1450",
+        "gitBlob": "03f488b076ae34efcfad44444186507b6415e8cc",
+        "lines": [
+          1,
+          1
+        ]
+      },
+      "notices": [
+        {
+          "localPath": "notices/ocr/native/Tesseract-LICENSE.txt",
+          "path": "LICENSE",
+          "url": "https://raw.githubusercontent.com/Balearica/tesseract/2a9c1c49c360462733c386d2a44fcd22c4e21411/LICENSE",
+          "bytes": 11358,
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+          "gitBlob": "d645695673349e3947e8e5ae42332d0ac3164cd7"
+        }
+      ],
+      "runtimeVersion": "5.1.0-288-g2a9c1",
+      "buildSource": {
+        "path": "CMakeLists.txt",
+        "url": "https://raw.githubusercontent.com/Balearica/tesseract/2a9c1c49c360462733c386d2a44fcd22c4e21411/CMakeLists.txt",
+        "bytes": 40969,
+        "sha256": "d84cc35b363250151c7114da60f4b8d73b39d12a2b99c03f7fb2c579c885ddf0",
+        "gitBlob": "f9049ce95cc2df4553ebc5f4b2846a761d5d6b1f",
+        "packageVersionLines": [
+          55,
+          69
+        ],
+        "leptonicaLine": 955,
+        "variants": [
+          1112,
+          1126
+        ],
+        "fontLine": 1169,
+        "nativeLinkInputs": [
+          1172,
+          1184
+        ],
+        "embeddedModule": [
+          1191,
+          1197
+        ]
+      },
+      "embeddedFont": {
+        "path": "tessdata/pdf.ttf",
+        "url": "https://raw.githubusercontent.com/Balearica/tesseract/2a9c1c49c360462733c386d2a44fcd22c4e21411/tessdata/pdf.ttf",
+        "bytes": 572,
+        "sha256": "c7845420925a23d88ed830a63957b8af85a66a8daf8d9fc90e843673b2ef1a59",
+        "gitBlob": "d1472b20ef1aebbf5e11573867e9ac13873681b9"
+      }
+    },
+    "leptonica": {
+      "name": "Leptonica",
+      "version": "1.83.0",
+      "source": "https://github.com/DanBloomberg/leptonica",
+      "revision": "4af068b56a9674da915debea4ed7e1b9885b17e8",
+      "gitlink": "third_party/leptonica",
+      "linkInputs": [
+        "Leptonica_LIBRARIES"
+      ],
+      "versionEvidence": {
+        "path": "configure.ac",
+        "url": "https://raw.githubusercontent.com/DanBloomberg/leptonica/4af068b56a9674da915debea4ed7e1b9885b17e8/configure.ac",
+        "bytes": 9384,
+        "sha256": "c2874e6605599fa7132ba495791278fedf0c60e93ff5b990d5a9d9e0a4de00a3",
+        "gitBlob": "ed2c5e5ae9d87b49f38a69f08280b6fe17d5570e",
+        "lines": [
+          2,
+          2
+        ]
+      },
+      "notices": [
+        {
+          "localPath": "notices/ocr/native/Leptonica-LICENSE.txt",
+          "path": "leptonica-license.txt",
+          "url": "https://raw.githubusercontent.com/DanBloomberg/leptonica/4af068b56a9674da915debea4ed7e1b9885b17e8/leptonica-license.txt",
+          "bytes": 1521,
+          "sha256": "87829abb5bbb00b55a107365da89e9a33f86c4250169e5a1e5588505be7d5806",
+          "gitBlob": "73d44c601c0746534128804c3fb0b93772897f82"
+        }
+      ]
+    },
+    "giflib": {
+      "name": "GIFLIB",
+      "version": "5.1.4",
+      "source": "https://github.com/mirrorer/giflib",
+      "revision": "fa37672085ce4b3d62c51627ab3c8cf2dda8009a",
+      "gitlink": "third_party/giflib",
+      "linkInputs": [
+        "libgif.a"
+      ],
+      "versionEvidence": {
+        "path": "lib/gif_lib.h",
+        "url": "https://raw.githubusercontent.com/mirrorer/giflib/fa37672085ce4b3d62c51627ab3c8cf2dda8009a/lib/gif_lib.h",
+        "bytes": 13470,
+        "sha256": "04c20ba1c8445a5e301f699ca11004033ab0f22910ac416d629e208749003965",
+        "gitBlob": "078930c625f5d901e505d75c8ca5fceab035c814",
+        "lines": [
+          14,
+          16
+        ]
+      },
+      "notices": [
+        {
+          "localPath": "notices/ocr/native/GIFLIB-COPYING.txt",
+          "path": "COPYING",
+          "url": "https://raw.githubusercontent.com/mirrorer/giflib/fa37672085ce4b3d62c51627ab3c8cf2dda8009a/COPYING",
+          "bytes": 1088,
+          "sha256": "0c9b7990ecdca88b676db232c226548ac408b279f550d424d996f0d83591dd8e",
+          "gitBlob": "b9c0b50126076f30f0f9db7e940eac64e60febd6"
+        }
+      ]
+    },
+    "libjpeg": {
+      "name": "Independent JPEG Group libjpeg",
+      "version": "9a",
+      "source": "https://github.com/LuaDist/libjpeg",
+      "revision": "6c0fcb8ddee365e7abc4d332662b06900612e923",
+      "gitlink": "third_party/libjpeg",
+      "linkInputs": [
+        "libjpeg.a"
+      ],
+      "versionEvidence": {
+        "path": "jversion.h",
+        "url": "https://raw.githubusercontent.com/LuaDist/libjpeg/6c0fcb8ddee365e7abc4d332662b06900612e923/jversion.h",
+        "bytes": 396,
+        "sha256": "b633de5810267f61e51879d1ee13ea5c39d405fcf49b0e2a749ec8a7fe6b9e25",
+        "gitBlob": "a6e3ac734dc4b3a053bf08726f0d395573fa4d6f",
+        "lines": [
+          12,
+          12
+        ]
+      },
+      "notices": [
+        {
+          "localPath": "notices/ocr/native/libjpeg-README.txt",
+          "path": "README",
+          "url": "https://raw.githubusercontent.com/LuaDist/libjpeg/6c0fcb8ddee365e7abc4d332662b06900612e923/README",
+          "bytes": 19110,
+          "sha256": "c791da525733040e622ed257c7b096b8f5191b332604ead0c6bc2b54cbd8e0d1",
+          "gitBlob": "014ad3017424327607d157a1a33307294d754aeb"
+        }
+      ]
+    },
+    "libpng": {
+      "name": "libpng",
+      "version": "1.6.38.git",
+      "source": "https://github.com/glennrp/libpng",
+      "revision": "a37d4836519517bdce6cb9d956092321eca3e73b",
+      "gitlink": "third_party/libpng",
+      "linkInputs": [
+        "libpng.a"
+      ],
+      "versionEvidence": {
+        "path": "configure.ac",
+        "url": "https://raw.githubusercontent.com/pnggroup/libpng/a37d4836519517bdce6cb9d956092321eca3e73b/configure.ac",
+        "bytes": 19352,
+        "sha256": "6b676b614b04cbf1a78e38d4a994a7cc5078df982184752e28c8f59ba393946a",
+        "gitBlob": "17a6a2fbefe5251c47a4fd88885db17b6c3e31fd",
+        "lines": [
+          28,
+          28
+        ]
+      },
+      "notices": [
+        {
+          "localPath": "notices/ocr/native/libpng-LICENSE.txt",
+          "path": "LICENSE",
+          "url": "https://raw.githubusercontent.com/pnggroup/libpng/a37d4836519517bdce6cb9d956092321eca3e73b/LICENSE",
+          "bytes": 5345,
+          "sha256": "33ba4e187d8b0c8d7ab2bc2e522bb095219e03089e9aa0122b4fb9eb2b7de82b",
+          "gitBlob": "93fe2348627df3d44f878a141818f148791928e2"
+        }
+      ]
+    },
+    "libtiff": {
+      "name": "LibTIFF",
+      "version": "4.3.0",
+      "source": "https://gitlab.com/libtiff/libtiff",
+      "revision": "b51bb157123264e26d34c09cc673d213aea61fc7",
+      "gitlink": "third_party/libtiff",
+      "linkInputs": [
+        "libtiff.a",
+        "libtiffxx.a"
+      ],
+      "versionEvidence": {
+        "path": "VERSION",
+        "url": "https://gitlab.com/libtiff/libtiff/-/raw/b51bb157123264e26d34c09cc673d213aea61fc7/VERSION",
+        "mirror": "https://raw.githubusercontent.com/libsdl-org/libtiff/b51bb157123264e26d34c09cc673d213aea61fc7/VERSION",
+        "bytes": 6,
+        "sha256": "1e5302003691b6fdc7bddc0736eef7ce3adc870e97afdfcfb497dde2a78ed545",
+        "gitBlob": "80895903a15c8a6a7df7ca72da9a3ed78fe07eca",
+        "lines": [
+          1,
+          1
+        ]
+      },
+      "notices": [
+        {
+          "localPath": "notices/ocr/native/LibTIFF-COPYRIGHT.txt",
+          "path": "COPYRIGHT",
+          "url": "https://gitlab.com/libtiff/libtiff/-/raw/b51bb157123264e26d34c09cc673d213aea61fc7/COPYRIGHT",
+          "mirror": "https://raw.githubusercontent.com/libsdl-org/libtiff/b51bb157123264e26d34c09cc673d213aea61fc7/COPYRIGHT",
+          "bytes": 1146,
+          "sha256": "fbd6fed7938541d2c809c0826225fc85e551fdbfa8732b10f0c87e0847acafd7",
+          "gitBlob": "8282186151e224ac83d9990805062ff7b8effa00"
+        }
+      ]
+    },
+    "libwebp": {
+      "name": "libwebp",
+      "version": "1.2.2",
+      "source": "https://github.com/webmproject/libwebp",
+      "revision": "20ef03ee351d4ff03fc5ff3ec4804a879d1b9d5c",
+      "gitlink": "third_party/libwebp",
+      "linkInputs": [
+        "libwebp.a",
+        "libwebpdecoder.a",
+        "libwebpdemux.a"
+      ],
+      "versionEvidence": {
+        "path": "configure.ac",
+        "url": "https://raw.githubusercontent.com/webmproject/libwebp/20ef03ee351d4ff03fc5ff3ec4804a879d1b9d5c/configure.ac",
+        "bytes": 28683,
+        "sha256": "cf667b86bc57e5fa43b14d70cb64f888e275711960fb32c5b8c865a9be4bdde4",
+        "gitBlob": "1047ec295784c8e6a9261ffd5af99a4d3cda324d",
+        "lines": [
+          1,
+          1
+        ]
+      },
+      "notices": [
+        {
+          "localPath": "notices/ocr/native/libwebp-COPYING.txt",
+          "path": "COPYING",
+          "url": "https://raw.githubusercontent.com/webmproject/libwebp/20ef03ee351d4ff03fc5ff3ec4804a879d1b9d5c/COPYING",
+          "bytes": 1496,
+          "sha256": "5aec868f669e384a22372a4e8a1a6cd7d44c64cd451f960ca69cc170d1e13acf",
+          "gitBlob": "7a6f99547d4d6b4c5e6d5321acfaeba313e08de3"
+        },
+        {
+          "localPath": "notices/ocr/native/libwebp-PATENTS.txt",
+          "path": "PATENTS",
+          "url": "https://raw.githubusercontent.com/webmproject/libwebp/20ef03ee351d4ff03fc5ff3ec4804a879d1b9d5c/PATENTS",
+          "bytes": 1436,
+          "sha256": "cc3273e0694ea5896145e0677699b53471b03ea43021ddc50e7923fbb9f5023c",
+          "gitBlob": "caedf607e95ae4c3dc84d057fddcc301cd0e4863"
+        },
+        {
+          "localPath": "notices/ocr/native/libwebp-AUTHORS.txt",
+          "path": "AUTHORS",
+          "url": "https://raw.githubusercontent.com/webmproject/libwebp/20ef03ee351d4ff03fc5ff3ec4804a879d1b9d5c/AUTHORS",
+          "bytes": 2346,
+          "sha256": "f6399f3a0574412944d3a6c5910b62c6f9c4ec58728ca8eccd3a2cfe3e665fdb",
+          "gitBlob": "8307c2099d1276944306dc204bdc7245b116f8c9"
+        }
+      ]
+    },
+    "openlibm": {
+      "name": "OpenLibm",
+      "version": "0.8.0",
+      "source": "https://github.com/JuliaMath/openlibm",
+      "revision": "ae2d91698508701c83cab83714d42a1146dccf85",
+      "gitlink": "third_party/openlibm",
+      "linkInputs": [
+        "libopenlibm.a"
+      ],
+      "versionEvidence": {
+        "path": "Make.inc",
+        "url": "https://raw.githubusercontent.com/JuliaMath/openlibm/ae2d91698508701c83cab83714d42a1146dccf85/Make.inc",
+        "bytes": 4014,
+        "sha256": "76790bf9391ad89ce11a835f2147363d12f2f97d605e684561c8b3c709150331",
+        "gitBlob": "baf65b1e1d3ad6b723d9d3da3322f0df3b1eb709",
+        "lines": [
+          9,
+          9
+        ]
+      },
+      "notices": [
+        {
+          "localPath": "notices/ocr/native/OpenLibm-LICENSE.md",
+          "path": "LICENSE.md",
+          "url": "https://raw.githubusercontent.com/JuliaMath/openlibm/ae2d91698508701c83cab83714d42a1146dccf85/LICENSE.md",
+          "bytes": 5857,
+          "sha256": "b1843fbf5b03f519a5f0a44fce751bdd1022ae7148614923f9d6293e17a18b17",
+          "gitBlob": "d76019ef1d1e038a7d43b3389cdb23789896651d"
+        }
+      ]
+    },
+    "zlib": {
+      "name": "zlib",
+      "version": "1.2.12",
+      "source": "https://github.com/madler/zlib",
+      "revision": "21767c654d31d2dccdde4330529775c6c5fd5389",
+      "gitlink": "third_party/zlib",
+      "linkInputs": [
+        "libz.a"
+      ],
+      "versionEvidence": {
+        "path": "README",
+        "url": "https://raw.githubusercontent.com/madler/zlib/21767c654d31d2dccdde4330529775c6c5fd5389/README",
+        "bytes": 5368,
+        "sha256": "fc2c3368901700f0acdeb1d8afeaca5923296768ec6824ecdf627aac396001fd",
+        "gitBlob": "024b79d3d8c8b84ceaab461e04a9a7d3c6d46bb9",
+        "lines": [
+          3,
+          3
+        ]
+      },
+      "notices": [
+        {
+          "localPath": "notices/ocr/native/zlib-README.txt",
+          "path": "README",
+          "url": "https://raw.githubusercontent.com/madler/zlib/21767c654d31d2dccdde4330529775c6c5fd5389/README",
+          "bytes": 5368,
+          "sha256": "fc2c3368901700f0acdeb1d8afeaca5923296768ec6824ecdf627aac396001fd",
+          "gitBlob": "024b79d3d8c8b84ceaab461e04a9a7d3c6d46bb9"
+        }
+      ]
+    },
+    "emscripten": {
+      "name": "Emscripten SDK",
+      "version": "4.0.15",
+      "source": "https://github.com/emscripten-core/emscripten",
+      "revision": "09f52557f0d48b65b8c724853ed8f4e8bf80e669",
+      "role": "SDK from the upstream Docker recipe. Runtime notices are included for reference.",
+      "versionEvidence": {
+        "path": "build-with-docker.sh",
+        "url": "https://raw.githubusercontent.com/naptha/tesseract.js-core/acffef2b66eb44a31df297e11d905f4b39001068/build-with-docker.sh",
+        "bytes": 239,
+        "sha256": "639c2bdec2d29ed50a52ac16f7ceb8bd0f425a5c976bd3a06c1abd01e68fe5de",
+        "gitBlob": "3f77057cc861b503044c0e89612a8c80d79d731d",
+        "lines": [
+          5,
+          5
+        ]
+      },
+      "notices": [
+        {
+          "localPath": "notices/ocr/native/Emscripten-LICENSE.txt",
+          "path": "LICENSE",
+          "url": "https://raw.githubusercontent.com/emscripten-core/emscripten/09f52557f0d48b65b8c724853ed8f4e8bf80e669/LICENSE",
+          "bytes": 5093,
+          "sha256": "620a78084fc7ca97c0b5dea9abf891f3ffcadfdbf305276f099c9c4e12fc1d86",
+          "gitBlob": "70cabe388d27da221bd769c50b427a35354f4f1d"
+        },
+        {
+          "localPath": "notices/ocr/native/musl-COPYRIGHT.txt",
+          "path": "system/lib/libc/musl/COPYRIGHT",
+          "url": "https://raw.githubusercontent.com/emscripten-core/emscripten/09f52557f0d48b65b8c724853ed8f4e8bf80e669/system/lib/libc/musl/COPYRIGHT",
+          "bytes": 6204,
+          "sha256": "f9bc4423732350eb0b3f7ed7e91d530298476f8fec0c6c427a1c04ade22655af",
+          "gitBlob": "c1628e9ac84f927fe791124ec172fb61c760bb9b"
+        },
+        {
+          "localPath": "notices/ocr/native/libcxx-LICENSE.txt",
+          "path": "system/lib/libcxx/LICENSE.TXT",
+          "url": "https://raw.githubusercontent.com/emscripten-core/emscripten/09f52557f0d48b65b8c724853ed8f4e8bf80e669/system/lib/libcxx/LICENSE.TXT",
+          "bytes": 16703,
+          "sha256": "539dd7aed86e8a4f12cbdd0e6c50c189c7d74847e4fecc64ce2c6ee3a01da38b",
+          "gitBlob": "e159d283443f92ac78b964d2bccebe8f95d5d445"
+        },
+        {
+          "localPath": "notices/ocr/native/libcxxabi-LICENSE.txt",
+          "path": "system/lib/libcxxabi/LICENSE.TXT",
+          "url": "https://raw.githubusercontent.com/emscripten-core/emscripten/09f52557f0d48b65b8c724853ed8f4e8bf80e669/system/lib/libcxxabi/LICENSE.TXT",
+          "bytes": 16706,
+          "sha256": "e2b35be49f7284a45b7baca8fc7b3ab7440e7902392b2528a457816b5bb2a15c",
+          "gitBlob": "b75c0441bcd5be32b5a07e2a1ffc7e67b6d99f16"
+        },
+        {
+          "localPath": "notices/ocr/native/compiler-rt-LICENSE.txt",
+          "path": "system/lib/compiler-rt/LICENSE.TXT",
+          "url": "https://raw.githubusercontent.com/emscripten-core/emscripten/09f52557f0d48b65b8c724853ed8f4e8bf80e669/system/lib/compiler-rt/LICENSE.TXT",
+          "bytes": 16708,
+          "sha256": "1a8f1058753f1ba890de984e48f0242a3a5c29a6a8f2ed9fd813f36985387e8d",
+          "gitBlob": "5a79a1b9d5cb0af9a779751f07033e44ca3b14d8"
+        }
+      ],
+      "authorsUrl": "https://github.com/emscripten-core/emscripten/blob/09f52557f0d48b65b8c724853ed8f4e8bf80e669/AUTHORS"
+    }
+  },
+  "binaryEvidence": {
+    "method": "Compare each JavaScript file with the Git blob of the same name. Decode the Base64 payload beginning at base64Offset and compare with the separately published .wasm Git blob. Byte counts and SHA-256 refer to the unmodified files. Marker offsets count bytes from zero in the decoded module. Each marker key names either a marker in strings or the literal itself. The font offset is relative to zero-initialized memory with active WASM data segments applied, before any function runs.",
+    "strings": {
+      "tesseract": "5.1.0-288-g2a9c1",
+      "leptonica": "leptonica-%d.%d.%d",
+      "libjpeg": "Wrong JPEG library version: library is %d, caller expects %d",
+      "libpng": "1.6.38.git",
+      "libtiff": "TIFFReadDirEntryArray",
+      "zlib": "1.2.12",
+      "libwebp": "NULL VP8Io parameter in VP8Decode().",
+      "giflib": "GIF89a",
+      "jp2Fallback": "no libjp2k; using flate encoding"
+    },
+    "modules": [
+      {
+        "file": "tesseract-core-lstm.wasm.js",
+        "bytes": 3896484,
+        "sha256": "eef5f8b2f8e20e150680b20adaec4a60babafee3adbe8a94583c81fee46e8680",
+        "blob": "57d52b25a1438b086ba0ae8c49e9105957f306b3",
+        "base64Offset": 55285,
+        "wasm": {
+          "file": "tesseract-core-lstm.wasm",
+          "bytes": 2855361,
+          "blob": "47323645f711df478ecfdcfca8029073fd206e17",
+          "sha256": "66b17df6e20c5329a17ffa9c202a47eaa3e32500b253d4c7f38e7f2bc01457c3",
+          "markerOffsets": {
+            "tesseract": 2538295,
+            "leptonica": 2523920,
+            "libjpeg": 2524277,
+            "libpng": 2465928,
+            "libtiff": 2457612,
+            "zlib": 2537875,
+            "libwebp": 2545640,
+            "giflib": 2527568,
+            "jp2Fallback": 2563037,
+            "function not present": 2464773,
+            "pixReadMemJp2k": 2496335,
+            "could not open gif stream from memory": 2456534,
+            "TIFFInitLZW": 2800120,
+            "invalid block type": 2504537,
+            "GIF87a": 2527575,
+            "WebP decode failed": 2521747
+          },
+          "pdfFontOffset": 172800
+        }
+      },
+      {
+        "file": "tesseract-core-relaxedsimd-lstm.wasm.js",
+        "bytes": 3905767,
+        "sha256": "861a536cf9ef8e63cb644d57bab39c388f37f7d6b6f60024b741c5f6b39a59b3",
+        "blob": "dbc88c372a923875187d611d527774f169d47561",
+        "base64Offset": 55360,
+        "wasm": {
+          "file": "tesseract-core-relaxedsimd-lstm.wasm",
+          "bytes": 2862266,
+          "blob": "d0e11847261b71f63e038e7c13f4ed8066d74eb2",
+          "sha256": "7985c92d4c64e7267d24cadffe1b2a1da6bf8aa55fdcaf953fe94fe122a24545",
+          "markerOffsets": {
+            "tesseract": 2545316,
+            "leptonica": 2530952,
+            "libjpeg": 2531309,
+            "libpng": 2472979,
+            "libtiff": 2464663,
+            "zlib": 2544896,
+            "libwebp": 2552661,
+            "giflib": 2534600,
+            "jp2Fallback": 2569990,
+            "function not present": 2471824,
+            "pixReadMemJp2k": 2503367,
+            "could not open gif stream from memory": 2463585,
+            "TIFFInitLZW": 2807023,
+            "invalid block type": 2511569,
+            "GIF87a": 2534607,
+            "WebP decode failed": 2528779
+          },
+          "pdfFontOffset": 172624
+        }
+      },
+      {
+        "file": "tesseract-core-relaxedsimd.wasm.js",
+        "bytes": 4697227,
+        "sha256": "843074aa5bad1cc6421b74a86201768ced9f244795e4d81435435a61a40ce535",
+        "blob": "bbd990f034c19c27fe0094c3cbbbc4b229f35713",
+        "base64Offset": 55076,
+        "wasm": {
+          "file": "tesseract-core-relaxedsimd.wasm",
+          "bytes": 3456075,
+          "blob": "d9295ca6ea7a806c6c507b53f6e23042ae68760e",
+          "sha256": "45f8c9b516df326b6ae6b493ed3a6289df5cbd10490e7b6ff8bf5b12ea42d1da",
+          "markerOffsets": {
+            "tesseract": 2942954,
+            "leptonica": 2926000,
+            "libjpeg": 2926376,
+            "libpng": 2858790,
+            "libtiff": 2849666,
+            "zlib": 2942528,
+            "libwebp": 2951207,
+            "giflib": 2930129,
+            "jp2Fallback": 2976228,
+            "function not present": 2857257,
+            "pixReadMemJp2k": 2894802,
+            "could not open gif stream from memory": 2848534,
+            "TIFFInitLZW": 3400776,
+            "invalid block type": 2904747,
+            "GIF87a": 2930136,
+            "WebP decode failed": 2923580
+          },
+          "pdfFontOffset": 381680
+        }
+      },
+      {
+        "file": "tesseract-core-simd-lstm.wasm.js",
+        "bytes": 3899472,
+        "sha256": "c58b46a4c796c0b8afccf77591d5b875b6896b45d402bbce8caa6f5362447b38",
+        "blob": "c831ffec0db84e022ec5be2cdf1d4e4ae797d593",
+        "base64Offset": 55285,
+        "wasm": {
+          "file": "tesseract-core-simd-lstm.wasm",
+          "bytes": 2857601,
+          "blob": "d32a8b0d49cf2b831f8352e956e68bda8022500f",
+          "sha256": "34e8d50cac216427d86bf397d610fdd9f49492539bbcdfbfccc4eda20c810bea",
+          "markerOffsets": {
+            "tesseract": 2540672,
+            "leptonica": 2526308,
+            "libjpeg": 2526665,
+            "libpng": 2468335,
+            "libtiff": 2460019,
+            "zlib": 2540252,
+            "libwebp": 2548017,
+            "giflib": 2529956,
+            "jp2Fallback": 2565346,
+            "function not present": 2467180,
+            "pixReadMemJp2k": 2498723,
+            "could not open gif stream from memory": 2458941,
+            "TIFFInitLZW": 2802359,
+            "invalid block type": 2506925,
+            "GIF87a": 2529963,
+            "WebP decode failed": 2524135
+          },
+          "pdfFontOffset": 172624
+        }
+      },
+      {
+        "file": "tesseract-core-simd.wasm.js",
+        "bytes": 4690932,
+        "sha256": "6b61ef4e911b5cf57e656bbfe983d6e2b3711a02dd164154ddda064566e8e09d",
+        "blob": "891c26d55ad844a9b8dffc1e8d4ed057d420139a",
+        "base64Offset": 55001,
+        "wasm": {
+          "file": "tesseract-core-simd.wasm",
+          "bytes": 3451410,
+          "blob": "26fd0af4c9842e8dafd99be3870df4b890eae565",
+          "sha256": "7d237a13edfeb0fa2f104744fccde0a00e0c076c3e23b7a8fc7af75ec9af2c3e",
+          "markerOffsets": {
+            "tesseract": 2938308,
+            "leptonica": 2921354,
+            "libjpeg": 2921730,
+            "libpng": 2854144,
+            "libtiff": 2845020,
+            "zlib": 2937882,
+            "libwebp": 2946561,
+            "giflib": 2925483,
+            "jp2Fallback": 2971582,
+            "function not present": 2852611,
+            "pixReadMemJp2k": 2890156,
+            "could not open gif stream from memory": 2843888,
+            "TIFFInitLZW": 3396110,
+            "invalid block type": 2900101,
+            "GIF87a": 2925490,
+            "WebP decode failed": 2918934
+          },
+          "pdfFontOffset": 381680
+        }
+      },
+      {
+        "file": "tesseract-core.wasm.js",
+        "bytes": 4687944,
+        "sha256": "0bc6ce3e5fbbd0cd89706cf2fd70960e3372f4f01ee24265b26990808aaeb286",
+        "blob": "b869abc882b861ac9103528d60ba7fbd23eb23eb",
+        "base64Offset": 55001,
+        "wasm": {
+          "file": "tesseract-core.wasm",
+          "bytes": 3449168,
+          "blob": "9a80423c827bde6a3e643e8bce9beb794170c254",
+          "sha256": "c7f5ace62ac0ad065e71e9c6725f1d7cdf82e7eda8fba532cbb9563964da7098",
+          "markerOffsets": {
+            "tesseract": 2935930,
+            "leptonica": 2918965,
+            "libjpeg": 2919341,
+            "libpng": 2851736,
+            "libtiff": 2842612,
+            "zlib": 2935504,
+            "libwebp": 2944183,
+            "giflib": 2923094,
+            "jp2Fallback": 2969272,
+            "function not present": 2850203,
+            "pixReadMemJp2k": 2887767,
+            "could not open gif stream from memory": 2841480,
+            "TIFFInitLZW": 3393869,
+            "invalid block type": 2897712,
+            "GIF87a": 2923101,
+            "WebP decode failed": 2916545
+          },
+          "pdfFontOffset": 381856
+        }
+      }
+    ]
+  },
+  "openjpeg": {
+    "configuration": "build-scripts/build-leptonica.sh line 25 sets HAVE_LIBJP2K=0. No OpenJPEG Gitlink or link input appears in the source list. Each payload has the Leptonica fallback warning and the JP2K API names.",
+    "stubSource": {
+      "path": "src/jp2kiostub.c",
+      "url": "https://raw.githubusercontent.com/DanBloomberg/leptonica/4af068b56a9674da915debea4ed7e1b9885b17e8/src/jp2kiostub.c",
+      "bytes": 3827,
+      "sha256": "eade7123f2bfa3c4696228efda4185928d868d5045fba6524c2e1abd9eb1213c",
+      "gitBlob": "c91fa8b1de6d2f2fa851e8e8318ee88749926985",
+      "lines": [
+        42,
+        98
+      ]
+    }
+  },
+  "limits": [
+    "A linker input may contribute no retained code. There is no object-level link map here for OpenLibm, libtiffxx, WebP decoder and demux archives, or individual toolchain runtime objects.",
+    "The upstream Docker recipe selects Emscripten 4.0.15. The exact build environment and the files retained from compiler runtimes cannot be recovered from that declaration alone.",
+    "The upstream LibTIFF GitLab COPYRIGHT and VERSION were checked as text. Bytes came from the corresponding Git commit in the SDL mirror. No independent byte-for-byte GitLab download was used."
+  ]
+}

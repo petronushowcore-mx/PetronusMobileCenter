@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Monochrome ring icon for notifications. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24">
+    <path android:strokeColor="#FFFFFFFF" android:strokeWidth="1.1" android:fillColor="#00000000" android:pathData="M1.20,12.00a10.80,10.80 0 1,0 21.60,0a10.80,10.80 0 1,0 -21.60,0" />
+    <path android:strokeColor="#FFFFFFFF" android:strokeWidth="1.1" android:fillColor="#00000000" android:pathData="M3.50,12.00a8.50,8.50 0 1,0 17.00,0a8.50,8.50 0 1,0 -17.00,0" />
+    <path android:strokeColor="#FFFFFFFF" android:strokeWidth="1.1" android:fillColor="#00000000" android:pathData="M5.80,12.00a6.20,6.20 0 1,0 12.40,0a6.20,6.20 0 1,0 -12.40,0" />
+    <path android:strokeColor="#FFFFFFFF" android:strokeWidth="1.1" android:fillColor="#00000000" android:pathData="M8.10,12.00a3.90,3.90 0 1,0 7.80,0a3.90,3.90 0 1,0 -7.80,0" />
+    <path android:strokeColor="#FFFFFFFF" android:strokeWidth="1.1" android:fillColor="#00000000" android:pathData="M10.40,12.00a1.60,1.60 0 1,0 3.20,0a1.60,1.60 0 1,0 -3.20,0" />
+</vector>

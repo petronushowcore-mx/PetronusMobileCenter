@@ -1,0 +1,832 @@
+{
+  "worker": {
+    "path": "android/app/src/main/assets/plate-projects/ocr/worker.min.js",
+    "archive_path": "package/dist/worker.min.js",
+    "bytes": 111307,
+    "sha256": "576b7df7e3393e137e51849357c9adb53fe7ac1bb69bfa06cf3d61520f182c6d"
+  },
+  "banner": {
+    "path": "android/app/src/main/assets/plate-projects/ocr/worker.min.js.LICENSE.txt",
+    "archive_path": "package/dist/worker.min.js.LICENSE.txt",
+    "bytes": 466,
+    "sha256": "45f54171aeaa1d10c0c1a66f374b7bba1f02472b1487fbe892eec04f840002ac"
+  },
+  "plate_lock": {
+    "path": "web/plates/core/package-lock.json",
+    "entry": "node_modules/tesseract.js"
+  },
+  "upstream": {
+    "registry": "https://registry.npmjs.org/tesseract.js/7.0.0",
+    "git_head": "42eae669e4b3a66429d8516f078912cc747a89df",
+    "lock": {
+      "url": "https://raw.githubusercontent.com/naptha/tesseract.js/42eae669e4b3a66429d8516f078912cc747a89df/package-lock.json",
+      "tag_url": "https://raw.githubusercontent.com/naptha/tesseract.js/v7.0.0/package-lock.json",
+      "name": "tesseract.js",
+      "version": "7.0.0",
+      "bytes": 684766,
+      "sha256": "afa73532ad3bc38038a7aac1b8cfbf0e0383f28d3726375028da53d26a088ed0",
+      "lockfileVersion": 2
+    }
+  },
+  "components": {
+    "base64-js": {
+      "version": "1.5.1",
+      "spdx": "MIT",
+      "lock_entry": "node_modules/base64-js",
+      "archive": {
+        "url": "https://registry.npmjs.org/base64-js/-/base64-js-1.5.1.tgz",
+        "integrity": "sha512-AKpaYlHn8t4SVbOHCy+b5+KKgvR4vrsD8vbvrbiQJps7fKDTkjkDry6ji0rUJjC0kzbNePLwzxq8iypo41qeWA==",
+        "bytes": 4109,
+        "sha256": "b1b7a945b52685269083425216d6597e33d97bf21699d656e92fdb3eb5210a85"
+      },
+      "map_indices": [
+        15
+      ],
+      "notice": {
+        "file": "base64-js-1.5.1-MIT.txt",
+        "archive_path": "package/LICENSE",
+        "bytes": 1081,
+        "sha256": "5b37224c080cdcc97c871ada971c224e9926370fe74f11b539aa1cf9f3b1aca1"
+      }
+    },
+    "bmp-js": {
+      "version": "0.1.0",
+      "spdx": "MIT",
+      "lock_entry": "node_modules/bmp-js",
+      "archive": {
+        "url": "https://registry.npmjs.org/bmp-js/-/bmp-js-0.1.0.tgz",
+        "integrity": "sha512-vHdS19CnY3hwiNdkaqk93DvjVLfbEcI8mys4UjuWrlX1haDmroo8o4xCzh4wD6DGV6HxRCyauwhHRqMTfERtjw==",
+        "bytes": 43502,
+        "sha256": "2fcd95c52df269b230ee622cbae00ed1d576b6bbc15af7042ce7ca7600efdd89"
+      },
+      "map_indices": [
+        8,
+        10,
+        18
+      ],
+      "notice": {
+        "file": "bmp-js-0.1.0-MIT.txt",
+        "archive_path": "package/LICENSE",
+        "bytes": 1077,
+        "sha256": "9f165f5bd2b462122cacb8c6dc32028be1abb4d8ad0322e9a332f30b2ebdb833"
+      }
+    },
+    "buffer": {
+      "version": "6.0.3",
+      "spdx": "MIT",
+      "lock_entry": "node_modules/buffer",
+      "archive": {
+        "url": "https://registry.npmjs.org/buffer/-/buffer-6.0.3.tgz",
+        "integrity": "sha512-FTiCpNxtwiZZHEZbcbTIcZjERVICn9yq/pDFkTl95/AxzD1naBctN7YO68riM/gLSDY7sdrMby8hofADYuuqOA==",
+        "bytes": 23108,
+        "sha256": "555b6f49224afcf6b2c5a9aea7cd34a7f443f395b10532bc5580022d57aa51f5"
+      },
+      "map_indices": [
+        12
+      ],
+      "notice": {
+        "file": "buffer-6.0.3-MIT.txt",
+        "archive_path": "package/LICENSE",
+        "bytes": 1106,
+        "sha256": "06bafa45fdad2579ba0e43b0c9b2c6290287c99c4203c300254a462b38a307f6"
+      }
+    },
+    "idb-keyval": {
+      "version": "6.2.1",
+      "spdx": "Apache-2.0",
+      "lock_entry": "node_modules/idb-keyval",
+      "archive": {
+        "url": "https://registry.npmjs.org/idb-keyval/-/idb-keyval-6.2.1.tgz",
+        "integrity": "sha512-8Sb3veuYCyrZL+VBt9LJfZjLUPWVvqn8tG28VqYNFCo43KHcKuq+b4EiXGeuaLAQWL2YmyDgMp2aSpH9JHsEQg==",
+        "bytes": 7989,
+        "sha256": "f429459ea71232e2661f1620268f787e0ae57231f87d4c5d54d855cc6549ce30"
+      },
+      "map_indices": [
+        13
+      ],
+      "notice": {
+        "file": "idb-keyval-6.2.1-Apache-2.0-NOTICE.txt",
+        "archive_path": "package/LICENCE",
+        "bytes": 555,
+        "sha256": "20c27d6339619eeb3113cb865d4e98a3f559e52964fc75caea9cb5fa72674565",
+        "full_license_file": "tesseract.js-7.0.0-Apache-2.0.txt"
+      }
+    },
+    "ieee754": {
+      "version": "1.2.1",
+      "spdx": "BSD-3-Clause",
+      "lock_entry": "node_modules/ieee754",
+      "archive": {
+        "url": "https://registry.npmjs.org/ieee754/-/ieee754-1.2.1.tgz",
+        "integrity": "sha512-dcyqhDvX1C46lXZcVqCpK+FtMRQVdIMN6/Df5js2zouUsqG7I6sFxitIC+7KYK29KdXOLHdu9zL4sFnoVQnqaA==",
+        "bytes": 2886,
+        "sha256": "8ef14b9b397e339db89db97881fb714f49319d8f0eb1275901f45567b28f9dac"
+      },
+      "map_indices": [
+        16
+      ],
+      "notice": {
+        "file": "ieee754-1.2.1-BSD-3-Clause.txt",
+        "archive_path": "package/LICENSE",
+        "bytes": 1465,
+        "sha256": "18d45466ba3253deae04667e267a91ea8de8548f18c1125264d1c9db28194cc1"
+      }
+    },
+    "is-url": {
+      "version": "1.2.4",
+      "spdx": "MIT",
+      "lock_entry": "node_modules/is-url",
+      "archive": {
+        "url": "https://registry.npmjs.org/is-url/-/is-url-1.2.4.tgz",
+        "integrity": "sha512-ITvGim8FhRiYe4IQ5uHSkj7pVaPDrCTkNd3yq3cV7iZAcJdHTUMPMEHcqSOy9xZ9qFenQCvi+2wjH9a1nXqHww==",
+        "bytes": 2466,
+        "sha256": "405c35f4f482de299df33c8d0169f454f77e92be69cd8a6521c64977bf2398f9"
+      },
+      "map_indices": [
+        9
+      ],
+      "notice": {
+        "file": "is-url-1.2.4-MIT.txt",
+        "archive_path": "package/LICENSE-MIT",
+        "bytes": 1036,
+        "sha256": "80957b522b0ea4ce24290953d74d818220c804d1f42cad02b8d7da1c12ce1fc1"
+      }
+    },
+    "regenerator-runtime": {
+      "version": "0.13.11",
+      "spdx": "MIT",
+      "lock_entry": "node_modules/regenerator-runtime",
+      "archive": {
+        "url": "https://registry.npmjs.org/regenerator-runtime/-/regenerator-runtime-0.13.11.tgz",
+        "integrity": "sha512-kY1AZVr2Ra+t+piVaJ4gxaFaReZVH40AKNo7UCX6W+dEwBo/2oZJzqfuN1qLq1oL45o56cPaTXELwrTh8Fpggg==",
+        "bytes": 8520,
+        "sha256": "96a0a849ceb83d2cd717d775dc60ddb7c2384564f76a75d0d1e6849af04c2b8c"
+      },
+      "map_indices": [
+        0
+      ],
+      "notice": {
+        "file": "regenerator-runtime-0.13.11-MIT.txt",
+        "archive_path": "package/LICENSE",
+        "bytes": 1080,
+        "sha256": "51887a3d47051ac2fce1210562e5b9fe0830a8a8fabeb272c2d586eeb18a05fd"
+      }
+    },
+    "tesseract.js": {
+      "version": "7.0.0",
+      "spdx": "Apache-2.0",
+      "lock_entry": "",
+      "archive": {
+        "url": "https://registry.npmjs.org/tesseract.js/-/tesseract.js-7.0.0.tgz",
+        "integrity": "sha512-exPBkd+z+wM1BuMkx/Bjv43OeLBxhL5kKWsz/9JY+DXcXdiBjiAch0V49QR3oAJqCaL5qURE0vx9Eo+G5YE7mA==",
+        "bytes": 616435,
+        "sha256": "9a93bf51c3387f945d10a24bf8b3a4bf2e45c7c7161b8242aafbaf9d3c4b606a"
+      },
+      "map_indices": [
+        1,
+        2,
+        5,
+        6,
+        7,
+        11,
+        14,
+        17,
+        19,
+        20,
+        21,
+        22,
+        29
+      ],
+      "notice": {
+        "file": "tesseract.js-7.0.0-Apache-2.0.txt",
+        "archive_path": "package/LICENSE.md",
+        "bytes": 11357,
+        "sha256": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1"
+      }
+    },
+    "wasm-feature-detect": {
+      "version": "1.8.0",
+      "spdx": "Apache-2.0",
+      "lock_entry": "node_modules/wasm-feature-detect",
+      "archive": {
+        "url": "https://registry.npmjs.org/wasm-feature-detect/-/wasm-feature-detect-1.8.0.tgz",
+        "integrity": "sha512-zksaLKM2fVlnB5jQQDqKXXwYHLQUVH9es+5TOOHwGOVJOCeRBCiPjwSg+3tN2AdTCzjgli4jijCH290kXb/zWQ==",
+        "bytes": 8174,
+        "sha256": "38f4cfa553680956123a8c0e5a586d54087e932d65a9c649953a0b1b83026bbc"
+      },
+      "map_indices": [
+        4
+      ],
+      "notice": {
+        "file": "wasm-feature-detect-1.8.0-Apache-2.0.txt",
+        "archive_path": "package/LICENSE",
+        "bytes": 11341,
+        "sha256": "bcf29b4fd3ec2cb5f9d40a0866da446f6da62170d2ccedf4aeca9cf9406dd20c"
+      }
+    },
+    "zlibjs": {
+      "version": "0.3.1",
+      "spdx": "MIT",
+      "lock_entry": "node_modules/zlibjs",
+      "archive": {
+        "url": "https://registry.npmjs.org/zlibjs/-/zlibjs-0.3.1.tgz",
+        "integrity": "sha512-+J9RrgTKOmlxFSDHo0pI1xM6BLVUv+o0ZT9ANtCxGkjIVCCUdx9alUF8Gm+dGLKbkkkidWIHFDZHDMpfITt4+w==",
+        "bytes": 1119325,
+        "sha256": "f0f47a703ce0ec4f254c1ae5da122cb02cc8048088d8064eb793a1c60d78521b"
+      },
+      "map_indices": [
+        3
+      ],
+      "notice": {
+        "file": "zlibjs-0.3.1-MIT.txt",
+        "archive_path": "package/LICENSE",
+        "bytes": 1222,
+        "sha256": "131afe3f7bdce1698beb292fb8de1a968de01bce876122a60ef5db230471c866"
+      }
+    },
+    "webpack": {
+      "version": "5.98.0",
+      "spdx": "MIT",
+      "lock_entry": "node_modules/webpack",
+      "source": "Generated runtime. Version taken from the Tesseract.js build lockfile.",
+      "registry": "https://registry.npmjs.org/webpack/5.98.0",
+      "git_head": "de2199c7536af2fa756f9261a192a0515b156905",
+      "map_indices": [
+        23,
+        24,
+        25,
+        26,
+        27,
+        28
+      ],
+      "notice": {
+        "file": "webpack-5.98.0-MIT.txt",
+        "url": "https://raw.githubusercontent.com/webpack/webpack/de2199c7536af2fa756f9261a192a0515b156905/LICENSE",
+        "tag_url": "https://raw.githubusercontent.com/webpack/webpack/v5.98.0/LICENSE",
+        "bytes": 1071,
+        "sha256": "9068a8782d2fb4c6e432cfa25334efa56f722822180570802bf86e71b6003b1e"
+      }
+    }
+  },
+  "embedded_notice": {
+    "name": "Jon Leighton, ArrayBuffer to Base64",
+    "spdx": "MIT",
+    "map_index": 11,
+    "package_source": "https://raw.githubusercontent.com/naptha/tesseract.js/42eae669e4b3a66429d8516f078912cc747a89df/src/worker-script/utils/arrayBufferToBase64.js",
+    "original": {
+      "url": "https://gist.githubusercontent.com/jonleighton/958841/raw/fb05a8632efb75d85d43deb593df04367ce48371/base64ArrayBuffer.js",
+      "bytes": 3025,
+      "sha256": "b0f541a4f3d3e6f29e31cbcff0c0fab81778afd490f04b9ff623a2a5d0098287"
+    },
+    "notice": {
+      "file": "Jon-Leighton-ArrayBuffer-MIT.txt",
+      "start_byte_inclusive": 231,
+      "end_byte_exclusive": 1301,
+      "bytes": 1070,
+      "sha256": "3dbdaed3278f4395a4cf1e48b05851a3e067ba19869a5ce71c580faaad6490b9"
+    }
+  },
+  "source_map": {
+    "archive_path": "package/dist/worker.min.js.map",
+    "bytes": 342181,
+    "sha256": "5cfacf7eb569f0e6e6302a7f045b2d76a2161b537230b90de790b81f5563fd7f",
+    "version": 3,
+    "coordinates": "Zero-based source indices. Generated positions use one-based lines and zero-based columns. Positions designate segment starts.",
+    "sources": [
+      {
+        "index": 0,
+        "source": "webpack://tesseract.js/./node_modules/regenerator-runtime/runtime.js",
+        "component": "regenerator-runtime",
+        "archive_path": "package/runtime.js",
+        "exact_match": true,
+        "bytes": 25202,
+        "sha256": "e4fa2bcc7507e23fb226bad104bd3c526149ebc9891afbc4bb3a4a0c88afded3",
+        "segments": 1440,
+        "first": [
+          2,
+          256
+        ],
+        "last": [
+          2,
+          6956
+        ]
+      },
+      {
+        "index": 1,
+        "source": "webpack://tesseract.js/./src/constants/imageType.js",
+        "component": "tesseract.js",
+        "archive_path": "package/src/constants/imageType.js",
+        "exact_match": true,
+        "bytes": 73,
+        "sha256": "64df6196df12df3b9cd2009556d21c9da421cf6f8d6960f05ece04cf6963280f",
+        "segments": 9,
+        "first": [
+          2,
+          6979
+        ],
+        "last": [
+          2,
+          7012
+        ]
+      },
+      {
+        "index": 2,
+        "source": "webpack://tesseract.js/./src/utils/log.js",
+        "component": "tesseract.js",
+        "archive_path": "package/src/utils/log.js",
+        "exact_match": true,
+        "bytes": 205,
+        "sha256": "979b83c424ee6440894c51b0b0a41629f67e130d721fc33d2c703e60203fc3ad",
+        "segments": 43,
+        "first": [
+          2,
+          7046
+        ],
+        "last": [
+          2,
+          7229
+        ]
+      },
+      {
+        "index": 3,
+        "source": "webpack://tesseract.js/./node_modules/zlibjs/bin/node-zlib.js",
+        "component": "zlibjs",
+        "archive_path": "package/bin/node-zlib.js",
+        "exact_match": true,
+        "bytes": 24166,
+        "sha256": "29c696dd3a05fe913959064ec64d1e5808340d390f10698632efdca506edf1e9",
+        "segments": 6071,
+        "first": [
+          2,
+          7269
+        ],
+        "last": [
+          2,
+          30809
+        ]
+      },
+      {
+        "index": 4,
+        "source": "webpack://tesseract.js/./node_modules/wasm-feature-detect/dist/cjs/index.cjs",
+        "component": "wasm-feature-detect",
+        "archive_path": "package/dist/cjs/index.cjs",
+        "exact_match": true,
+        "bytes": 3226,
+        "sha256": "1393262b2d5327b4ff2ebe1ebc0cc00a82f88bde0521e59b39c626a11c5aae43",
+        "segments": 722,
+        "first": [
+          2,
+          30837
+        ],
+        "last": [
+          2,
+          34042
+        ]
+      },
+      {
+        "index": 5,
+        "source": "webpack://tesseract.js/./src/worker-script/browser/gunzip.js",
+        "component": "tesseract.js",
+        "archive_path": "package/src/worker-script/browser/gunzip.js",
+        "exact_match": true,
+        "bytes": 62,
+        "sha256": "91228afc0954f53c64e4428017dd0764ae51435164c17dcf4098e2b077431789",
+        "segments": 5,
+        "first": [
+          2,
+          34072
+        ],
+        "last": [
+          2,
+          34089
+        ]
+      },
+      {
+        "index": 6,
+        "source": "webpack://tesseract.js/./src/worker-script/utils/setImage.js",
+        "component": "tesseract.js",
+        "archive_path": "package/src/worker-script/utils/setImage.js",
+        "exact_match": true,
+        "bytes": 1188,
+        "sha256": "608f928a37d0c456ef60ec3a6b1e9b17acc14ce3363fb39fed138aba7208490c",
+        "segments": 299,
+        "first": [
+          2,
+          34144
+        ],
+        "last": [
+          2,
+          35844
+        ]
+      },
+      {
+        "index": 7,
+        "source": "webpack://tesseract.js/./src/worker-script/utils/dump.js",
+        "component": "tesseract.js",
+        "archive_path": "package/src/worker-script/utils/dump.js",
+        "exact_match": true,
+        "bytes": 2972,
+        "sha256": "09a7e2585627056d48e5ae0facf77cd21a97fcd8219f0ca6abd21065d157ad9f",
+        "segments": 279,
+        "first": [
+          2,
+          35943
+        ],
+        "last": [
+          2,
+          37441
+        ]
+      },
+      {
+        "index": 8,
+        "source": "webpack://tesseract.js/./node_modules/bmp-js/lib/encoder.js",
+        "component": "bmp-js",
+        "archive_path": "package/lib/encoder.js",
+        "exact_match": true,
+        "bytes": 2429,
+        "sha256": "54c54b0043868c436048ee5405d87956370acc0a9356811f50a123812735bef5",
+        "segments": 325,
+        "first": [
+          2,
+          37474
+        ],
+        "last": [
+          2,
+          39082
+        ]
+      },
+      {
+        "index": 9,
+        "source": "webpack://tesseract.js/./node_modules/is-url/index.js",
+        "component": "is-url",
+        "archive_path": "package/index.js",
+        "exact_match": true,
+        "bytes": 856,
+        "sha256": "c7cb9f56300321d104c9772c054144d75e3bf280d184d547fab525f9fbf16e5c",
+        "segments": 38,
+        "first": [
+          2,
+          39093
+        ],
+        "last": [
+          2,
+          39298
+        ]
+      },
+      {
+        "index": 10,
+        "source": "webpack://tesseract.js/./node_modules/bmp-js/index.js",
+        "component": "bmp-js",
+        "archive_path": "package/index.js",
+        "exact_match": true,
+        "bytes": 233,
+        "sha256": "77ab01e2cb073a3a5d60d3f2ef1ed9ffd67d27985f03e528767dfb80dcf95aa8",
+        "segments": 14,
+        "first": [
+          2,
+          39334
+        ],
+        "last": [
+          2,
+          39383
+        ]
+      },
+      {
+        "index": 11,
+        "source": "webpack://tesseract.js/./src/worker-script/utils/arrayBufferToBase64.js",
+        "component": "tesseract.js",
+        "archive_path": "package/src/worker-script/utils/arrayBufferToBase64.js",
+        "exact_match": true,
+        "bytes": 1857,
+        "sha256": "b8ef005b926588a88dbe3d7f61a2d00c817842578131c180ee1e9c5ada8d4ae1",
+        "segments": 101,
+        "first": [
+          2,
+          39408
+        ],
+        "last": [
+          2,
+          39823
+        ]
+      },
+      {
+        "index": 12,
+        "source": "webpack://tesseract.js/./node_modules/buffer/index.js",
+        "component": "buffer",
+        "archive_path": "package/index.js",
+        "exact_match": true,
+        "bytes": 58353,
+        "sha256": "c25853fd31addfce188b01061fe85bfe667d5fb6c7a7bbb1c83d0ddfd8627acc",
+        "segments": 5779,
+        "first": [
+          2,
+          39853
+        ],
+        "last": [
+          2,
+          67224
+        ]
+      },
+      {
+        "index": 13,
+        "source": "webpack://tesseract.js/./node_modules/idb-keyval/dist/index.js",
+        "component": "idb-keyval",
+        "archive_path": "package/dist/index.js",
+        "exact_match": true,
+        "bytes": 6485,
+        "sha256": "541fcbcdaeb77fa87250844fd40e1ed0faf79be2e7f29be1aefb8b9ca19f7ce5",
+        "segments": 517,
+        "first": [
+          2,
+          67356
+        ],
+        "last": [
+          2,
+          71036
+        ]
+      },
+      {
+        "index": 14,
+        "source": "webpack://tesseract.js/./src/worker-script/constants/defaultOutput.js",
+        "component": "tesseract.js",
+        "archive_path": "package/src/worker-script/constants/defaultOutput.js",
+        "exact_match": true,
+        "bytes": 307,
+        "sha256": "0bbce30ab5af59468849e19fa3ec01caf93e7a0760cb69b2a8955ee6d17d3909",
+        "segments": 29,
+        "first": [
+          2,
+          71251
+        ],
+        "last": [
+          2,
+          71389
+        ]
+      },
+      {
+        "index": 15,
+        "source": "webpack://tesseract.js/./node_modules/base64-js/index.js",
+        "component": "base64-js",
+        "archive_path": "package/index.js",
+        "exact_match": true,
+        "bytes": 3932,
+        "sha256": "829eadd8a1a441d25be0cb93b00e16a0d0c20fd294db95d8f2ed87e6954b7182",
+        "segments": 364,
+        "first": [
+          2,
+          71418
+        ],
+        "last": [
+          2,
+          72778
+        ]
+      },
+      {
+        "index": 16,
+        "source": "webpack://tesseract.js/./node_modules/ieee754/index.js",
+        "component": "ieee754",
+        "archive_path": "package/index.js",
+        "exact_match": true,
+        "bytes": 2154,
+        "sha256": "fe3e2b20c1ebb57c3b390c8f685ad1e04e6f493517fa7e432f4351bb77a1a4d0",
+        "segments": 299,
+        "first": [
+          2,
+          72794
+        ],
+        "last": [
+          2,
+          73659
+        ]
+      },
+      {
+        "index": 17,
+        "source": "webpack://tesseract.js/./src/worker-script/browser/cache.js",
+        "component": "tesseract.js",
+        "archive_path": "package/src/worker-script/browser/cache.js",
+        "exact_match": true,
+        "bytes": 227,
+        "sha256": "7d6355676f282e48ba6c95242880ec6131570e21258f2cb7b8d23a1406b8247b",
+        "segments": 36,
+        "first": [
+          2,
+          73689
+        ],
+        "last": [
+          2,
+          73849
+        ]
+      },
+      {
+        "index": 18,
+        "source": "webpack://tesseract.js/./node_modules/bmp-js/lib/decoder.js",
+        "component": "bmp-js",
+        "archive_path": "package/lib/decoder.js",
+        "exact_match": true,
+        "bytes": 14445,
+        "sha256": "4e941bb5d1b3ce9c67165fc98adc3dfe1850b0dc92b541c4e50862b6015d7ea5",
+        "segments": 1623,
+        "first": [
+          2,
+          73883
+        ],
+        "last": [
+          2,
+          80952
+        ]
+      },
+      {
+        "index": 19,
+        "source": "webpack://tesseract.js/./src/utils/getEnvironment.js",
+        "component": "tesseract.js",
+        "archive_path": "package/src/utils/getEnvironment.js",
+        "exact_match": true,
+        "bytes": 395,
+        "sha256": "90867901571990b7b8665567a81e10c827da9a1d2642328a619f9704f0a7eaef",
+        "segments": 68,
+        "first": [
+          2,
+          80976
+        ],
+        "last": [
+          2,
+          81481
+        ]
+      },
+      {
+        "index": 20,
+        "source": "webpack://tesseract.js/./src/worker-script/index.js",
+        "component": "tesseract.js",
+        "archive_path": "package/src/worker-script/index.js",
+        "exact_match": true,
+        "bytes": 18777,
+        "sha256": "a5759d6d3d8beda31134dd041e2d3482b3adf26b6da4a3e7da9b1c5379114268",
+        "segments": 3486,
+        "first": [
+          2,
+          81517
+        ],
+        "last": [
+          2,
+          100441
+        ]
+      },
+      {
+        "index": 21,
+        "source": "webpack://tesseract.js/./src/constants/PSM.js",
+        "component": "tesseract.js",
+        "archive_path": "package/src/constants/PSM.js",
+        "exact_match": true,
+        "bytes": 360,
+        "sha256": "3780ffd6bcd377d943546d42d3b00221d2d62f9a1c1f1df2bc8aed98ed48c3f3",
+        "segments": 31,
+        "first": [
+          2,
+          100465
+        ],
+        "last": [
+          2,
+          100699
+        ]
+      },
+      {
+        "index": 22,
+        "source": "webpack://tesseract.js/./src/worker-script/browser/getCore.js",
+        "component": "tesseract.js",
+        "archive_path": "package/src/worker-script/browser/getCore.js",
+        "exact_match": true,
+        "bytes": 2682,
+        "sha256": "1b02ae0477af3201147c7ba4ac8f19248940b8e185a38f1f1e9f97a017280412",
+        "segments": 1531,
+        "first": [
+          2,
+          100733
+        ],
+        "last": [
+          2,
+          109049
+        ]
+      },
+      {
+        "index": 23,
+        "source": "webpack://tesseract.js/webpack/bootstrap",
+        "component": "webpack",
+        "generated": true,
+        "bytes": 684,
+        "sha256": "e06f12d8d216a28376c8905af16a9bd7153c3e8b77c4626cb05c79f1bb5f0a3f",
+        "segments": 44,
+        "first": [
+          2,
+          109054
+        ],
+        "last": [
+          2,
+          109217
+        ]
+      },
+      {
+        "index": 24,
+        "source": "webpack://tesseract.js/webpack/runtime/define property getters",
+        "component": "webpack",
+        "generated": true,
+        "bytes": 308,
+        "sha256": "8887a7a4ae920342bb9109b1d8e4a7deddf67d2bb59309fe935121acf0d65d6d",
+        "segments": 28,
+        "first": [
+          2,
+          109218
+        ],
+        "last": [
+          2,
+          109317
+        ]
+      },
+      {
+        "index": 25,
+        "source": "webpack://tesseract.js/webpack/runtime/global",
+        "component": "webpack",
+        "generated": true,
+        "bytes": 221,
+        "sha256": "2bf5c426fb3aa1d4ea2653861966dcdb200036389a3aa0358db12dd8d0f7f702",
+        "segments": 26,
+        "first": [
+          2,
+          109319
+        ],
+        "last": [
+          2,
+          109481
+        ]
+      },
+      {
+        "index": 26,
+        "source": "webpack://tesseract.js/webpack/runtime/hasOwnProperty shorthand",
+        "component": "webpack",
+        "generated": true,
+        "bytes": 88,
+        "sha256": "2fc045876ffafa261598b1d1476ffb16010e9fed737aa98bd4545e5fb2867777",
+        "segments": 11,
+        "first": [
+          2,
+          109484
+        ],
+        "last": [
+          2,
+          109534
+        ]
+      },
+      {
+        "index": 27,
+        "source": "webpack://tesseract.js/webpack/runtime/make namespace object",
+        "component": "webpack",
+        "generated": true,
+        "bytes": 274,
+        "sha256": "dcb6fa6d79b08ff7453817108c79154a90678e58f0ba43820f694a7311f22fd8",
+        "segments": 23,
+        "first": [
+          2,
+          109537
+        ],
+        "last": [
+          2,
+          109702
+        ]
+      },
+      {
+        "index": 28,
+        "source": "webpack://tesseract.js/webpack/runtime/node module decorator",
+        "component": "webpack",
+        "generated": true,
+        "bytes": 123,
+        "sha256": "14c55cddc5b0fb8be93dc05eb629543c21337b7b0c30a7661221e86c25376881",
+        "segments": 12,
+        "first": [
+          2,
+          109704
+        ],
+        "last": [
+          2,
+          109753
+        ]
+      },
+      {
+        "index": 29,
+        "source": "webpack://tesseract.js/./src/worker-script/browser/index.js",
+        "component": "tesseract.js",
+        "archive_path": "package/src/worker-script/browser/index.js",
+        "exact_match": true,
+        "bytes": 676,
+        "sha256": "ed824cc16d15782a2764cb6264fb5f677c60d5bde92d03f7ab0537b3d818027c",
+        "segments": 242,
+        "first": [
+          2,
+          109775
+        ],
+        "last": [
+          2,
+          111188
+        ]
+      }
+    ]
+  }
+}

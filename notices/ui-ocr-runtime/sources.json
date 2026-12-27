@@ -1,0 +1,593 @@
+{
+  "schema": 1,
+  "notices": [
+    {
+      "file": "shadcn-ui-MIT.txt",
+      "name": "shadcn/ui",
+      "license": "MIT",
+      "url": "https://raw.githubusercontent.com/shadcn-ui/ui/86d9b00084affa7010e6c7c7bd410ec62525caac/LICENSE.md",
+      "bytes": 1063,
+      "sha256": "1564074e13439397221ffd522e2e504d56561994a23d371aa5e3ad43e4f5423f"
+    },
+    {
+      "file": "base64-js-1.5.1-MIT.txt",
+      "name": "base64-js",
+      "license": "MIT",
+      "url": "https://raw.githubusercontent.com/beatgammit/base64-js/v1.5.1/LICENSE",
+      "bytes": 1081,
+      "sha256": "5b37224c080cdcc97c871ada971c224e9926370fe74f11b539aa1cf9f3b1aca1"
+    },
+    {
+      "file": "HACL-MIT.txt",
+      "name": "HACL* generated C",
+      "license": "MIT",
+      "url": "https://raw.githubusercontent.com/python/cpython/v3.12.7/Modules/_hacl/Hacl_Hash_SHA3.c",
+      "selection": "Complete header, lines 1-23 including the final LF.",
+      "bytes": 1207,
+      "sha256": "998ce04fb8ad9dedb0bc1b44938f8c3dcf1089780fa105ce1c8c30fb5554d78c"
+    },
+    {
+      "file": "KaRaMeL-NOTICE.txt",
+      "name": "KaRaMeL",
+      "license": "Apache-2.0",
+      "url": "https://raw.githubusercontent.com/python/cpython/v3.12.7/Modules/_hacl/include/krml/internal/target.h",
+      "selection": "Complete header, lines 1-2 including the final LF.",
+      "bytes": 116,
+      "sha256": "6b7cb4bd5441f287eeb8b745073c11bc5d2974252bec3b6d8c101ff67f918a26"
+    },
+    {
+      "file": "HACL-Apache-2.0.txt",
+      "name": "HACL* support files",
+      "license": "Apache-2.0",
+      "url": "https://raw.githubusercontent.com/hacl-star/hacl-star/bb3d0dc8d9d15a5cd51094d5b69e70aa09005ff0/LICENSE",
+      "bytes": 11356,
+      "sha256": "c5accbbd8546e94c34aed24afe689a617627d18eed5a6c48277e48db57c23851"
+    }
+  ],
+  "components": {
+    "shadcn/ui": {
+      "version": "New York registry snapshot",
+      "revision": "86d9b00084affa7010e6c7c7bd410ec62525caac",
+      "revision_role": "File comparison reference. No installer version is inferred.",
+      "license": "MIT",
+      "notice": "shadcn-ui-MIT.txt",
+      "schema": "https://ui.shadcn.com/schema.json",
+      "configurations": [
+        {
+          "path": "web/plates/plate/components.json",
+          "sha256": "e8f0653a1ca2b67b399e95351053237fcb7d9128676660c5081577ac7c765347"
+        },
+        {
+          "path": "web/plates/core/components.json",
+          "sha256": "e8f0653a1ca2b67b399e95351053237fcb7d9128676660c5081577ac7c765347"
+        }
+      ],
+      "source_roots": [
+        "web/plates/plate",
+        "web/plates/core",
+        "web/modules/typing"
+      ],
+      "scope": "Paths under file are relative to each source root. The contents match across the three roots.",
+      "registry_directory": "https://api.github.com/repos/shadcn-ui/ui/contents/apps/v4/registry/new-york-v4/ui?ref=86d9b00084affa7010e6c7c7bd410ec62525caac",
+      "source_url_prefix": "https://raw.githubusercontent.com/shadcn-ui/ui/86d9b00084affa7010e6c7c7bd410ec62525caac/apps/v4/registry/new-york-v4/ui/",
+      "reference_files": "For each component, append the basename of file to source_url_prefix. The upstream Git blob ID comes from the registry directory. The SHA-256 values refer to file contents.",
+      "differences": {
+        "identical": "No changes.",
+        "client directive": "The local file omits the initial use client directive and blank line.",
+        "import paths": "Registry imports use the local components/ui, hooks or lib prefix.",
+        "client directive and import paths": "Both the directive and the import paths change.",
+        "client directive and panel API": "The local file omits the initial use client directive and blank line. It uses ResizablePrimitive.Group and ResizablePrimitive.Separator in place of PanelGroup and PanelResizeHandle."
+      },
+      "components": [
+        {
+          "file": "src/components/ui/accordion.tsx",
+          "local_sha256": "1e00288c7eee72380002164ea3ff7589df5d92f2f1b8c7aa5077596ef680acdb",
+          "upstream_git_blob": "4a8cca46b9c10394f5710a35892b36407ee70fc4",
+          "upstream_sha256": "7251e973cc6896411e3348c1e9cd10bb359934b0e766055c9a3439b07b775edc",
+          "change": "client directive"
+        },
+        {
+          "file": "src/components/ui/alert-dialog.tsx",
+          "local_sha256": "683cf8b6c3b0c29fb0e31f36e8c7794c63ab5b7ab431f7441ea2d478bbf9fe41",
+          "upstream_git_blob": "ea8465ca40bfca3b4c220b33920224de26a9b41e",
+          "upstream_sha256": "fc70cace4c21aa59322e0f556db71ecf9fa79a8e7b78095d5cbd1f28462ed78b",
+          "change": "client directive and import paths"
+        },
+        {
+          "file": "src/components/ui/alert.tsx",
+          "local_sha256": "49d8311589b810b106aada8ef7b13f70b2b1f68cfce4e1458b7f31a191f420e9",
+          "upstream_git_blob": "14213546e5ac051dd33c8359f261f9f76051d66f",
+          "upstream_sha256": "49d8311589b810b106aada8ef7b13f70b2b1f68cfce4e1458b7f31a191f420e9",
+          "change": "identical"
+        },
+        {
+          "file": "src/components/ui/aspect-ratio.tsx",
+          "local_sha256": "6a75117416aa89200cf31e8d61643b428e812f479caea857c80004b26d893e79",
+          "upstream_git_blob": "3df3fd02a6a30b60b6e1474664065b0d3437bf48",
+          "upstream_sha256": "6a75117416aa89200cf31e8d61643b428e812f479caea857c80004b26d893e79",
+          "change": "identical"
+        },
+        {
+          "file": "src/components/ui/avatar.tsx",
+          "local_sha256": "e637ab3522c01631eac2e456588ef301314e2bb7940ebf7cd96e698a868d47bc",
+          "upstream_git_blob": "71e428b4ca6154811e8f569d5fdd971ead095996",
+          "upstream_sha256": "e8672934f1c315f36cdae39380454ba8c2da62aca420dfb827d96693091419c4",
+          "change": "client directive"
+        },
+        {
+          "file": "src/components/ui/badge.tsx",
+          "local_sha256": "e7455feb113b38c59456ba29a9ec264b5ffa1daae8883866332ad637ffd57c31",
+          "upstream_git_blob": "fd3a406bad298daa30344cc88f3e87059ce0b8ab",
+          "upstream_sha256": "e7455feb113b38c59456ba29a9ec264b5ffa1daae8883866332ad637ffd57c31",
+          "change": "identical"
+        },
+        {
+          "file": "src/components/ui/breadcrumb.tsx",
+          "local_sha256": "22f3f4c13ed1085c4131379bfccc6fb173a474f861636bc2736506820153aa08",
+          "upstream_git_blob": "eb88f32122082ae2dac61dd033939459215347f4",
+          "upstream_sha256": "22f3f4c13ed1085c4131379bfccc6fb173a474f861636bc2736506820153aa08",
+          "change": "identical"
+        },
+        {
+          "file": "src/components/ui/button-group.tsx",
+          "local_sha256": "ccbf09097f5ebf2eec86f1a96cb92e8dd39d251ebb5867394196c8b4fec68a5c",
+          "upstream_git_blob": "50ee8e387d7e862f3acaa9312b968fe97596d4b3",
+          "upstream_sha256": "be72c82682280909a7eb956125838118d4c42d06ad9d0de812190fb65d8ec53c",
+          "change": "import paths"
+        },
+        {
+          "file": "src/components/ui/button.tsx",
+          "local_sha256": "5a5c4b8b60a8a80ba7b8b5d0319be2d3c61bfd2ce4fc2a645371dee9f6db0a77",
+          "upstream_git_blob": "37a7d4b9a22718634d65c1559824f987a122eb68",
+          "upstream_sha256": "5a5c4b8b60a8a80ba7b8b5d0319be2d3c61bfd2ce4fc2a645371dee9f6db0a77",
+          "change": "identical"
+        },
+        {
+          "file": "src/components/ui/calendar.tsx",
+          "local_sha256": "c8e67d15d8622135b72045d974a3234ea99f5ffcc1b981eafea8847a14ae1f12",
+          "upstream_git_blob": "9b1432f05fbe78dd23379451637ae51224b048b8",
+          "upstream_sha256": "eb83a94b43577843d8467636aadaaaa129e03f09114e2041c85353ed6c0ae9b4",
+          "change": "import paths"
+        },
+        {
+          "file": "src/components/ui/card.tsx",
+          "local_sha256": "2040cdff27cd1ed771e0ebbd15abcd73d31f2f1e4be6664bd6816fffd2a87476",
+          "upstream_git_blob": "681ad980f27a34dd3d4ba08c7614ce1f7c006143",
+          "upstream_sha256": "2040cdff27cd1ed771e0ebbd15abcd73d31f2f1e4be6664bd6816fffd2a87476",
+          "change": "identical"
+        },
+        {
+          "file": "src/components/ui/carousel.tsx",
+          "local_sha256": "10c5388b66d98f0c555dad2e5b89b9bc846fbc1a3de101ee8b98abc305ec2c51",
+          "upstream_git_blob": "1c38c8217c215b0db754134956e02ce461f58c90",
+          "upstream_sha256": "cb48ae08c4de180e5e2c99d3adbb1529759de62511329826c5445e9385ff1a21",
+          "change": "client directive and import paths"
+        },
+        {
+          "file": "src/components/ui/chart.tsx",
+          "local_sha256": "39a2fde544144e0ed0e3e7f76eb3f3988f570f849f30f62208c6f3e2fc4e3e4f",
+          "upstream_git_blob": "8b42f2109667ebb5755b55b250eb43ca9411b02a",
+          "upstream_sha256": "39a2fde544144e0ed0e3e7f76eb3f3988f570f849f30f62208c6f3e2fc4e3e4f",
+          "change": "identical"
+        },
+        {
+          "file": "src/components/ui/checkbox.tsx",
+          "local_sha256": "a8292972a5b81eff164f621ac0bb66f4ed4419d1599e2d4901968e216574677f",
+          "upstream_git_blob": "cb0b07b4680d227019516331d19cbd56d91c4d36",
+          "upstream_sha256": "a8292972a5b81eff164f621ac0bb66f4ed4419d1599e2d4901968e216574677f",
+          "change": "identical"
+        },
+        {
+          "file": "src/components/ui/collapsible.tsx",
+          "local_sha256": "661444318605c90d19e47e4d21289a68b4c5f7f01782be70dafa80d3f7a4cd08",
+          "upstream_git_blob": "ae9fad04a3716b5d6f6c957b75841737eb8ed7a8",
+          "upstream_sha256": "c2c74dc3e99482d00a57de673b56920860c2ff4b330373d783843f505dc11dae",
+          "change": "client directive"
+        },
+        {
+          "file": "src/components/ui/command.tsx",
+          "local_sha256": "416cdc19eb9e7301b51f9665b4f1a797534769a6bb58a563808979f460b0b8a2",
+          "upstream_git_blob": "fdfcbccb763f0adf9f23c327583d024191122aef",
+          "upstream_sha256": "c8c59c99b8176a500618199618392f5fd411ca4bfd4d030bbd273e91dc69b959",
+          "change": "client directive and import paths"
+        },
+        {
+          "file": "src/components/ui/context-menu.tsx",
+          "local_sha256": "70e547a9bececcc98adf2fbfb2cae05c99179707ab0edb1ddfb5d2de329dab42",
+          "upstream_git_blob": "f024a9ce29f90673d6c3af2e03229ba6d83a850e",
+          "upstream_sha256": "70e547a9bececcc98adf2fbfb2cae05c99179707ab0edb1ddfb5d2de329dab42",
+          "change": "identical"
+        },
+        {
+          "file": "src/components/ui/dialog.tsx",
+          "local_sha256": "6333f1124e85ff25bce5061ac9ab5981e5346782d5535c9dfeeb51b2d535a7cc",
+          "upstream_git_blob": "a6f1cfbd85eb635207be796e67670229f63b3dab",
+          "upstream_sha256": "bd07164f172aafffb93861e4b1a3be4249f5a8739f24454864f2cf9c0c46758d",
+          "change": "client directive"
+        },
+        {
+          "file": "src/components/ui/drawer.tsx",
+          "local_sha256": "0c9464ed4f95207ff6ec0b8f433f550388ea0fe57fecd36bbe100b084ee46a3e",
+          "upstream_git_blob": "8aa69230a087be1fb8efe2067d1cf793de87acd4",
+          "upstream_sha256": "0c9464ed4f95207ff6ec0b8f433f550388ea0fe57fecd36bbe100b084ee46a3e",
+          "change": "identical"
+        },
+        {
+          "file": "src/components/ui/dropdown-menu.tsx",
+          "local_sha256": "ba022169876b487c849d046ac577654ab61a4cfba158305c8790c572b704ed9e",
+          "upstream_git_blob": "bbe6fb019770a31321cd06ff5e837695fbc06cd1",
+          "upstream_sha256": "e1564b0912361081da39e1ee61d5759a75aa4e2e8d28a90f5e229921addb4083",
+          "change": "client directive"
+        },
+        {
+          "file": "src/components/ui/empty.tsx",
+          "local_sha256": "584b491f9eb69f8041b3d3732a4d139f5af01de19a00b7a97656c7af7a78716a",
+          "upstream_git_blob": "df91e9d802c9143fd129a21b86eef08f5d53ea2f",
+          "upstream_sha256": "584b491f9eb69f8041b3d3732a4d139f5af01de19a00b7a97656c7af7a78716a",
+          "change": "identical"
+        },
+        {
+          "file": "src/components/ui/field.tsx",
+          "local_sha256": "e9dcb51b16e5f235bdf23a0b4a092e55c05b2bad08a83126ac675b72aae5380d",
+          "upstream_git_blob": "8e55b838c64e73a8cf23193b27346cabb2c0dda4",
+          "upstream_sha256": "93b9494bc196c9369d685957c433ddf73d95740eb27344274a4d7aad6d89915f",
+          "change": "client directive and import paths"
+        },
+        {
+          "file": "src/components/ui/form.tsx",
+          "local_sha256": "a12f73507ab613e9d797979b988a15e32d23458fc8dd4ba71b922aeee977a3b6",
+          "upstream_git_blob": "b0668e13cb25bd5fd428ed5e8669ddf224e3ee84",
+          "upstream_sha256": "19188e7d0122a5e18828b24b69de51b2201b2c669f7a8ecb5958f0cd3aa95e58",
+          "change": "import paths"
+        },
+        {
+          "file": "src/components/ui/hover-card.tsx",
+          "local_sha256": "031f6a309d87c8e42a2282fccc277dde75e373de8c93dad881582c9dc13e05d0",
+          "upstream_git_blob": "e7541864c7dee7bf024ad96e7b6d0234e0b49f8b",
+          "upstream_sha256": "031f6a309d87c8e42a2282fccc277dde75e373de8c93dad881582c9dc13e05d0",
+          "change": "identical"
+        },
+        {
+          "file": "src/components/ui/input-group.tsx",
+          "local_sha256": "c0df02569e483db8ee86bd51b3b392a1ba62b276604d8c7ea90a9efc5faa9e25",
+          "upstream_git_blob": "10a537d3f0d4da387ad0cbf33b666717b2f192fa",
+          "upstream_sha256": "bfaddee2976dfae7bfba1ef68403e664488a878b15f80045d1e33cb0027abca8",
+          "change": "import paths"
+        },
+        {
+          "file": "src/components/ui/input-otp.tsx",
+          "local_sha256": "7fd7ed5273f849cde558238148ee1bbae729aa1149407c7c732b6c65906933d2",
+          "upstream_git_blob": "614f70e383bf47886ddb3d71581ccd27c8b5739d",
+          "upstream_sha256": "35d561c352fde4e34fc3481839649728300c01cfadac62aa84c375d6d812f4de",
+          "change": "client directive"
+        },
+        {
+          "file": "src/components/ui/input.tsx",
+          "local_sha256": "56b7fd30208addbcc2468cfda4f5bc0a55342211deaab61ee35b1c352b1622f1",
+          "upstream_git_blob": "89169058d054c972608ac3115cc655f267eedaa9",
+          "upstream_sha256": "56b7fd30208addbcc2468cfda4f5bc0a55342211deaab61ee35b1c352b1622f1",
+          "change": "identical"
+        },
+        {
+          "file": "src/components/ui/item.tsx",
+          "local_sha256": "6d64b756260749245b3a1f292e2aaf2774d7ec0b8bb99403eb8c1be31bd26900",
+          "upstream_git_blob": "5b7af58aa51f21d95d277bb1ca117c1f49d512f1",
+          "upstream_sha256": "a73ac2a0e6e2262ba25f3201a1cdfc2b495a3e7d2735dbbf2b47c98011279b7e",
+          "change": "import paths"
+        },
+        {
+          "file": "src/components/ui/kbd.tsx",
+          "local_sha256": "886e04c83aaa016dfce924e461aa38aa68a9f5c83bdaedd6209dc358c32a8f22",
+          "upstream_git_blob": "253c69f3dbcbd8a0015938fbd346372a4058d8c1",
+          "upstream_sha256": "886e04c83aaa016dfce924e461aa38aa68a9f5c83bdaedd6209dc358c32a8f22",
+          "change": "identical"
+        },
+        {
+          "file": "src/components/ui/label.tsx",
+          "local_sha256": "9ec42c8a57e82311118b794318409ee02b2cebfa49ba6cce8457cff6448cd471",
+          "upstream_git_blob": "fb5fbc3eee891a5c118bb00fd153273c16959c9e",
+          "upstream_sha256": "9ec42c8a57e82311118b794318409ee02b2cebfa49ba6cce8457cff6448cd471",
+          "change": "identical"
+        },
+        {
+          "file": "src/components/ui/menubar.tsx",
+          "local_sha256": "b4be4da586ce1288e8259b1e760a9e317eb0ee9183548c762d8b2a222bbdb3e5",
+          "upstream_git_blob": "8480f0aac115338b73311343a80062c77476bf2f",
+          "upstream_sha256": "d3c5b6060323b78aef1b32650e22d3d951d1b125404f76ffb967ed80446a3ddd",
+          "change": "client directive"
+        },
+        {
+          "file": "src/components/ui/navigation-menu.tsx",
+          "local_sha256": "d71f57fe0f365541fbf5d00196b0b78a461d8c4f38d35293e5754680d93b9245",
+          "upstream_git_blob": "1199945c49485cc3fb9f86c0372ac550fe01cce5",
+          "upstream_sha256": "d71f57fe0f365541fbf5d00196b0b78a461d8c4f38d35293e5754680d93b9245",
+          "change": "identical"
+        },
+        {
+          "file": "src/components/ui/pagination.tsx",
+          "local_sha256": "374ad135c3d4ff3ec080a0009cd9745cdd0e12faa89d2b0e86074f11e5127fd1",
+          "upstream_git_blob": "f975e9f2f34568e6b709089d7ba0a99daafad904",
+          "upstream_sha256": "0caeb5bd450412573d6acb2d32b2be65c946b676791ac60e0b7aef4908229124",
+          "change": "import paths"
+        },
+        {
+          "file": "src/components/ui/popover.tsx",
+          "local_sha256": "29a217781737bbf5c430859b3de46097a44ada81c4143c2d05543d2167de0ee1",
+          "upstream_git_blob": "01e468b6783992d04775aa52376221b8fa4b0f95",
+          "upstream_sha256": "29a217781737bbf5c430859b3de46097a44ada81c4143c2d05543d2167de0ee1",
+          "change": "identical"
+        },
+        {
+          "file": "src/components/ui/progress.tsx",
+          "local_sha256": "9e36ca3f10bc56b69058d8edd342832b72c8c1b2d36cd142a0decb2445c3b724",
+          "upstream_git_blob": "e7a416c375109c29e844f0ecee7e0645a03ec301",
+          "upstream_sha256": "e7a89220fb49e18d6613956781cfd5eb38d5da36379e93f5fc90ccec127dc871",
+          "change": "client directive"
+        },
+        {
+          "file": "src/components/ui/radio-group.tsx",
+          "local_sha256": "b12ca5cef859dd75b274337234bae66e413b0f97845243254a1dedcb2d7a7237",
+          "upstream_git_blob": "5e6778cb48d88b52f09ef333e1dd5df7c30f72d2",
+          "upstream_sha256": "b12ca5cef859dd75b274337234bae66e413b0f97845243254a1dedcb2d7a7237",
+          "change": "identical"
+        },
+        {
+          "file": "src/components/ui/resizable.tsx",
+          "local_sha256": "4634b0a700b91e5d422babc1f068b6d145b5f000c8aff62d5cfc9b5711fbff73",
+          "upstream_git_blob": "12bbd0b8b04e6ec83bde5b9fa8a3e29a166581da",
+          "upstream_sha256": "41043c0f3dec3a41e163fcfbba4ed8138eeafcedd1aa40c007c3e195f34d37df",
+          "change": "client directive and panel API"
+        },
+        {
+          "file": "src/components/ui/scroll-area.tsx",
+          "local_sha256": "1c5d0b242d0513848f4bfa9b57ba7f438d9b1120617029941bfaa137196ecead",
+          "upstream_git_blob": "8e4fa13f668a62de3a4b8eaebf23eba1b0421e7d",
+          "upstream_sha256": "1c5d0b242d0513848f4bfa9b57ba7f438d9b1120617029941bfaa137196ecead",
+          "change": "identical"
+        },
+        {
+          "file": "src/components/ui/select.tsx",
+          "local_sha256": "68fc754d3042f9fec3406895845e6fcc05d44f93a049478a9d3c706919100ebe",
+          "upstream_git_blob": "88302a8d50922c94626dfe7c7113d3c58af87ae3",
+          "upstream_sha256": "71459423cd653def7dc3b55e2b5fd583955903ecc6c4a32889303c496e36f198",
+          "change": "client directive"
+        },
+        {
+          "file": "src/components/ui/separator.tsx",
+          "local_sha256": "e9dddbd8dbbc0eccd683306481b0f0bbc8e2b60ea97817416ebb9fe7fbbbdca8",
+          "upstream_git_blob": "275381cab0adbc778ea634e7c46fbf80db821bf3",
+          "upstream_sha256": "e9dddbd8dbbc0eccd683306481b0f0bbc8e2b60ea97817416ebb9fe7fbbbdca8",
+          "change": "identical"
+        },
+        {
+          "file": "src/components/ui/sheet.tsx",
+          "local_sha256": "fbe9b257fd95b9865e1aba651489899c959ed5c16cb8493fe8c2733f83b92ee1",
+          "upstream_git_blob": "84649ad0ffd80bdd74dac8bcced074cf63e43233",
+          "upstream_sha256": "3d6a560c635fd91094e43191ecf73b124ccb2537e6060f85d5d31fcf68150e74",
+          "change": "client directive"
+        },
+        {
+          "file": "src/components/ui/sidebar.tsx",
+          "local_sha256": "6074d8027b4bc9ea2d5eb1527a8528a7fa69df96f6261b9c6441c3980d41700f",
+          "upstream_git_blob": "9daf24003b46cc0aeb47a605784f9d96f515a02a",
+          "upstream_sha256": "011e6e6cf2f4fe06017d24c0a304c69aa107502fb0a253c75cf913013d470867",
+          "change": "import paths"
+        },
+        {
+          "file": "src/components/ui/skeleton.tsx",
+          "local_sha256": "f2aea81d8baf2b621945382aabac150e3db40f20d19ac1abea7aff805f1dc33c",
+          "upstream_git_blob": "32ea0ef7fb4d4f7cb0affa7a3b329533b5f2af23",
+          "upstream_sha256": "f2aea81d8baf2b621945382aabac150e3db40f20d19ac1abea7aff805f1dc33c",
+          "change": "identical"
+        },
+        {
+          "file": "src/components/ui/slider.tsx",
+          "local_sha256": "640996327017c3977e3c61eee8ec55230fa0bec509d0f4b44bdc9acdd8eca138",
+          "upstream_git_blob": "1a1bd735a27f86d75f86585f6674f1244ac4f7ab",
+          "upstream_sha256": "640996327017c3977e3c61eee8ec55230fa0bec509d0f4b44bdc9acdd8eca138",
+          "change": "identical"
+        },
+        {
+          "file": "src/components/ui/sonner.tsx",
+          "local_sha256": "a3868f2a8aafd8e2dc96b7ae145009939e9d8723cbb5a4b61d7b7d9bed9df478",
+          "upstream_git_blob": "9b20afe2e10fd9b94d1abc1ae732054b2fb9821c",
+          "upstream_sha256": "13ccc9b0fe4248e622f83a1d3b2f0566b72b5e04162d7d0c8db8945ecc71b55f",
+          "change": "client directive"
+        },
+        {
+          "file": "src/components/ui/spinner.tsx",
+          "local_sha256": "3e6e6e8d37fb4069f8e43e55318f8db06fbc36e6c8be0096da3c9337c1c798b9",
+          "upstream_git_blob": "a70e713c5b4ecb2af186efe3fadea51805f26ba5",
+          "upstream_sha256": "3e6e6e8d37fb4069f8e43e55318f8db06fbc36e6c8be0096da3c9337c1c798b9",
+          "change": "identical"
+        },
+        {
+          "file": "src/components/ui/switch.tsx",
+          "local_sha256": "17f2390d98e8ce4d9e90155eac1918266914d6a9ada7c276b5d1c917cef0e969",
+          "upstream_git_blob": "6a2b5241d8c0b3df98dec769e9999df4978975bf",
+          "upstream_sha256": "17f2390d98e8ce4d9e90155eac1918266914d6a9ada7c276b5d1c917cef0e969",
+          "change": "identical"
+        },
+        {
+          "file": "src/components/ui/table.tsx",
+          "local_sha256": "95e3ef5db88b3bbfb68eed12f341fb942e40ca815f4342e1d5dbc8c8d47c783d",
+          "upstream_git_blob": "51b74dd52570a0268d78870be270dd460cef41db",
+          "upstream_sha256": "7b8c7a952cf49e78aafe5f628c3bd90f7e01bd5602eb5d3650bef5727a8186d7",
+          "change": "client directive"
+        },
+        {
+          "file": "src/components/ui/tabs.tsx",
+          "local_sha256": "e8469e599381cf021ce751c27cca3d8cb06440a45665ca9c2ef2efb0acef1fd9",
+          "upstream_git_blob": "497ba5ea34247f6843e0c58ccd7da61b7c8edb46",
+          "upstream_sha256": "e8469e599381cf021ce751c27cca3d8cb06440a45665ca9c2ef2efb0acef1fd9",
+          "change": "identical"
+        },
+        {
+          "file": "src/components/ui/textarea.tsx",
+          "local_sha256": "de4e9fb0fd8e8ed10ea2e475ffe202a922ffe77e3f3edb2c517b0781447ad1b4",
+          "upstream_git_blob": "7f21b5e78a4c1c23bf41b6be206f3f81dc84fe99",
+          "upstream_sha256": "de4e9fb0fd8e8ed10ea2e475ffe202a922ffe77e3f3edb2c517b0781447ad1b4",
+          "change": "identical"
+        },
+        {
+          "file": "src/components/ui/toggle-group.tsx",
+          "local_sha256": "c63c671fe328f2c1e0d58e3df82a474e73834037c5a39a9ff566a4b3b2cf9010",
+          "upstream_git_blob": "d14943d4a314c78f32cc0eeb23d0ea7f76c10302",
+          "upstream_sha256": "b2aafb7dafd118d8fccf6e761e3dd19b30671d7c8c88e97b8925d6313a74e09c",
+          "change": "client directive and import paths"
+        },
+        {
+          "file": "src/components/ui/toggle.tsx",
+          "local_sha256": "ab2e52debb86451889ac9519dfe27daf3a86d70aa2833da8ed8f6cf3146197ff",
+          "upstream_git_blob": "94ec8f589b345a8c33b165463dfda393c7255967",
+          "upstream_sha256": "b201563ea8cdef3680a3d9bf272cfc5918a5ab6e1079d7ff8d6273df7fce2849",
+          "change": "client directive"
+        },
+        {
+          "file": "src/components/ui/tooltip.tsx",
+          "local_sha256": "cbc12f4086448f8a307ed5fbb160f79467c84a44c48ca0dbd2c62e39a2db6f5d",
+          "upstream_git_blob": "a4e90d4e9afdf42949ac9a3d231ac176350f192e",
+          "upstream_sha256": "cbc12f4086448f8a307ed5fbb160f79467c84a44c48ca0dbd2c62e39a2db6f5d",
+          "change": "identical"
+        }
+      ],
+      "helpers": [
+        {
+          "file": "src/hooks/use-mobile.ts",
+          "change": "identical",
+          "url": "https://raw.githubusercontent.com/shadcn-ui/ui/86d9b00084affa7010e6c7c7bd410ec62525caac/apps/v4/registry/new-york-v4/hooks/use-mobile.ts",
+          "sha256": "ad0936f84f1df79d3697bfbff9c18f8ad58431c1cbaf2359c6a853b0fcc9f28b"
+        },
+        {
+          "file": "src/lib/utils.ts",
+          "change": "identical",
+          "url": "https://raw.githubusercontent.com/shadcn-ui/ui/86d9b00084affa7010e6c7c7bd410ec62525caac/apps/v4/registry/new-york-v4/lib/utils.ts",
+          "sha256": "7c8c3dfc0cdd370d44932828eb067ef771c8fe7996693221d5d4b90af6d54f2d"
+        }
+      ]
+    },
+    "base64-js": {
+      "version": "1.5.1",
+      "license": "MIT",
+      "notice": "base64-js-1.5.1-MIT.txt",
+      "archive": "https://registry.npmjs.org/base64-js/-/base64-js-1.5.1.tgz",
+      "integrity": "sha512-AKpaYlHn8t4SVbOHCy+b5+KKgvR4vrsD8vbvrbiQJps7fKDTkjkDry6ji0rUJjC0kzbNePLwzxq8iypo41qeWA==",
+      "entry": {
+        "member": "package/index.js",
+        "url": "https://raw.githubusercontent.com/beatgammit/base64-js/v1.5.1/index.js",
+        "sha256": "829eadd8a1a441d25be0cb93b00e16a0d0c20fd294db95d8f2ed87e6954b7182"
+      },
+      "license_member": "package/LICENSE",
+      "distributed_asset": {
+        "path": "android/app/src/main/assets/plate-projects/ocr/worker.min.js",
+        "sha256": "576b7df7e3393e137e51849357c9adb53fe7ac1bb69bfa06cf3d61520f182c6d"
+      },
+      "container": {
+        "package": "tesseract.js",
+        "version": "7.0.0",
+        "archive": "https://registry.npmjs.org/tesseract.js/-/tesseract.js-7.0.0.tgz",
+        "integrity": "sha512-exPBkd+z+wM1BuMkx/Bjv43OeLBxhL5kKWsz/9JY+DXcXdiBjiAch0V49QR3oAJqCaL5qURE0vx9Eo+G5YE7mA==",
+        "project_lock": "web/plates/core/package-lock.json",
+        "upstream_lock": "https://raw.githubusercontent.com/naptha/tesseract.js/v7.0.0/package-lock.json",
+        "upstream_entry": "packages/node_modules/base64-js",
+        "member": "package/dist/worker.min.js",
+        "byte_match": true
+      },
+      "source_map": {
+        "member": "package/dist/worker.min.js.map",
+        "sha256": "5cfacf7eb569f0e6e6302a7f045b2d76a2161b537230b90de790b81f5563fd7f",
+        "index": 15,
+        "source": "webpack://tesseract.js/./node_modules/base64-js/index.js",
+        "mappedSegments": 364,
+        "generatedPositions": "One-based lines and zero-based columns",
+        "first": [
+          2,
+          71418
+        ],
+        "last": [
+          2,
+          72778
+        ],
+        "source_sha256": "829eadd8a1a441d25be0cb93b00e16a0d0c20fd294db95d8f2ed87e6954b7182",
+        "matches_versioned_entry": true
+      }
+    },
+    "HACL*": {
+      "revision": "bb3d0dc8d9d15a5cd51094d5b69e70aa09005ff0",
+      "generated_code_license": "MIT",
+      "notice": "HACL-MIT.txt",
+      "license_statement": {
+        "url": "https://raw.githubusercontent.com/hacl-star/hacl-star/bb3d0dc8d9d15a5cd51094d5b69e70aa09005ff0/README.md",
+        "sha256": "986b254af3bcd102c98733644466bdad7eee2017e00a85b0275d1a67959675b6"
+      },
+      "source": {
+        "url": "https://raw.githubusercontent.com/hacl-star/hacl-star/bb3d0dc8d9d15a5cd51094d5b69e70aa09005ff0/dist/gcc-compatible/Hacl_Hash_SHA3.c",
+        "sha256": "17c0db96d40d1849f02546d5f55428fa89b61b07748d5b5df45cec25c5f29c0f"
+      },
+      "cpython_source": {
+        "url": "https://raw.githubusercontent.com/python/cpython/v3.12.7/Modules/_hacl/Hacl_Hash_SHA3.c",
+        "sha256": "17c0db96d40d1849f02546d5f55428fa89b61b07748d5b5df45cec25c5f29c0f"
+      },
+      "cpython_readme": {
+        "url": "https://raw.githubusercontent.com/python/cpython/v3.12.7/Modules/_hacl/README.md",
+        "sha256": "ff4b18ba17546558b51aced06b4a36d99abbf35831c24d3be14925f319cb4cb4"
+      },
+      "cpython_import_script": {
+        "url": "https://raw.githubusercontent.com/python/cpython/v3.12.7/Modules/_hacl/refresh.sh",
+        "sha256": "d8b79058056e8ed823d3191ab98a45196379989c51aafa918d4005f4bfeec7ab",
+        "revision_line": 25
+      },
+      "cpython_version": "3.12.7",
+      "pyodide_version": "0.27.7",
+      "pyodide_archive": "https://registry.npmjs.org/pyodide/-/pyodide-0.27.7.tgz",
+      "pyodide_revision": "8250fdc3dc7bfd587fd8f4cc267e173095c58445",
+      "reference_inventory": "notices/runtime/index.json",
+      "runtime_lock": {
+        "path": "android/app/src/main/assets/projects/runtime/pyodide-lock.json",
+        "sha256": "9c45b916001a750f4102fc287494f3eab215909c7535c626a20db80fd6333e2c"
+      },
+      "distributed_asset": {
+        "path": "android/app/src/main/assets/projects/runtime/pyodide.asm.wasm",
+        "sha256": "a50dd1843f805a0b7c45b61037ee0d7b26dfe85efe0e18ef95a34ad24e401f5f",
+        "source_path_in_binary": "./Modules/_hacl/Hacl_Hash_SHA3.c",
+        "zero_based_offset": 5623774
+      },
+      "other_sources_with_same_header": [
+        "https://raw.githubusercontent.com/python/cpython/v3.12.7/Modules/_hacl/Hacl_Hash_SHA1.c",
+        "https://raw.githubusercontent.com/python/cpython/v3.12.7/Modules/_hacl/Hacl_Hash_SHA2.c",
+        "https://raw.githubusercontent.com/python/cpython/v3.12.7/Modules/_hacl/Hacl_Hash_MD5.c",
+        "https://raw.githubusercontent.com/python/cpython/v3.12.7/Modules/_hacl/Hacl_Hash_SHA3.h"
+      ],
+      "scope": "The embedded source path identifies the SHA-3 file. Shared headers in the CPython source do not by themselves establish which additional routines were linked.",
+      "support": {
+        "name": "KaRaMeL",
+        "license": "Apache-2.0",
+        "notice": "KaRaMeL-NOTICE.txt",
+        "license_file": "HACL-Apache-2.0.txt",
+        "files": [
+          {
+            "url": "https://raw.githubusercontent.com/python/cpython/v3.12.7/Modules/_hacl/include/krml/internal/target.h",
+            "sha256": "d16a59f37a1d4982626870e370889eb9d332a9ad035661b8062f549fc734d061"
+          },
+          {
+            "url": "https://raw.githubusercontent.com/python/cpython/v3.12.7/Modules/_hacl/include/krml/lowstar_endianness.h",
+            "sha256": "3734c7942bec9a434e16df069fa45bdcb84b130f14417bc5f7bfe8546272d9f5"
+          },
+          {
+            "url": "https://raw.githubusercontent.com/python/cpython/v3.12.7/Modules/_hacl/include/krml/fstar_uint128_struct_endianness.h",
+            "sha256": "fe57e1bc5ce3224d106e36cb8829b5399c63a68a70b0ccd0c91d82a4565c8869"
+          },
+          {
+            "url": "https://raw.githubusercontent.com/python/cpython/v3.12.7/Modules/_hacl/include/krml/FStar_UInt128_Verified.h",
+            "sha256": "455e94f24a0900deda7e6e36f4714e4253d32cea077f97e23f90c569a717bc48"
+          },
+          {
+            "url": "https://raw.githubusercontent.com/python/cpython/v3.12.7/Modules/_hacl/include/krml/FStar_UInt_8_16_32_64.h",
+            "sha256": "65decdb74c24049aa19430462a51219250cfc65d8c162778e42df88b3142fa42"
+          }
+        ],
+        "source": "CPython imports these files from dist/karamel at the HACL* revision above and adjusts them for local use."
+      }
+    }
+  }
+}

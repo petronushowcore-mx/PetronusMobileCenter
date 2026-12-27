@@ -1,0 +1,33 @@
+{
+ "format": "mcc-sufficiency-1",
+ "master": {"state": "server", "note": "The service maintains sufficiency.json."},
+ "help_card": "task.sufficiency",
+ "probe_prefix": ".mcc-sufficiency-probe-",
+ "checks": [
+  {"id": "executor", "title": "Assignee", "fact": "Assignee registered and responded within executor_alive_min. Reviewer specified and distinct from assignee.", "auto_fix": "replace_executor", "help": "task.sufficiency.executor"},
+  {"id": "tools", "title": "Tools and permissions", "fact": "Keystore contains the key alias. The value stays unread. The tool is connected.", "auto_fix": null, "help": "task.sufficiency.tools"},
+  {"id": "inputs", "title": "Inputs", "fact": "Every input exists, is readable and contains data. Record size and SHA-256. Inputs from the idea vault are unavailable.", "auto_fix": null, "help": "task.sufficiency.inputs"},
+  {"id": "workdir", "title": "Working folder", "fact": "The folder exists. Test write and delete succeeded. At least min_free_mb is available.", "auto_fix": "create_workdir", "help": "task.sufficiency.workdir"},
+  {"id": "deadline", "title": "Deadline", "fact": "Deadline is in the future and allows at least min_estimate_min plus the assignee's queue time.", "auto_fix": "shift_soft_deadline", "help": "task.sufficiency.deadline"}
+ ],
+ "auto_fix_allowed": {"replace_executor": true, "create_workdir": true, "shift_soft_deadline": true},
+ "timeouts": {"start_timeout_min": 30, "executor_alive_min": 10},
+ "thresholds": {"min_free_mb": 50, "min_estimate_min": 15},
+ "start_facts": {"kinds": ["artifact", "verified_reply", "process"],
+   "not_a_fact": "Assignee message without a verified artifact (acknowledgement or claim of starting)",
+   "ack_required": true, "ack_source": "execution.replies has kind=ack, a service-issued handoff_id, from_agent matching the assignee and received_utc after assignment. Message text stays unread."},
+ "manual_working": {"allowed": true, "mark": "start unverified"},
+ "automate_all": {"mode": "notify_no_wait",
+   "note": "Keep the task blocked. Log and notify without waiting for a response."},
+ "statuses": [
+  {"code": "blocked_insufficient", "ru": "blocked, prerequisites missing", "who": "app or service after checks", "never_means": "task claimed"},
+  {"code": "assigned_pending_start", "ru": "assigned, waiting to start", "who": "app or service after checks", "never_means": "task claimed or started"}
+ ],
+ "fork_options": [
+  {"id": "provide", "ru": "Supply missing items and check again"},
+  {"id": "reassign", "ru": "Change assignee"},
+  {"id": "move_deadline", "ru": "Move deadline"},
+  {"id": "keep_blocked", "ru": "Keep blocked"},
+  {"id": "cancel", "ru": "Cancel task"}
+ ]
+}

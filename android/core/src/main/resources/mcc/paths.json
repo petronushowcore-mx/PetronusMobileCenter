@@ -1,0 +1,7 @@
+{
+  "_": "Recording paths and parameters for the app. The bitrate is in kilobits per second.",
+  "audio": {
+    "_opus_bitrate_kbps": "Opus recording bitrate in kbit/s selected by the user. The app reads this value here only.",
+    "opus_bitrate_kbps": 128
+  }
+}

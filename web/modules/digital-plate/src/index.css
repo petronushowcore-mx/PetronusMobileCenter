@@ -1,0 +1,74 @@
+/* Minimal reset (replaces Tailwind preflight, which is no longer a dependency). */
+*, *::before, *::after { box-sizing: border-box; border-width: 0; border-style: solid; }
+html { -webkit-text-size-adjust: 100%; line-height: 1.5; }
+body { margin: 0; }
+h1, h2, h3, h4, h5, h6, p, figure, blockquote, dl, dd, ol, ul { margin: 0; }
+h1, h2, h3, h4, h5, h6 { font-size: inherit; font-weight: inherit; }
+ol, ul { list-style: none; padding: 0; }
+img, svg, video, canvas { display: block; vertical-align: middle; }
+img { height: auto; }
+button, input, select, textarea { font: inherit; color: inherit; margin: 0; padding: 0; background-color: transparent; letter-spacing: inherit; }
+button, [role="button"] { cursor: pointer; }
+a { color: inherit; text-decoration: inherit; }
+table { border-collapse: collapse; }
+
+
+* {
+  border-color: oklch(0.89 0.022 130);
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: oklch(0.973 0.014 125);
+  color: oklch(0.255 0.038 155);
+  margin: 0;
+  min-width: 320px;
+  min-height: 100dvh;
+  font-family: 'Manrope Variable', 'Segoe UI', sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+button,
+a,
+input,
+select {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button,
+select {
+  cursor: pointer;
+}
+
+button:disabled,
+select:disabled {
+  cursor: not-allowed;
+}
+
+img {
+  max-width: 100%;
+}
+
+::selection {
+  background: oklch(0.86 0.17 125);
+  color: oklch(0.24 0.04 155);
+}
+
+:focus-visible {
+  outline: 3px solid oklch(0.62 0.15 135);
+  outline-offset: 3px;
+}
+

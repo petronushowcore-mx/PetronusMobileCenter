@@ -1,0 +1,2 @@
+  "author": "Sebastian Mayr <npm@smayr.name>",
+  "license": "MIT",

@@ -1,0 +1,1 @@
+{"version": 1, "kinds": ["task", "task_status", "task_close", "plan", "subtask", "direction_change", "report", "command", "question", "answer", "work_idea"], "cloud_kinds": ["task"], "user_added": []}

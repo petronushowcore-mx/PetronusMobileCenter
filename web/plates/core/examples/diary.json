@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 2,
+  "synthetic": true,
+  "goals": {
+    "calories": 2000,
+    "proteinPercent": 20,
+    "fatPercent": 30,
+    "carbsPercent": 50
+  },
+  "meals": [
+    {
+      "id": "demo-meal",
+      "date": "2026-01-15",
+      "dayOffsetMinutes": 60,
+      "createdAt": "2026-01-15T09:00:00.000Z",
+      "type": "Breakfast",
+      "name": "Sample meal",
+      "items": [
+        {
+          "id": "demo-item",
+          "name": "Example food",
+          "grams": 250,
+          "nutrition": {
+            "calories": 200,
+            "protein": 10,
+            "fat": 8,
+            "carbs": 25,
+            "fiber": 4,
+            "sugar": 5,
+            "saturatedFat": 2,
+            "salt": 0.4
+          },
+          "source": "custom"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,674 @@
+{
+  "digital-plate/assets/manrope-cyrillic-ext-wght-normal-C8S-KRRz.woff2": {
+    "sha256": "de37de877dc17e4577341fa68bb5cb526b53d54cb29721e674208546a3c7849d",
+    "bytes": 2552,
+    "package": "@fontsource-variable/manrope",
+    "version": "5.3.0",
+    "file": "files/manrope-cyrillic-ext-wght-normal.woff2",
+    "component": "font"
+  },
+  "digital-plate/assets/manrope-cyrillic-wght-normal-Dvxsihut.woff2": {
+    "sha256": "c268b459a9329e59fecf39a17618efd44c71735532048d60b12aab76a8c14914",
+    "bytes": 14500,
+    "package": "@fontsource-variable/manrope",
+    "version": "5.3.0",
+    "file": "files/manrope-cyrillic-wght-normal.woff2",
+    "component": "font"
+  },
+  "digital-plate/assets/manrope-greek-wght-normal-DL7QRZyv.woff2": {
+    "sha256": "2fb2e8cbfd52ae46179a8b6024eb162f1f9c6de3d22d6e3a30d8f395de7220be",
+    "bytes": 9444,
+    "package": "@fontsource-variable/manrope",
+    "version": "5.3.0",
+    "file": "files/manrope-greek-wght-normal.woff2",
+    "component": "font"
+  },
+  "digital-plate/assets/manrope-latin-ext-wght-normal-Ch3YOpNY.woff2": {
+    "sha256": "3911b66d9f2e005a4b989223405d0e5032619c668597ba467cc76a23c8fffcfb",
+    "bytes": 15120,
+    "package": "@fontsource-variable/manrope",
+    "version": "5.3.0",
+    "file": "files/manrope-latin-ext-wght-normal.woff2",
+    "component": "font"
+  },
+  "digital-plate/assets/manrope-latin-wght-normal-DHIcAJRg.woff2": {
+    "sha256": "a30ddcd349703aff7464c34bef3fffdff405ee50c113440d7c8693c02d210972",
+    "bytes": 24836,
+    "package": "@fontsource-variable/manrope",
+    "version": "5.3.0",
+    "file": "files/manrope-latin-wght-normal.woff2",
+    "component": "font"
+  },
+  "digital-plate/assets/manrope-vietnamese-wght-normal-usUDDRr7.woff2": {
+    "sha256": "6bbb044ab420e07edb0a3042d2eb314b85e83a0182e945a15ab3b9092668dfd5",
+    "bytes": 8520,
+    "package": "@fontsource-variable/manrope",
+    "version": "5.3.0",
+    "file": "files/manrope-vietnamese-wght-normal.woff2",
+    "component": "font"
+  },
+  "digital-plate/assets/unbounded-cyrillic-ext-wght-normal-2qyXmZWE.woff2": {
+    "sha256": "f25c38d28da3d57b68419590e7165c382e99bab3548baf4a498af93f87d3e518",
+    "bytes": 1840,
+    "package": "@fontsource-variable/unbounded",
+    "version": "5.3.0",
+    "file": "files/unbounded-cyrillic-ext-wght-normal.woff2",
+    "component": "font"
+  },
+  "digital-plate/assets/unbounded-cyrillic-wght-normal-C627f1f8.woff2": {
+    "sha256": "e30bf6a6063b6a47232bbd657e24c7cf4fdaf76fc2c50d92d9ee63e2ad2087cf",
+    "bytes": 31424,
+    "package": "@fontsource-variable/unbounded",
+    "version": "5.3.0",
+    "file": "files/unbounded-cyrillic-wght-normal.woff2",
+    "component": "font"
+  },
+  "digital-plate/assets/unbounded-latin-ext-wght-normal-D6H-S6MW.woff2": {
+    "sha256": "845e1c9fe2e9a7bfbedfeb447fbeba4bc1b5ecd6246277910ccdaad35a7a532c",
+    "bytes": 118348,
+    "package": "@fontsource-variable/unbounded",
+    "version": "5.3.0",
+    "file": "files/unbounded-latin-ext-wght-normal.woff2",
+    "component": "font"
+  },
+  "digital-plate/assets/unbounded-latin-wght-normal-D5afBTBx.woff2": {
+    "sha256": "22f9b928aa3928a896340422b54d690fbb5875c30eae4c106f029c61f2289fd6",
+    "bytes": 50904,
+    "package": "@fontsource-variable/unbounded",
+    "version": "5.3.0",
+    "file": "files/unbounded-latin-wght-normal.woff2",
+    "component": "font"
+  },
+  "digital-plate/assets/unbounded-vietnamese-wght-normal-rat7GD3o.woff2": {
+    "sha256": "aa6b9cba3768a781df88a462a85ca40c6644662bb7d59ab4375ad1ff64f51251",
+    "bytes": 13884,
+    "package": "@fontsource-variable/unbounded",
+    "version": "5.3.0",
+    "file": "files/unbounded-vietnamese-wght-normal.woff2",
+    "component": "font"
+  },
+  "plate-projects/assets/manrope-cyrillic-wght-normal-Dvxsihut.woff2": {
+    "sha256": "c268b459a9329e59fecf39a17618efd44c71735532048d60b12aab76a8c14914",
+    "bytes": 14500,
+    "package": "@fontsource-variable/manrope",
+    "version": "5.3.0",
+    "file": "files/manrope-cyrillic-wght-normal.woff2",
+    "component": "font"
+  },
+  "plate-projects/assets/manrope-greek-wght-normal-DL7QRZyv.woff2": {
+    "sha256": "2fb2e8cbfd52ae46179a8b6024eb162f1f9c6de3d22d6e3a30d8f395de7220be",
+    "bytes": 9444,
+    "package": "@fontsource-variable/manrope",
+    "version": "5.3.0",
+    "file": "files/manrope-greek-wght-normal.woff2",
+    "component": "font"
+  },
+  "plate-projects/assets/manrope-latin-ext-wght-normal-Ch3YOpNY.woff2": {
+    "sha256": "3911b66d9f2e005a4b989223405d0e5032619c668597ba467cc76a23c8fffcfb",
+    "bytes": 15120,
+    "package": "@fontsource-variable/manrope",
+    "version": "5.3.0",
+    "file": "files/manrope-latin-ext-wght-normal.woff2",
+    "component": "font"
+  },
+  "plate-projects/assets/manrope-latin-wght-normal-DHIcAJRg.woff2": {
+    "sha256": "a30ddcd349703aff7464c34bef3fffdff405ee50c113440d7c8693c02d210972",
+    "bytes": 24836,
+    "package": "@fontsource-variable/manrope",
+    "version": "5.3.0",
+    "file": "files/manrope-latin-wght-normal.woff2",
+    "component": "font"
+  },
+  "plate-projects/assets/manrope-vietnamese-wght-normal-usUDDRr7.woff2": {
+    "sha256": "6bbb044ab420e07edb0a3042d2eb314b85e83a0182e945a15ab3b9092668dfd5",
+    "bytes": 8520,
+    "package": "@fontsource-variable/manrope",
+    "version": "5.3.0",
+    "file": "files/manrope-vietnamese-wght-normal.woff2",
+    "component": "font"
+  },
+  "plate-projects/assets/ort-wasm-simd-threaded-4byDm7i3.wasm": {
+    "sha256": "06ba057753da3847e4c24f02d91ab133455b0817c69a44993a9a53a2146df9e3",
+    "bytes": 14264838,
+    "package": "onnxruntime-web",
+    "version": "1.31.0-dev.20260914-8d85527a0",
+    "file": "dist/ort-wasm-simd-threaded.wasm",
+    "component": "runtime"
+  },
+  "plate-projects/assets/ort-wasm-simd-threaded-BQJNh0bu.mjs": {
+    "sha256": "c57ca56328877353a575e51bbca6f18450027d6c9bf2307a2cb2c41363b4de9f",
+    "bytes": 24381,
+    "package": "onnxruntime-web",
+    "version": "1.31.0-dev.20260914-8d85527a0",
+    "file": "dist/ort-wasm-simd-threaded.mjs",
+    "component": "runtime"
+  },
+  "plate-projects/assets/ort-wasm-simd-threaded.asyncify-CxOG5pUO.wasm": {
+    "sha256": "49871f5a4409519797e127440868a6d1923339d9185907f301a5b2a1d90af082",
+    "bytes": 26861777,
+    "package": "onnxruntime-web",
+    "version": "1.31.0-dev.20260914-8d85527a0",
+    "file": "dist/ort-wasm-simd-threaded.asyncify.wasm",
+    "component": "runtime"
+  },
+  "plate-projects/assets/ort-wasm-simd-threaded.asyncify-DXIbolS2.mjs": {
+    "sha256": "0966b6105cd936744498aa60df7a22cbd47af3374dbc64a9ab561c08a71e3611",
+    "bytes": 53057,
+    "package": "onnxruntime-web",
+    "version": "1.31.0-dev.20260914-8d85527a0",
+    "file": "dist/ort-wasm-simd-threaded.asyncify.mjs",
+    "component": "runtime"
+  },
+  "plate-projects/assets/unbounded-cyrillic-wght-normal-C627f1f8.woff2": {
+    "sha256": "e30bf6a6063b6a47232bbd657e24c7cf4fdaf76fc2c50d92d9ee63e2ad2087cf",
+    "bytes": 31424,
+    "package": "@fontsource-variable/unbounded",
+    "version": "5.3.0",
+    "file": "files/unbounded-cyrillic-wght-normal.woff2",
+    "component": "font"
+  },
+  "plate-projects/assets/unbounded-latin-ext-wght-normal-D6H-S6MW.woff2": {
+    "sha256": "845e1c9fe2e9a7bfbedfeb447fbeba4bc1b5ecd6246277910ccdaad35a7a532c",
+    "bytes": 118348,
+    "package": "@fontsource-variable/unbounded",
+    "version": "5.3.0",
+    "file": "files/unbounded-latin-ext-wght-normal.woff2",
+    "component": "font"
+  },
+  "plate-projects/assets/unbounded-latin-wght-normal-D5afBTBx.woff2": {
+    "sha256": "22f9b928aa3928a896340422b54d690fbb5875c30eae4c106f029c61f2289fd6",
+    "bytes": 50904,
+    "package": "@fontsource-variable/unbounded",
+    "version": "5.3.0",
+    "file": "files/unbounded-latin-wght-normal.woff2",
+    "component": "font"
+  },
+  "plate-projects/assets/unbounded-vietnamese-wght-normal-rat7GD3o.woff2": {
+    "sha256": "aa6b9cba3768a781df88a462a85ca40c6644662bb7d59ab4375ad1ff64f51251",
+    "bytes": 13884,
+    "package": "@fontsource-variable/unbounded",
+    "version": "5.3.0",
+    "file": "files/unbounded-vietnamese-wght-normal.woff2",
+    "component": "font"
+  },
+  "plate-projects/ocr/core/LICENSE": {
+    "sha256": "c6596eb7be8581c18be736c846fb9173b69eccf6ef94c5135893ec56bd92ba08",
+    "bytes": 11358,
+    "package": "tesseract.js-core",
+    "version": "7.0.0",
+    "file": "LICENSE",
+    "component": "ocr"
+  },
+  "plate-projects/ocr/core/tesseract-core-lstm.wasm.js": {
+    "sha256": "eef5f8b2f8e20e150680b20adaec4a60babafee3adbe8a94583c81fee46e8680",
+    "bytes": 3896484,
+    "package": "tesseract.js-core",
+    "version": "7.0.0",
+    "file": "tesseract-core-lstm.wasm.js",
+    "component": "ocr"
+  },
+  "plate-projects/ocr/core/tesseract-core-relaxedsimd-lstm.wasm.js": {
+    "sha256": "861a536cf9ef8e63cb644d57bab39c388f37f7d6b6f60024b741c5f6b39a59b3",
+    "bytes": 3905767,
+    "package": "tesseract.js-core",
+    "version": "7.0.0",
+    "file": "tesseract-core-relaxedsimd-lstm.wasm.js",
+    "component": "ocr"
+  },
+  "plate-projects/ocr/core/tesseract-core-relaxedsimd.wasm.js": {
+    "sha256": "843074aa5bad1cc6421b74a86201768ced9f244795e4d81435435a61a40ce535",
+    "bytes": 4697227,
+    "package": "tesseract.js-core",
+    "version": "7.0.0",
+    "file": "tesseract-core-relaxedsimd.wasm.js",
+    "component": "ocr"
+  },
+  "plate-projects/ocr/core/tesseract-core-simd-lstm.wasm.js": {
+    "sha256": "c58b46a4c796c0b8afccf77591d5b875b6896b45d402bbce8caa6f5362447b38",
+    "bytes": 3899472,
+    "package": "tesseract.js-core",
+    "version": "7.0.0",
+    "file": "tesseract-core-simd-lstm.wasm.js",
+    "component": "ocr"
+  },
+  "plate-projects/ocr/core/tesseract-core-simd.wasm.js": {
+    "sha256": "6b61ef4e911b5cf57e656bbfe983d6e2b3711a02dd164154ddda064566e8e09d",
+    "bytes": 4690932,
+    "package": "tesseract.js-core",
+    "version": "7.0.0",
+    "file": "tesseract-core-simd.wasm.js",
+    "component": "ocr"
+  },
+  "plate-projects/ocr/core/tesseract-core.wasm.js": {
+    "sha256": "0bc6ce3e5fbbd0cd89706cf2fd70960e3372f4f01ee24265b26990808aaeb286",
+    "bytes": 4687944,
+    "package": "tesseract.js-core",
+    "version": "7.0.0",
+    "file": "tesseract-core.wasm.js",
+    "component": "ocr"
+  },
+  "plate-projects/ocr/tessdata/eng.traineddata.gz.bin": {
+    "sha256": "45b4cb346724ac1774f1c36f42f182b887bcdb28ebe63e6fff90ac41f3fcff91",
+    "bytes": 2952873,
+    "package": "@tesseract.js-data/eng",
+    "version": "1.0.0",
+    "file": "4.0.0_best_int/eng.traineddata.gz",
+    "component": "ocr-data"
+  },
+  "plate-projects/ocr/worker.min.js": {
+    "sha256": "576b7df7e3393e137e51849357c9adb53fe7ac1bb69bfa06cf3d61520f182c6d",
+    "bytes": 111307,
+    "package": "tesseract.js",
+    "version": "7.0.0",
+    "file": "dist/worker.min.js",
+    "component": "ocr"
+  },
+  "plate-projects/ocr/worker.min.js.LICENSE.txt": {
+    "sha256": "45f54171aeaa1d10c0c1a66f374b7bba1f02472b1487fbe892eec04f840002ac",
+    "bytes": 466,
+    "package": "tesseract.js",
+    "version": "7.0.0",
+    "file": "dist/worker.min.js.LICENSE.txt",
+    "component": "ocr"
+  },
+  "typing/assets/manrope-cyrillic-400-normal-BMzJvInZ.woff2": {
+    "sha256": "5a987d1484070f1ea54de7c10ebfa4057a18e379361dbe5fd5c4fa4c2d95ef39",
+    "bytes": 7840,
+    "package": "@fontsource/manrope",
+    "version": "5.3.0",
+    "file": "files/manrope-cyrillic-400-normal.woff2",
+    "component": "font"
+  },
+  "typing/assets/manrope-cyrillic-400-normal-Dvx59UGC.woff": {
+    "sha256": "377eaffaf00d2fe381870f08f098e3ad266618253c9d4197647b89816784e49c",
+    "bytes": 10032,
+    "package": "@fontsource/manrope",
+    "version": "5.3.0",
+    "file": "files/manrope-cyrillic-400-normal.woff",
+    "component": "font"
+  },
+  "typing/assets/manrope-cyrillic-500-normal-B1OEZity.woff2": {
+    "sha256": "ab67a6d3a3fc134b74e966f10de67b1ae07c1c29fd7ebb6cb0705488f1128e22",
+    "bytes": 7872,
+    "package": "@fontsource/manrope",
+    "version": "5.3.0",
+    "file": "files/manrope-cyrillic-500-normal.woff2",
+    "component": "font"
+  },
+  "typing/assets/manrope-cyrillic-500-normal-CNwnNrRC.woff": {
+    "sha256": "5e86bae45417edeebd782a31adccfaa811e938fe93099cbe4b7991e7d74e0847",
+    "bytes": 10012,
+    "package": "@fontsource/manrope",
+    "version": "5.3.0",
+    "file": "files/manrope-cyrillic-500-normal.woff",
+    "component": "font"
+  },
+  "typing/assets/manrope-cyrillic-600-normal-DvRl3Mj-.woff2": {
+    "sha256": "80b86efbef1c9fb66557cc4cc7b6db42db2fd631f1a9b8735f3bbefbb5128799",
+    "bytes": 7872,
+    "package": "@fontsource/manrope",
+    "version": "5.3.0",
+    "file": "files/manrope-cyrillic-600-normal.woff2",
+    "component": "font"
+  },
+  "typing/assets/manrope-cyrillic-600-normal-It4mZcQk.woff": {
+    "sha256": "716a12f36cf789e399e0ad0bd205e3d1c66e4de66fe0c7e94a59ab7f007fce89",
+    "bytes": 10060,
+    "package": "@fontsource/manrope",
+    "version": "5.3.0",
+    "file": "files/manrope-cyrillic-600-normal.woff",
+    "component": "font"
+  },
+  "typing/assets/manrope-cyrillic-700-normal-7JNVKxyl.woff": {
+    "sha256": "64d81d2579261c073c8e7ed0964f7b1735707ac3afc6c60a49531918e1cb128f",
+    "bytes": 10004,
+    "package": "@fontsource/manrope",
+    "version": "5.3.0",
+    "file": "files/manrope-cyrillic-700-normal.woff",
+    "component": "font"
+  },
+  "typing/assets/manrope-cyrillic-700-normal-Dw_fZAg2.woff2": {
+    "sha256": "2ad647b9159d27d27f4999b30598f92e60449fb20d80803bc7b85afafbb446d5",
+    "bytes": 7852,
+    "package": "@fontsource/manrope",
+    "version": "5.3.0",
+    "file": "files/manrope-cyrillic-700-normal.woff2",
+    "component": "font"
+  },
+  "typing/assets/manrope-cyrillic-800-normal-AvdZ5mAV.woff2": {
+    "sha256": "e76a69e66b624abdb84cdda1e96b04417afbfb1f3cb684488a867b29bcb3870c",
+    "bytes": 7588,
+    "package": "@fontsource/manrope",
+    "version": "5.3.0",
+    "file": "files/manrope-cyrillic-800-normal.woff2",
+    "component": "font"
+  },
+  "typing/assets/manrope-cyrillic-800-normal-BuEMjQU-.woff": {
+    "sha256": "fad28539e6148e092554064a0eaa3c72d71355e0fcaeddcf6a3407233d6620b3",
+    "bytes": 9784,
+    "package": "@fontsource/manrope",
+    "version": "5.3.0",
+    "file": "files/manrope-cyrillic-800-normal.woff",
+    "component": "font"
+  },
+  "typing/assets/manrope-greek-400-normal-CM4qok81.woff2": {
+    "sha256": "47f1b5621859a25df69ec1f1c7ed0ca3aadc3eccd1770c6e89cd5af06f1a0bf8",
+    "bytes": 5280,
+    "package": "@fontsource/manrope",
+    "version": "5.3.0",
+    "file": "files/manrope-greek-400-normal.woff2",
+    "component": "font"
+  },
+  "typing/assets/manrope-greek-400-normal-DuX9RsAR.woff": {
+    "sha256": "b1ef144fe025cbadcfb7880bc611535586d7f45461e7add7305ea2ea9ccad6ed",
+    "bytes": 6772,
+    "package": "@fontsource/manrope",
+    "version": "5.3.0",
+    "file": "files/manrope-greek-400-normal.woff",
+    "component": "font"
+  },
+  "typing/assets/manrope-greek-500-normal-DyxYGEtJ.woff": {
+    "sha256": "5bb4928d86ca19d24b2b2fd9f2cb5e8080acad32ef5d6b2f9bf1abc1d65afa38",
+    "bytes": 6764,
+    "package": "@fontsource/manrope",
+    "version": "5.3.0",
+    "file": "files/manrope-greek-500-normal.woff",
+    "component": "font"
+  },
+  "typing/assets/manrope-greek-500-normal-GeMIHyWm.woff2": {
+    "sha256": "68c1619731941dd395b6b2c1ac05d2588815758eabcd5785cf579b10e9a94d27",
+    "bytes": 5252,
+    "package": "@fontsource/manrope",
+    "version": "5.3.0",
+    "file": "files/manrope-greek-500-normal.woff2",
+    "component": "font"
+  },
+  "typing/assets/manrope-greek-600-normal-BoRV6lzK.woff2": {
+    "sha256": "18d69aa241a76095c4c5f8c224abe6519ff60db3b4085e843d59fb4965a4eebd",
+    "bytes": 5232,
+    "package": "@fontsource/manrope",
+    "version": "5.3.0",
+    "file": "files/manrope-greek-600-normal.woff2",
+    "component": "font"
+  },
+  "typing/assets/manrope-greek-600-normal-CF2i9ZRY.woff": {
+    "sha256": "59fa49c299110657ee3dbc02beed32f5fda899423686058a0ce7e499851e6e7a",
+    "bytes": 6740,
+    "package": "@fontsource/manrope",
+    "version": "5.3.0",
+    "file": "files/manrope-greek-600-normal.woff",
+    "component": "font"
+  },
+  "typing/assets/manrope-greek-700-normal-CHUG9PD8.woff2": {
+    "sha256": "b37807fe106dc58c57642635ae7ea172abe65b380fea7b8894615a5883b26ec5",
+    "bytes": 5236,
+    "package": "@fontsource/manrope",
+    "version": "5.3.0",
+    "file": "files/manrope-greek-700-normal.woff2",
+    "component": "font"
+  },
+  "typing/assets/manrope-greek-700-normal-DyfsrCpP.woff": {
+    "sha256": "caefb2ca9d80515325f901a72b5f3a88a6cb23b603a7aa2ed25e07133214aeb3",
+    "bytes": 6744,
+    "package": "@fontsource/manrope",
+    "version": "5.3.0",
+    "file": "files/manrope-greek-700-normal.woff",
+    "component": "font"
+  },
+  "typing/assets/manrope-greek-800-normal-Bw-67qu9.woff": {
+    "sha256": "04f7139c9f19fe1c1520de820733db3c2a65958db1f405a1f6cb336d10852487",
+    "bytes": 6628,
+    "package": "@fontsource/manrope",
+    "version": "5.3.0",
+    "file": "files/manrope-greek-800-normal.woff",
+    "component": "font"
+  },
+  "typing/assets/manrope-greek-800-normal-CDvU698_.woff2": {
+    "sha256": "5db05b4f78d65931127f8a8d13cd1a6dfd69a17ec2122146cc324cb7fa3deadb",
+    "bytes": 5184,
+    "package": "@fontsource/manrope",
+    "version": "5.3.0",
+    "file": "files/manrope-greek-800-normal.woff2",
+    "component": "font"
+  },
+  "typing/assets/manrope-latin-400-normal-8tf8FM3T.woff": {
+    "sha256": "1bf66c29a29f1b71d507cb97fc138cd130b856ed05b55decd3a2944b413cb636",
+    "bytes": 18292,
+    "package": "@fontsource/manrope",
+    "version": "5.3.0",
+    "file": "files/manrope-latin-400-normal.woff",
+    "component": "font"
+  },
+  "typing/assets/manrope-latin-400-normal-PaqtzbVb.woff2": {
+    "sha256": "849290ef12a2eeb9af5c11924120d11aa4ae8b435ed3347d7fc8bc240c293ca3",
+    "bytes": 14108,
+    "package": "@fontsource/manrope",
+    "version": "5.3.0",
+    "file": "files/manrope-latin-400-normal.woff2",
+    "component": "font"
+  },
+  "typing/assets/manrope-latin-500-normal-BYYD-dBL.woff2": {
+    "sha256": "19874318747181a650eda439c37955220b849d9c4797c9e0718ee67d4bf929bc",
+    "bytes": 14044,
+    "package": "@fontsource/manrope",
+    "version": "5.3.0",
+    "file": "files/manrope-latin-500-normal.woff2",
+    "component": "font"
+  },
+  "typing/assets/manrope-latin-500-normal-DMZssgOp.woff": {
+    "sha256": "c805ac8fd73fb95ddba74e624500c7d7d9a8ec6434d723bb6a9b76173c9e41b4",
+    "bytes": 18240,
+    "package": "@fontsource/manrope",
+    "version": "5.3.0",
+    "file": "files/manrope-latin-500-normal.woff",
+    "component": "font"
+  },
+  "typing/assets/manrope-latin-600-normal-4f0koTD-.woff2": {
+    "sha256": "f7ac6258da20ab7541939b59851155753d1d24f1b30cbcb949077a3faa3d1593",
+    "bytes": 14172,
+    "package": "@fontsource/manrope",
+    "version": "5.3.0",
+    "file": "files/manrope-latin-600-normal.woff2",
+    "component": "font"
+  },
+  "typing/assets/manrope-latin-600-normal-BqgrALkZ.woff": {
+    "sha256": "8d1f509774bca963fa02faf674678ce9244474306361ca2798583fa600346df6",
+    "bytes": 18384,
+    "package": "@fontsource/manrope",
+    "version": "5.3.0",
+    "file": "files/manrope-latin-600-normal.woff",
+    "component": "font"
+  },
+  "typing/assets/manrope-latin-700-normal-BZp_XxE4.woff2": {
+    "sha256": "d2a12c85a831e4b5db341767d0347fa3d1361d22a1fcb3e361a16b6c90080f71",
+    "bytes": 14212,
+    "package": "@fontsource/manrope",
+    "version": "5.3.0",
+    "file": "files/manrope-latin-700-normal.woff2",
+    "component": "font"
+  },
+  "typing/assets/manrope-latin-700-normal-DGRFkw-m.woff": {
+    "sha256": "e5d35fda4759b0d63ebcc6cca0627d98d9208254ce851c85df29e4d12aeafb61",
+    "bytes": 18412,
+    "package": "@fontsource/manrope",
+    "version": "5.3.0",
+    "file": "files/manrope-latin-700-normal.woff",
+    "component": "font"
+  },
+  "typing/assets/manrope-latin-800-normal-BfWYOv1c.woff2": {
+    "sha256": "74c161dbcbce7c3590803cc72dc1f63313c360e13367aba5075a7b7b3818ea49",
+    "bytes": 13648,
+    "package": "@fontsource/manrope",
+    "version": "5.3.0",
+    "file": "files/manrope-latin-800-normal.woff2",
+    "component": "font"
+  },
+  "typing/assets/manrope-latin-800-normal-uHUdIJgA.woff": {
+    "sha256": "ce954acb78379d559111a15d29925f3390b69161b2b1365c38b0f19c76991bac",
+    "bytes": 17912,
+    "package": "@fontsource/manrope",
+    "version": "5.3.0",
+    "file": "files/manrope-latin-800-normal.woff",
+    "component": "font"
+  },
+  "typing/assets/manrope-latin-ext-400-normal-C-X6QNXX.woff": {
+    "sha256": "143798f65cc631e6af5a77f0d34a2597bbef1ff1b24b73f6e6b12c2a79ebeb14",
+    "bytes": 11316,
+    "package": "@fontsource/manrope",
+    "version": "5.3.0",
+    "file": "files/manrope-latin-ext-400-normal.woff",
+    "component": "font"
+  },
+  "typing/assets/manrope-latin-ext-400-normal-CMDvPJRp.woff2": {
+    "sha256": "72c5354a6f814f3bd38dc3d8caee774f7557b301e69d8428e677b7b73d58d9ee",
+    "bytes": 8292,
+    "package": "@fontsource/manrope",
+    "version": "5.3.0",
+    "file": "files/manrope-latin-ext-400-normal.woff2",
+    "component": "font"
+  },
+  "typing/assets/manrope-latin-ext-500-normal-EtoS1VaI.woff": {
+    "sha256": "f350e57f7de487eafb00f3dfc0ba0389670f929fe3c23d7ced337d94179291ac",
+    "bytes": 11248,
+    "package": "@fontsource/manrope",
+    "version": "5.3.0",
+    "file": "files/manrope-latin-ext-500-normal.woff",
+    "component": "font"
+  },
+  "typing/assets/manrope-latin-ext-500-normal-dm74KBQw.woff2": {
+    "sha256": "40787d0c2ff6301cb60b504b6c7a2518c5e0104e6f0f5329c14536d6ed1b884d",
+    "bytes": 8192,
+    "package": "@fontsource/manrope",
+    "version": "5.3.0",
+    "file": "files/manrope-latin-ext-500-normal.woff2",
+    "component": "font"
+  },
+  "typing/assets/manrope-latin-ext-600-normal-_gBojHdJ.woff2": {
+    "sha256": "ff679412842fc3b5ce2dfad626db5261a4e663dcfd1bf1209bdfc61c2b2f37e6",
+    "bytes": 8304,
+    "package": "@fontsource/manrope",
+    "version": "5.3.0",
+    "file": "files/manrope-latin-ext-600-normal.woff2",
+    "component": "font"
+  },
+  "typing/assets/manrope-latin-ext-600-normal-u5Pl7hTU.woff": {
+    "sha256": "80ff78480448f4c2c0f586cb016928554b8cd84b2b95dec5e5f7579274f757a0",
+    "bytes": 11248,
+    "package": "@fontsource/manrope",
+    "version": "5.3.0",
+    "file": "files/manrope-latin-ext-600-normal.woff",
+    "component": "font"
+  },
+  "typing/assets/manrope-latin-ext-700-normal-DYOwVNan.woff2": {
+    "sha256": "dc7c46d7eb269cc90650d7f70cf49aafa39a98444e6882cc84096acbc156bfcd",
+    "bytes": 8276,
+    "package": "@fontsource/manrope",
+    "version": "5.3.0",
+    "file": "files/manrope-latin-ext-700-normal.woff2",
+    "component": "font"
+  },
+  "typing/assets/manrope-latin-ext-700-normal-eVCcYqtJ.woff": {
+    "sha256": "b707ffc6454e54831a69d6c7db32d427b4a2bb914153c1f850fc4f888be7c35f",
+    "bytes": 11352,
+    "package": "@fontsource/manrope",
+    "version": "5.3.0",
+    "file": "files/manrope-latin-ext-700-normal.woff",
+    "component": "font"
+  },
+  "typing/assets/manrope-latin-ext-800-normal-BQAQsuQc.woff": {
+    "sha256": "283da63611967513d643fdfb2d8e4ffa33cce5b8baef5ae06eb117d9327e771e",
+    "bytes": 11108,
+    "package": "@fontsource/manrope",
+    "version": "5.3.0",
+    "file": "files/manrope-latin-ext-800-normal.woff",
+    "component": "font"
+  },
+  "typing/assets/manrope-latin-ext-800-normal-DdFx7KEb.woff2": {
+    "sha256": "262536c3018a0830a4d3d1b1a8096ac0d53dbd059f6271cca121272ba9d4f948",
+    "bytes": 8032,
+    "package": "@fontsource/manrope",
+    "version": "5.3.0",
+    "file": "files/manrope-latin-ext-800-normal.woff2",
+    "component": "font"
+  },
+  "typing/assets/manrope-vietnamese-400-normal-D7E_mLGF.woff": {
+    "sha256": "1d4631ba5036c35a61c5e342f06d4ffffab85ac0e800fda9e0ceff8ef19aebea",
+    "bytes": 6108,
+    "package": "@fontsource/manrope",
+    "version": "5.3.0",
+    "file": "files/manrope-vietnamese-400-normal.woff",
+    "component": "font"
+  },
+  "typing/assets/manrope-vietnamese-400-normal-DHb3EETF.woff2": {
+    "sha256": "dcb0ae6367203b04f930051188cbe02e8096c42db99d5ab6b77f16287fb4fa1b",
+    "bytes": 4464,
+    "package": "@fontsource/manrope",
+    "version": "5.3.0",
+    "file": "files/manrope-vietnamese-400-normal.woff2",
+    "component": "font"
+  },
+  "typing/assets/manrope-vietnamese-500-normal-DCXiE_xi.woff2": {
+    "sha256": "33f057ea61fa597818617de3b9f66a5a3955fc1b0047e17b0f4887a975c6c732",
+    "bytes": 4320,
+    "package": "@fontsource/manrope",
+    "version": "5.3.0",
+    "file": "files/manrope-vietnamese-500-normal.woff2",
+    "component": "font"
+  },
+  "typing/assets/manrope-vietnamese-500-normal-DaZ8i3XM.woff": {
+    "sha256": "969fa71a32335bd8c326fa00391d909d01498bfa2c67d0b182e859e5c079e737",
+    "bytes": 6060,
+    "package": "@fontsource/manrope",
+    "version": "5.3.0",
+    "file": "files/manrope-vietnamese-500-normal.woff",
+    "component": "font"
+  },
+  "typing/assets/manrope-vietnamese-600-normal-C1J5PCl_.woff2": {
+    "sha256": "bce46331a74572cd723ddb8200a11c00e71370fad490f045564989527469aa3d",
+    "bytes": 4468,
+    "package": "@fontsource/manrope",
+    "version": "5.3.0",
+    "file": "files/manrope-vietnamese-600-normal.woff2",
+    "component": "font"
+  },
+  "typing/assets/manrope-vietnamese-600-normal-lA7a_7Ok.woff": {
+    "sha256": "628a1c849748530c6f7c02c18bdd3191bc19264e20ad2308a8a954605cdb620b",
+    "bytes": 6140,
+    "package": "@fontsource/manrope",
+    "version": "5.3.0",
+    "file": "files/manrope-vietnamese-600-normal.woff",
+    "component": "font"
+  },
+  "typing/assets/manrope-vietnamese-700-normal-CUqMx5-1.woff2": {
+    "sha256": "36c3f8e0a1c59e1bc2fd2a9cabab5b478b488882beebb534e4bd1a8360bf845b",
+    "bytes": 4552,
+    "package": "@fontsource/manrope",
+    "version": "5.3.0",
+    "file": "files/manrope-vietnamese-700-normal.woff2",
+    "component": "font"
+  },
+  "typing/assets/manrope-vietnamese-700-normal-pt65Fn2Z.woff": {
+    "sha256": "19bc9ab84376bb2f88eb858d4293c75dad965c70df7755d0a7f03d10080174b2",
+    "bytes": 6364,
+    "package": "@fontsource/manrope",
+    "version": "5.3.0",
+    "file": "files/manrope-vietnamese-700-normal.woff",
+    "component": "font"
+  },
+  "typing/assets/manrope-vietnamese-800-normal-ClPWri-A.woff2": {
+    "sha256": "00842d448a57e2d1f513265e2b51248e4e91665b4d010a9c5ba9e72d45d1943f",
+    "bytes": 4156,
+    "package": "@fontsource/manrope",
+    "version": "5.3.0",
+    "file": "files/manrope-vietnamese-800-normal.woff2",
+    "component": "font"
+  },
+  "typing/assets/manrope-vietnamese-800-normal-bvg7iBCV.woff": {
+    "sha256": "fd1d4d56aa1628213705cb4506ec8b9dfc9f68f3a9ec1fb136fdfaf651f4891e",
+    "bytes": 6128,
+    "package": "@fontsource/manrope",
+    "version": "5.3.0",
+    "file": "files/manrope-vietnamese-800-normal.woff",
+    "component": "font"
+  }
+}

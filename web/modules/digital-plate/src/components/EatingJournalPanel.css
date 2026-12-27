@@ -1,0 +1,37 @@
+.eating-journal {
+  display: grid;
+  gap: 10px;
+  margin-block-end: 24px;
+  padding: clamp(14px, 3vw, 22px);
+  border: 1px solid var(--line);
+  border-radius: 17px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 13px;
+}
+
+.eating-journal__header, .eating-journal__actions, .eating-journal__fast-control {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.eating-journal__header { justify-content: space-between; gap: 12px; }
+.eating-journal__header h2 { margin: 0; font-size: 17px; }
+.eating-journal details { border-top: 1px solid var(--line); }
+.eating-journal summary { padding-block: 10px 0; cursor: pointer; font-weight: 650; }
+.eating-journal details[open] > summary { margin-block-end: 10px; }
+.eating-journal p { margin: 0; }
+.eating-journal__prompt { padding: 10px 12px; border-radius: 11px; background: var(--surface-soft); }
+.eating-journal__prompt p + p { margin-top: 4px; color: var(--muted); }
+.eating-journal__window { display: grid; gap: 6px; margin-block-start: 10px; }
+.eating-journal fieldset { display: grid; gap: 10px; margin: 0; padding: 0; border: 0; min-inline-size: 0; }
+.eating-journal fieldset > button { justify-self: start; }
+.eating-journal__fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.eating-journal input, .eating-journal select { min-inline-size: 0; }
+
+.eating-journal__list { display: grid; gap: 8px; padding-inline-start: 18px; margin: 8px 0 0; }
+.eating-journal__list p, .eating-journal__measures dt { color: var(--muted); font-size: 12px; }
+.eating-journal__measures { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 4px 0 0; }
+.eating-journal__measures dd { margin: 0; }

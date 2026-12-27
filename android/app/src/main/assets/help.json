@@ -1,0 +1,2456 @@
+{
+ "format": "mcc-help-map-1",
+ "app_version": "0.8.38",
+ "lang": "en",
+ "entries": [
+  {
+   "id": "menu",
+   "route": "menu",
+   "title": "Menu",
+   "what": "Use the bottom bar for Capture, Agenda, Vault, Connectors and Settings. The menu also opens Vocabulary, Models, Trash, Help, Projects, DoT and Files. Ideas is in Vault. Agenda contains Tasks and Transfers, Files contains Storage, and Settings contains Profile.",
+   "how": "Tap the menu at the top left. Choose a section or close the menu with its header arrow or Android Back.",
+   "interacts_with": [
+    "voice",
+    "agenda",
+    "our_agenda",
+    "ideas",
+    "vocab",
+    "trash",
+    "files",
+    "models",
+    "settings",
+    "help",
+    "connectors",
+    "dot",
+    "safe",
+    "digital_plate"
+   ],
+   "wiki": "Menu and navigation",
+   "sha256": "63713f31e5716174635e17ec013ffc10f7c0812c4e3ae2adb710199fdb04e0f9",
+   "app_version": "0.8.38"
+  },
+  {
+   "id": "digital_plate",
+   "route": "digital-plate",
+   "title": "Digital Plate food diary",
+   "what": "Keep a record of meals on your phone.",
+   "how": "Take a photo or choose one from the gallery. If recognition is unavailable, enter the dish and portion manually. Check the values and save the entry.",
+   "interacts_with": [
+    "menu"
+   ],
+   "wiki": "Digital Plate",
+   "sha256": "9c27c665d1e606e56f284ab64efdd872b1c9f0ccc65e1a64dcebce56543739a1",
+   "app_version": "0.8.38"
+  },
+  {
+   "id": "voice",
+   "route": "voice",
+   "title": "Capture",
+   "what": "Record a message or type a task. This screen also shows server and model status.",
+   "how": "Tap New task and choose Vault or Execution. Tap the circles to start and stop recording, or tap Enter text to type. Android speech recognition produces text. A direct recording produces audio.",
+   "interacts_with": [
+    "voice.raise_all",
+    "voice.autostart",
+    "voice.queue",
+    "result",
+    "agenda",
+    "tasks",
+    "voice.failed",
+    "voice.status",
+    "voice.text",
+    "voice.mode",
+    "voice.new_task"
+   ],
+   "wiki": "Capture",
+   "sha256": "ec430a78fc7c276859116196fa93cc415853b2f57ff8de699ea2231783e31896",
+   "app_version": "0.8.38"
+  },
+  {
+   "id": "voice.new_task",
+   "route": "voice#new_task",
+   "title": "New task",
+   "what": "This panel has mode controls at the top, voice input in the middle and keyboard input below. It stays open while recording or processing so you can see progress and stop recording.",
+   "how": "Tap New task, choose a mode and tap the circles to speak, or use text input. Tap New task again to collapse the idle panel.",
+   "interacts_with": [
+    "voice",
+    "voice.mode",
+    "voice.text"
+   ],
+   "wiki": "Capture",
+   "app_version": "0.8.38",
+   "sha256": "9d4a58322d66730666af15f3c9717483891d4233d133304f511017d08e1e3f0b"
+  },
+  {
+   "id": "voice.mode",
+   "route": "voice#mode",
+   "title": "Recording mode",
+   "what": "Vault saves typed or recognised text, or a recording without a transcript, in encrypted Ideas. Execution sends text or recorded audio to a configured service in Termux to prepare a task card.",
+   "how": "Choose Vault or Execution before recording. A green check marks the selection. You cannot switch modes during a recording.",
+   "interacts_with": [
+    "voice",
+    "ideas",
+    "agenda"
+   ],
+   "wiki": "Capture",
+   "app_version": "0.8.38",
+   "sha256": "04b1c9bda65e72171bff2463a2d23b4b41bf8fb7a9c41f3c05281fa31fd67509"
+  },
+  {
+   "id": "voice.raise_all",
+   "route": "voice#raise_all",
+   "title": "Start all",
+   "what": "Checks the bridge, Whisper, the Termux service version and the English vocabulary pack. It can install the bridge, update it or install Whisper if needed. Whisper setup may take 30 minutes. The model uses port 8080. The optional server uses 8765.",
+   "how": "Tap Start all and wait for the results. Each item reports what changed, what was already ready or why setup failed. The final check updates Settings. Install any required service update separately from your computer.",
+   "interacts_with": [
+    "voice.autostart",
+    "settings.service",
+    "voice",
+    "settings.bridge"
+   ],
+   "wiki": "Capture",
+   "sha256": "4066c3315043b48c60c8841f124079c00c861919bbc380ae292ee1c1c5c39a23",
+   "app_version": "0.8.38"
+  },
+  {
+   "id": "voice.autostart",
+   "route": "voice#autostart",
+   "title": "Auto-start",
+   "what": "The checkbox beside Start all controls startup after a reboot. If enabled, the app starts configured components and keeps a service notification visible.",
+   "how": "Check the box to enable auto-start or clear it to turn it off. It is off by default.",
+   "interacts_with": [
+    "voice.raise_all",
+    "settings.service",
+    "voice"
+   ],
+   "wiki": "Service and startup",
+   "sha256": "01d81ec707028d14b3a49af63842543cefc8201bf18edaf04460c9997b692ba4",
+   "app_version": "0.8.38"
+  },
+  {
+   "id": "voice.queue",
+   "route": "voice#queue",
+   "title": "Card queue",
+   "what": "Recordings wait here for the configured model to prepare cards one at a time. The queue shows the current recording and the number waiting.",
+   "how": "Processing runs automatically. Tap Retry if a card could not be created.",
+   "interacts_with": [
+    "card",
+    "voice"
+   ],
+   "wiki": "Card commands",
+   "cmd": [
+    "card-queue",
+    "card-compose",
+    "card-retry"
+   ],
+   "sha256": "c0d4b3519937fc9a9461a3263b6c95fcf15569b07e7dcc2c89e7effa21d36c0d",
+   "app_version": "0.8.38"
+  },
+  {
+   "id": "result",
+   "route": "result",
+   "title": "Last recording",
+   "what": "Review the latest transcript, card and task. A recording notification also opens this screen.",
+   "how": "Choose Close, Open card, Open task or Agenda. For a saved idea, choose Open in Vault if available.",
+   "interacts_with": [
+    "card",
+    "agenda",
+    "task",
+    "result.open"
+   ],
+   "wiki": "Capture",
+   "sha256": "a2f10bee8abeda00a56b80029525e447ac5f16441c51994dd57771a6e164d386",
+   "app_version": "0.8.38"
+  },
+  {
+   "id": "dot",
+   "route": "dot",
+   "title": "Direction of Thought (DoT)",
+   "what": "Focus on a dot against a black or white background. The screen stays awake. With vibration enabled, two pulses five seconds apart mark the end of the timer.",
+   "how": "Open DoT from the menu. Choose a colour, size and duration of 5, 10, 15, 20, 30, 45 or 60 minutes, or choose infinity. Tap Start. Tap the screen to show or hide the controls. You can pause, go back or record in the selected Capture mode.",
+   "interacts_with": [
+    "menu"
+   ],
+   "wiki": "Menu and navigation",
+   "sha256": "c7526b24514f448fe2fe48dd8ef4094f3be242fb229689b27cf091caaabc37a6",
+   "app_version": "0.8.38"
+  },
+  {
+   "id": "safe",
+   "route": "safe",
+   "title": "Vault",
+   "what": "One password opens the encrypted Vault. It contains Ideas. You can move between Vault screens without unlocking again. Leaving the Vault or switching away from the app locks it.",
+   "how": "Open Vault from the bottom bar or menu, enter your password and choose Ideas.",
+   "interacts_with": [
+    "menu",
+    "ideas"
+   ],
+   "wiki": "Menu and navigation",
+   "app_version": "0.8.38",
+   "sha256": "8f1c38e92a2ecb6c6b2a2223784f00fbfa7baa289f737630111deb3c8f0eba03"
+  },
+  {
+   "id": "result.open",
+   "route": "result#open",
+   "title": "From a recording to a task",
+   "what": "Open card and Open task refer to the current recording. Agenda shows all tasks.",
+   "how": "Choose a destination. Use the top Back button to return to the result.",
+   "interacts_with": [
+    "result",
+    "card",
+    "task",
+    "agenda"
+   ],
+   "wiki": "Capture",
+   "sha256": "fb3c18780894135f154918c951c516ac5727fcb5ca29859d76a3c5e219f3a7d3",
+   "app_version": "0.8.38"
+  },
+  {
+   "id": "agenda",
+   "route": "agenda",
+   "title": "Agenda",
+   "what": "Find tasks from Agenda and your phone. Each task keeps its number even when the list changes.",
+   "how": "Use the filters at the top and tap a task to open it.",
+   "interacts_with": [
+    "agenda.phone_only",
+    "task",
+    "card",
+    "tasks",
+    "handoffs",
+    "trash.tasks",
+    "agenda.summary",
+    "agenda.history"
+   ],
+   "wiki": "Agenda",
+   "cmd": [
+    "agenda",
+    "rank-set"
+   ],
+   "sha256": "8f6a9f404899864929f09b744f48032d95fda05f64833a7628fcf109285d8123",
+   "app_version": "0.8.38"
+  },
+  {
+   "id": "agenda.phone_only",
+   "route": "agenda#phone_only",
+   "title": "Phone tasks awaiting acceptance",
+   "what": "These tasks were recorded on your phone and have not yet been accepted into Agenda.",
+   "how": "Open a task, review its card and tap Yes to confirm.",
+   "interacts_with": [
+    "agenda",
+    "card"
+   ],
+   "wiki": "Agenda",
+   "sha256": "bce7d320be433f46e388c6878e55ed7dda1772f1c72029b6cd8367282a6c61f9",
+   "app_version": "0.8.38"
+  },
+  {
+   "id": "task",
+   "route": "task/{id}",
+   "title": "Task details",
+   "what": "A task contains its intent card, subtasks, execution, review and history. You can also open it from a notification.",
+   "how": "Check its quadrant, assignee, status and history, or change the handoff template. Use the bottom buttons to start execution, append details or delete the task. Deletion requires confirmation.",
+   "interacts_with": [
+    "card",
+    "task.exec",
+    "task.ledger",
+    "card.append",
+    "task.split",
+    "agenda",
+    "task.correct",
+    "task.confirm",
+    "task.delete",
+    "task.quadrant",
+    "task.question_time"
+   ],
+   "wiki": "Task details",
+   "sha256": "da9de14075ba89e8c4313eb3b5e3409c2a9588d66260ea4a1776b3c32085793c",
+   "app_version": "0.8.38"
+  },
+  {
+   "id": "task.exec",
+   "route": "task/{id}#exec",
+   "title": "Start execution",
+   "what": "Send a task to its configured assignee. If execution is unavailable, the app explains what is missing.",
+   "how": "Tap Start execution. If blocked, read the reason and follow the instructions shown.",
+   "interacts_with": [
+    "task",
+    "task.ledger",
+    "task.question_time"
+   ],
+   "wiki": "Task details",
+   "cmd": [
+    "start-check",
+    "start",
+    "approve",
+    "retemplate"
+   ],
+   "sha256": "a7729336e0cb4b93c16312a74c034fff79eda416a487d6fadb011ac736bc8690",
+   "app_version": "0.8.38"
+  },
+  {
+   "id": "task.ledger",
+   "route": "task/{id}#ledger",
+   "title": "Ledger receipt",
+   "what": "A receipt without an outcome is incomplete. This app does not verify Ledger signatures.",
+   "how": "Review the recorded outcome. This receipt is read-only.",
+   "interacts_with": [
+    "task.exec",
+    "task",
+    "settings.ledger_key"
+   ],
+   "wiki": "Task details",
+   "cmd": [
+    "chain"
+   ],
+   "sha256": "86d4b460f5d186198aba930ec390e04500477760ca391f7f314acbb974aee7ba",
+   "app_version": "0.8.38"
+  },
+  {
+   "id": "card",
+   "route": "card/{id}",
+   "title": "Intent card",
+   "what": "The card summarises the task, subtasks, completion criteria and questions. It shows one state at a time. Times use your selected time zone. The default is Europe/Warsaw.",
+   "how": "Answer any questions, review the card and tap Yes. The top controls return to the previous screen or open the recording queue or Agenda.",
+   "interacts_with": [
+    "card.append",
+    "card.nocall",
+    "card.chain",
+    "voice",
+    "voice.queue",
+    "agenda",
+    "settings.cloud",
+    "card.suggestions"
+   ],
+   "wiki": "Intent card",
+   "cmd": [
+    "card",
+    "card-answer",
+    "card-prompt",
+    "card-ingest"
+   ],
+   "sha256": "f6473267927dfa0b58dc4f495cbb1462bfc07e86050a80985196302e9348b044",
+   "app_version": "0.8.38"
+  },
+  {
+   "id": "card.append",
+   "route": "card/{id}#append",
+   "title": "Append to a task",
+   "what": "Add subtasks by voice or text to an existing task number.",
+   "how": "Open the task and tap Append. Review the preview before choosing Apply. Undo moves the revision to Trash.",
+   "interacts_with": [
+    "card",
+    "settings.append_mode",
+    "task"
+   ],
+   "wiki": "Appending to a card",
+   "cmd": [
+    "append-preview",
+    "append-apply",
+    "append-undo",
+    "append-history"
+   ],
+   "sha256": "59aba8490c7c6b28d084f9203175e7993adecaaf357a55c454e7ba2bfd344ad4",
+   "app_version": "0.8.38"
+  },
+  {
+   "id": "card.nocall",
+   "route": "card/{id}#nocall",
+   "title": "Capture without a request",
+   "what": "If a recording contains no clear request, the app asks how to use it.",
+   "how": "Create a task, add to a task, save a note or do nothing. Use the read-aloud control to hear the question in the phone’s voice.",
+   "interacts_with": [
+    "settings.nocall_tone",
+    "card.append",
+    "card"
+   ],
+   "wiki": "Notes without model calls",
+   "cmd": [
+    "nocall-ask",
+    "nocall-choose"
+   ],
+   "sha256": "73e92d107f3cf734a9563a61cf7215ca849e5f02e66a378b0d344c65b05b302b",
+   "app_version": "0.8.38"
+  },
+  {
+   "id": "card.chain",
+   "route": "card/{id}#chain",
+   "title": "Evidence chain",
+   "what": "Each stage has a checksum, from the recording and transcript to the card and its revisions.",
+   "how": "Tap Verify to check the chain or Export to save it to the evidence folder.",
+   "interacts_with": [
+    "card"
+   ],
+   "wiki": "Errors and history",
+   "cmd": [
+    "chain",
+    "chain-export"
+   ],
+   "sha256": "2393e2f93027d873aaddf2aa04b4da392f8b2e825e2d4341e8546774f5d463d2",
+   "app_version": "0.8.38"
+  },
+  {
+   "id": "ideas",
+   "route": "ideas",
+   "title": "Ideas",
+   "what": "Keep ideas and notes on your phone in Vault.",
+   "how": "Open Vault, choose Ideas and tap an entry. Use Write idea to type or Dictate to speak. Both save to Vault.",
+   "interacts_with": [
+    "voice",
+    "idea",
+    "result",
+    "idea.edit",
+    "ideas.voice"
+   ],
+   "wiki": "Ideas",
+   "sha256": "565ba9741b8d77c51ab5fd49cf1ca85a96c568d3386af41118eeda145fb2d2e9",
+   "app_version": "0.8.38"
+  },
+  {
+   "id": "ideas.voice",
+   "route": "ideas#voice",
+   "title": "Dictation in Vault",
+   "what": "Vault uses Android’s on-device English recogniser. Audio is not saved or sent over the network, to the service or to Termux. Cloud recognition and Whisper are unavailable in Vault. The mode on Capture does not affect this screen.",
+   "how": "Tap Dictate and speak. Pauses do not stop the session. Choose Done to save or Cancel recording to discard. If on-device recognition is unavailable, check the message, download the English pack if offered or type instead.",
+   "interacts_with": [
+    "ideas",
+    "settings.speech"
+   ],
+   "wiki": "Ideas",
+   "app_version": "0.8.38",
+   "sha256": "81597c110480b903d6e255134e426bbb1e59a42e096f2ce4c1fed2c7d5259f9a"
+  },
+  {
+   "id": "vocab",
+   "route": "vocab",
+   "title": "Vocabulary",
+   "what": "Preferred terms and spellings help the app transcribe recordings and draft cards.",
+   "how": "Tap + to add a term.",
+   "interacts_with": [
+    "card",
+    "vocab.passport",
+    "vocab.lang_packs",
+    "vocab.term"
+   ],
+   "wiki": "Vocabulary",
+   "sha256": "aab8cf1290bd3607c9a42fe756c333c94401ac52182903336f689fabafc4af83",
+   "app_version": "0.8.38"
+  },
+  {
+   "id": "handoffs",
+   "route": "handoffs",
+   "title": "Transfers",
+   "what": "Track what you sent to agents and what came back.",
+   "how": "Open Transfers in Agenda and tap a handoff for details.",
+   "interacts_with": [
+    "task.exec",
+    "task",
+    "agenda",
+    "tasks"
+   ],
+   "wiki": "Transfers",
+   "sha256": "dcd9551c8bd3097a46f24d78531a778af72b737762f00d903cf4045f169938bb",
+   "app_version": "0.8.38"
+  },
+  {
+   "id": "trash",
+   "route": "trash",
+   "title": "Trash",
+   "what": "Review deleted tasks, execution files and sorted files. Other categories include ~/mcc/trash, revisions, agents, vocabulary, ideas and app data. Items show expiry dates. The default retention period is 21 days.",
+   "how": "Choose a tab and tap Restore to return an item. Manage retention or clear expired items under Settings > Trash cleanup.",
+   "interacts_with": [
+    "trash.tasks",
+    "trash.exec",
+    "trash.files",
+    "settings.trash_days"
+   ],
+   "wiki": "Trash",
+   "sha256": "7d367bdb150d03d5ac18c9525a614d09d79eea57ef6ab290a2f0c5d3394119f7",
+   "app_version": "0.8.38"
+  },
+  {
+   "id": "trash.tasks",
+   "route": "trash#tasks",
+   "title": "Deleted tasks",
+   "what": "Tasks expire 21 days after deletion by default. Each shows its expiry date. Pending deletion requests await review and do not expire. Automatic task cleanup at service startup is off by default.",
+   "how": "Tap Restore to recover a task. Under Settings > Trash cleanup, change retention, enable automatic cleanup or clear expired tasks.",
+   "interacts_with": [
+    "trash"
+   ],
+   "wiki": "Trash",
+   "cmd": [
+    "task-trash",
+    "task-restore",
+    "task-delete"
+   ],
+   "sha256": "40fdf5baa59c31349b24ec8ec00c770f76a7a42255f2ae51bd565ea4d025501b",
+   "app_version": "0.8.38"
+  },
+  {
+   "id": "trash.exec",
+   "route": "trash#exec",
+   "title": "Execution files",
+   "what": "Files removed during execution go to ~/mcc/exec-trash. The default retention period is 21 days. Check the execution category in Trash cleanup before enabling automatic removal.",
+   "how": "Tap Restore to recover a file. Use trash-purge only when you intend to delete files permanently.",
+   "interacts_with": [
+    "trash"
+   ],
+   "wiki": "Trash",
+   "cmd": [
+    "trash-list",
+    "trash-restore"
+   ],
+   "sha256": "af305fcdc0b6ed358e2043a79eab3434bf211cf3599f5efae060bc87a1a00a6e",
+   "app_version": "0.8.38"
+  },
+  {
+   "id": "trash.files",
+   "route": "trash#files",
+   "title": "Deleted files",
+   "what": "Files removed by sorting or through Files go to /storage/emulated/0/.MCC-Trash. Retention defaults to 21 days and can range from 1 to 3650 days.",
+   "how": "Tap Restore to return a file to its previous location. To remove expired files, use Settings > Trash cleanup.",
+   "interacts_with": [
+    "trash",
+    "files.sort",
+    "settings.trash_days"
+   ],
+   "wiki": "Shared file trash",
+   "sha256": "3150a523f73cfc88ba8612e51951614e3624a4f62f0ced9f0edf3c19cc5faa7f",
+   "app_version": "0.8.38"
+  },
+  {
+   "id": "files",
+   "route": "files",
+   "title": "Files and storage",
+   "what": "Browse two folders side by side or open the app’s storage folders.",
+   "how": "Choose a folder in each pane. Long-press for actions such as rename, create folder, move to Trash or allow app installations from this source.",
+   "interacts_with": [
+    "files.sort",
+    "trash.files",
+    "files.storage",
+    "files.conflict",
+    "files.progress",
+    "files.rename",
+    "files.mkdir",
+    "files.to_trash",
+    "files.install"
+   ],
+   "wiki": "Files",
+   "sha256": "f0fc48ebe88e90301e68e008d59342306adef5f703a817d615f26acaa1fc48c4",
+   "app_version": "0.8.38"
+  },
+  {
+   "id": "files.sort",
+   "route": "files#sort",
+   "title": "Sort files",
+   "what": "A configured model suggests folders to create and file destinations. Nothing moves until you confirm.",
+   "how": "Choose a folder and request a plan. Clear unwanted selections and tap Sort. Destinations come from the plan and cannot be edited here. Undo returns moved files, listing any changed files left in place.",
+   "interacts_with": [
+    "files",
+    "trash.files",
+    "settings.cloud",
+    "models",
+    "files.sort_confirm"
+   ],
+   "wiki": "File plans",
+   "cmd": [
+    "files-plan"
+   ],
+   "sha256": "fb59b4e4c1b8df4a80a02b4f16b2d27aba4cb140795bd9875ada9b895a257cd9",
+   "app_version": "0.8.38"
+  },
+  {
+   "id": "models",
+   "route": "models",
+   "title": "Models",
+   "what": "Browse a numbered catalogue, local files in Downloads and search results from Hugging Face.",
+   "how": "Select a number. Check whether the phone can run the model, run it with limits or cannot run it. An estimate is calculated. A measurement comes from a device check.",
+   "interacts_with": [
+    "models.search",
+    "models.licenses",
+    "models.helper",
+    "models.gguf"
+   ],
+   "wiki": "Models",
+   "cmd": [
+    "models",
+    "model-install",
+    "model-slots"
+   ],
+   "sha256": "5854997159bc5d29dd76c52e57ad0813a3140c039ccfbaa10e9a170c811de5a8",
+   "app_version": "0.8.38"
+  },
+  {
+   "id": "models.search",
+   "route": "models#search",
+   "title": "Search for models",
+   "what": "Search Hugging Face for GGUF files when online.",
+   "how": "Enter a model name, select a file and tap Download. You can resume an interrupted download.",
+   "interacts_with": [
+    "models"
+   ],
+   "wiki": "Models",
+   "cmd": [
+    "models-search"
+   ],
+   "sha256": "4d0dadbe3ff892e8e969884ffad82fa0e459c00615880ee5e2af045d9f0b0c3a",
+   "app_version": "0.8.38"
+  },
+  {
+   "id": "models.helper",
+   "route": "models#helper",
+   "title": "Lightweight model",
+   "what": "An optional model with 2-5 billion parameters can handle short tasks on port 8082.",
+   "how": "Select an available model and assign it as the helper.",
+   "interacts_with": [
+    "models"
+   ],
+   "wiki": "Lightweight model",
+   "sha256": "25b51dadaf52b6a12da573dfed8e9c482d65e350f4c43e249e2c4102f7ed2321",
+   "app_version": "0.8.38"
+  },
+  {
+   "id": "models.licenses",
+   "route": "models#licenses",
+   "title": "Model licences",
+   "what": "Each model has its own terms. Gemma and Llama terms appear separately.",
+   "how": "Read the relevant licence before downloading a model.",
+   "interacts_with": [
+    "models"
+   ],
+   "wiki": "Models",
+   "sha256": "405ad79756c73ee0df76ffdf8aa67527c7313c1255c8c05cfa5ff49d50936b90",
+   "app_version": "0.8.38"
+  },
+  {
+   "id": "settings",
+   "route": "settings",
+   "title": "Settings",
+   "what": "Manage the time zone, cloud access, clarification tone, context and background service.",
+   "how": "Tap a group to review or change its settings.",
+   "interacts_with": [
+    "settings.service",
+    "settings.cloud",
+    "settings.nocall_tone",
+    "settings.context_mode",
+    "settings.append_mode",
+    "settings.language",
+    "settings.errors",
+    "settings.timezone",
+    "settings.stuck",
+    "settings.board_check",
+    "settings.logs",
+    "settings.github",
+    "settings.profile",
+    "settings.modes",
+    "settings.agents",
+    "settings.close_modes",
+    "trash",
+    "settings.termux",
+    "settings.bridge",
+    "settings.mcp",
+    "settings.phone_check",
+    "settings.recording",
+    "settings.connections",
+    "settings.speech",
+    "settings.suggest",
+    "settings.termux_new",
+    "settings.look",
+    "settings.agenda_fresh"
+   ],
+   "wiki": "Settings",
+   "sha256": "c4800cf5d69d0efd2e5ee1fd513258309adb03fef6f769fc89cba122ed10cbfd",
+   "app_version": "0.8.38"
+  },
+  {
+   "id": "settings.service",
+   "route": "settings#service",
+   "title": "Service and startup",
+   "what": "A foreground service with a notification keeps configured components running. The watchdog retries failures before alerting you with sound and vibration.",
+   "how": "Enable auto-start. For commands to run in Termux, set up allow-external-apps. Check Termux:Boot separately if your configuration uses it after reboot.",
+   "interacts_with": [
+    "voice.autostart",
+    "settings",
+    "settings.termux_autostart"
+   ],
+   "wiki": "Service and startup",
+   "sha256": "d67d523fe5b5e3d997fe16c1ce52257731deb8e2f0ae88c91b9d24bfa1b42bfd",
+   "app_version": "0.8.38"
+  },
+  {
+   "id": "settings.cloud",
+   "route": "settings#cloud",
+   "title": "Cloud services",
+   "what": "Configure your own OpenAI-compatible endpoint, such as xAI, OpenAI or Ollama. Android Keystore protects the key.",
+   "how": "Enter the endpoint and key. Choose which supported stages may run remotely. The app asks for consent before sending data.",
+   "interacts_with": [
+    "files.sort",
+    "card",
+    "settings",
+    "settings.cloud_consent",
+    "settings.cloud_card",
+    "settings.cloud_files",
+    "settings.cloud_vision",
+    "settings.cloud_help",
+    "settings.cloud_test"
+   ],
+   "wiki": "Settings",
+   "sha256": "98828c8b436202da365a680271c9f5d4305712a1631132a129e65d8d0bd7f55a",
+   "app_version": "0.8.38"
+  },
+  {
+   "id": "settings.cloud_card",
+   "route": "settings#cloud_card",
+   "title": "Cloud card drafting",
+   "what": "With your consent and a configured provider, the app sends a task transcript for card drafting and returns the answer to the local service. Ideas never go to the cloud.",
+   "how": "Enable card drafting. Review the consent request when you first enable a cloud stage.",
+   "interacts_with": [
+    "settings",
+    "settings.cloud",
+    "settings.cloud_consent"
+   ],
+   "wiki": "Settings",
+   "app_version": "0.8.38",
+   "sha256": "894b6e822814fb26e97bcdc2786566351b749b5b3369252e7d5de628423a3a5c"
+  },
+  {
+   "id": "settings.cloud_files",
+   "route": "settings#cloud_files",
+   "title": "Cloud file sorting",
+   "what": "This option is reserved for future use. The local service plans moves on the phone using file names, sizes and dates. This stage sends nothing to the cloud.",
+   "how": "Use Files to request a local plan. Changing this checkbox has no effect.",
+   "interacts_with": [
+    "settings",
+    "settings.cloud",
+    "settings.cloud_consent"
+   ],
+   "wiki": "Settings",
+   "app_version": "0.8.38",
+   "sha256": "8750cf799fd656eea8519b72e0685c6b6aec374acaf96b74ac6ca62959457ed4"
+  },
+  {
+   "id": "settings.cloud_vision",
+   "route": "settings#cloud_vision",
+   "title": "Cloud image descriptions",
+   "what": "Cloud image descriptions are unavailable here. The image option in Files only marks the plan for image handling. No images are sent.",
+   "how": "Leave this setting unchanged. It has no effect on the current plan.",
+   "interacts_with": [
+    "settings",
+    "settings.cloud",
+    "settings.cloud_consent"
+   ],
+   "wiki": "Settings",
+   "app_version": "0.8.38",
+   "sha256": "4bb344c83a3c98f33bcd4482702e70d167d2e25da30eafba6d5631f142af9f6f"
+  },
+  {
+   "id": "settings.cloud_help",
+   "route": "settings#cloud_help",
+   "title": "Cloud help answers",
+   "what": "Help uses the local help map and wiki. It sends nothing to a cloud model.",
+   "how": "Use Help on the phone. This checkbox has no effect.",
+   "interacts_with": [
+    "settings",
+    "settings.cloud",
+    "settings.cloud_consent"
+   ],
+   "wiki": "Settings",
+   "app_version": "0.8.38",
+   "sha256": "06f49b85a86f93eec76fe59fb8ce1931fe5a0f5c79897fe246b79837f090c135"
+  },
+  {
+   "id": "settings.cloud_test",
+   "route": "settings#cloud_test",
+   "title": "Test the cloud connection",
+   "what": "The test sends one short prompt and displays the response. The cloud log records time, endpoint and size without the key or message text.",
+   "how": "Enable card drafting and provide consent, an endpoint, a model and a key unless the endpoint is on your local network. Tap Test connection and read the status below the button.",
+   "interacts_with": [
+    "settings",
+    "settings.cloud",
+    "settings.cloud_consent"
+   ],
+   "wiki": "Settings",
+   "app_version": "0.8.38",
+   "sha256": "9052b3220beb0f3555788b1dd332181c5c23defa41c093d2c4e5374ddd554a8b"
+  },
+  {
+   "id": "settings.nocall_tone",
+   "route": "settings#nocall_tone",
+   "title": "Clarification tone",
+   "what": "Choose how the app asks about a recording without a clear request. Error messages always stay serious.",
+   "how": "Select a mixed, playful or straightforward tone.",
+   "interacts_with": [
+    "card.nocall",
+    "settings.modes",
+    "settings"
+   ],
+   "wiki": "Notes without model calls",
+   "cmd": [
+    "nocall-tone"
+   ],
+   "sha256": "333c51b00e7c1e3f8dd33bca6b1d34b5654b4e39b58d6f4529fb50dcc699da8e",
+   "app_version": "0.8.38"
+  },
+  {
+   "id": "settings.context_mode",
+   "route": "settings#context_mode",
+   "title": "Context mode",
+   "what": "One context per task moves the previous task’s rolling context verbatim to the log. Keep context carries it forward and logs overflow verbatim. Pinned entries stay put. The counter estimates remaining model capacity.",
+   "how": "Choose a mode. Compress context uses an available model to summarise the rolling entries and logs the originals. Without a model, nothing changes. Unload context logs the entries without a summary so you can start fresh.",
+   "interacts_with": [
+    "help.context",
+    "settings.modes",
+    "settings"
+   ],
+   "wiki": "Context controls",
+   "cmd": [
+    "context-mode",
+    "context-unload",
+    "context-compress"
+   ],
+   "sha256": "fb9b284163d17a33d18d500730d433c174e4f8aec49dd30f94d9ef6a3fc63bd9",
+   "app_version": "0.8.38"
+  },
+  {
+   "id": "settings.append_mode",
+   "route": "settings#append_mode",
+   "title": "Appending to tasks",
+   "what": "Control whether the app asks before adding information to an existing task.",
+   "how": "Choose to ask first or append immediately.",
+   "interacts_with": [
+    "card.append",
+    "settings.modes",
+    "settings"
+   ],
+   "wiki": "Appending to a card",
+   "cmd": [
+    "append-mode"
+   ],
+   "sha256": "38efd0b890c12538c3fbe5f0fdb022bc9eea594fe6b9e0355cc8e4331afea3c9",
+   "app_version": "0.8.38"
+  },
+  {
+   "id": "settings.language",
+   "route": "settings#language",
+   "title": "Language",
+   "what": "This edition uses English for the interface, commands and input.",
+   "how": "Use English for dictation. If on-device speech recognition is unavailable, you can type instead.",
+   "interacts_with": [
+    "settings.modes",
+    "settings"
+   ],
+   "wiki": "Settings",
+   "sha256": "2cae92ac899a12eb66fb32d47ccb46787b0f1bfd9598e9ef9e6d613cd57f6870",
+   "app_version": "0.8.38"
+  },
+  {
+   "id": "settings.timezone",
+   "route": "settings#timezone",
+   "title": "Time zone",
+   "what": "Use one time zone for displayed times. The control works without a time zone database.",
+   "how": "Choose your time zone or restore Europe/Warsaw.",
+   "interacts_with": [
+    "settings",
+    "card"
+   ],
+   "wiki": "Time zone",
+   "cmd": [
+    "tz",
+    "tz-set"
+   ],
+   "sha256": "ff022819378cf03073e5343e77e39de7fee106d899b4467993686fef5f3f9d5a",
+   "app_version": "0.8.38"
+  },
+  {
+   "id": "settings.errors",
+   "route": "settings#errors",
+   "title": "Error log",
+   "what": "Review errors from the app and configured service together with their processing stage and context.",
+   "how": "Open the log to inspect an entry. Viewing it removes nothing.",
+   "interacts_with": [
+    "settings.service",
+    "settings"
+   ],
+   "wiki": "Errors and history",
+   "cmd": [
+    "errwatch",
+    "errors"
+   ],
+   "sha256": "6c2e8235f165f07978dce720d35a4f7f5b13327eb18088689a69d05544444758",
+   "app_version": "0.8.38"
+  },
+  {
+   "id": "help",
+   "route": "help",
+   "title": "Help",
+   "what": "Find the wiki, context and app information in one place.",
+   "how": "Choose a tab at the top.",
+   "interacts_with": [
+    "help.wiki",
+    "help.context",
+    "help.about",
+    "help.map"
+   ],
+   "wiki": "Help",
+   "sha256": "f958cf02ad72929ada3a78ec5d96aeafee5044871d01596a6e0f8c7ea68042bb",
+   "app_version": "0.8.38"
+  },
+  {
+   "id": "help.wiki",
+   "route": "help#wiki",
+   "title": "Wiki",
+   "what": "Browse the app guide and ask questions about it.",
+   "how": "Find a section or enter a question.",
+   "interacts_with": [
+    "help",
+    "help.wiki_ask"
+   ],
+   "wiki": "Help and wiki",
+   "sha256": "8025a1c7210cfbb4e9335b623d77ff18e8b5d9f6b1c2d50275edbcb5019814cd",
+   "app_version": "0.8.38"
+  },
+  {
+   "id": "help.context",
+   "route": "help#context",
+   "title": "Context",
+   "what": "See what the model can carry between tasks. Pinned entries remain in place.",
+   "how": "Review the current context. Overflow moves to the log verbatim.",
+   "interacts_with": [
+    "settings.context_mode",
+    "help",
+    "help.context_pending",
+    "help.context_pinned",
+    "help.context_sliding"
+   ],
+   "wiki": "Context",
+   "cmd": [
+    "context"
+   ],
+   "sha256": "33f1b2135143d249f94bbe078b27d5529055c12e800cf4adf63189e76e60938d",
+   "app_version": "0.8.38"
+  },
+  {
+   "id": "help.about",
+   "route": "help#about",
+   "title": "About",
+   "what": "Check the version and third-party credits. Original application code uses PolyForm Noncommercial 1.0.0. Third-party components retain their own licences.",
+   "how": "Open About and expand Licenses to read the included FileExplorer MIT notice.",
+   "interacts_with": [
+    "help"
+   ],
+   "wiki": "About",
+   "sha256": "0da7cab8ebdaa7d543ead847bb8a90183eb21e1d25896b6016d65ea8b8c1da45",
+   "app_version": "0.8.38"
+  },
+  {
+   "id": "help.map",
+   "route": "help#map",
+   "title": "App map",
+   "what": "Browse all question-mark cards by section. Export saves the map. With the service available, Check runs help-check and Walk runs help-walk from the menu across the map.",
+   "how": "Select a card and tap Open to go to its screen and tab.",
+   "interacts_with": [
+    "menu",
+    "help"
+   ],
+   "wiki": "App map",
+   "cmd": [
+    "help-check",
+    "help-walk",
+    "help-import"
+   ],
+   "sha256": "88a08f2a4bce6b02d75235a3b0a8984ab7cca0ab1ee7a3909563ae5610b5b739",
+   "app_version": "0.8.38"
+  },
+  {
+   "id": "tasks",
+   "route": "tasks",
+   "title": "Tasks",
+   "what": "The Tasks tab in Agenda lists phone tasks with filters and statuses.",
+   "how": "Tap a task for details. Use the Agenda tab to return to the board.",
+   "interacts_with": [
+    "agenda",
+    "task",
+    "card",
+    "trash.tasks",
+    "handoffs"
+   ],
+   "wiki": "Tasks",
+   "sha256": "a5988de9bfc26c9dee82f568ac078fd886a826eeaeee64e7d1946f675aade197",
+   "app_version": "0.8.38"
+  },
+  {
+   "id": "idea",
+   "route": "idea/{id}",
+   "title": "Idea details",
+   "what": "Review a local idea’s text, type, time horizon and source.",
+   "how": "Expand Analysis to edit type or horizon. Delete moves the idea to Trash.",
+   "interacts_with": [
+    "ideas",
+    "trash",
+    "idea.edit",
+    "task.quadrant",
+    "result",
+    "idea.analysis",
+    "idea.horizon"
+   ],
+   "wiki": "Idea details",
+   "sha256": "2450f0bc9f8bbf227596709cae148694f3477ddf98c3f348a609356fab972042",
+   "app_version": "0.8.38"
+  },
+  {
+   "id": "idea.analysis",
+   "route": "idea/{id}#analysis",
+   "title": "Idea analysis",
+   "what": "The summary shows the detected entry type, Eisenhower quadrant, any product or deadline, model analysis status and your own horizon and type labels. A phone-only quadrant stays local. Unanalysed entries have been saved but have yet to reach a model.",
+   "how": "Tap Analysis to reveal controls, the entry ID, creation time and source. Tap the quadrant to change it. Select a horizon or type and tap it again to remove the label.",
+   "interacts_with": [
+    "idea",
+    "idea.horizon",
+    "task.quadrant"
+   ],
+   "wiki": "Idea details",
+   "app_version": "0.8.38",
+   "sha256": "b0f7ebccdc8a71657fb310d10873d22fba4e12673d5fa7c05317900f8cd0d2a2"
+  },
+  {
+   "id": "idea.horizon",
+   "route": "idea/{id}#horizon",
+   "title": "Idea horizon",
+   "what": "Tag an idea for quick implementation or a longer horizon. By default neither is selected. This local label appears in the list and Horizon filter. It has no effect on ordering, analysis or Agenda.",
+   "how": "Expand Analysis and select a horizon. Tap it again to clear it.",
+   "interacts_with": [
+    "idea",
+    "idea.analysis",
+    "ideas"
+   ],
+   "wiki": "Idea details",
+   "app_version": "0.8.38",
+   "sha256": "aee336aba66d63c4466b294900b3706fc22e6ff8913cba2d63f65fd7eed3f16d"
+  },
+  {
+   "id": "files.storage",
+   "route": "files#storage",
+   "title": "Storage",
+   "what": "The Storage tab in Files shows local space usage. The app keeps ideas, task_events, errors.jsonl, files-journal.jsonl and cloud-journal.jsonl in app storage. Shared files use /storage/emulated/0/Download/MCC and deleted files use /storage/emulated/0/.MCC-Trash. Termux tasks and results use ~/mcc.",
+   "how": "Inspect usage here. Use Trash for cleanup.",
+   "interacts_with": [
+    "files",
+    "trash"
+   ],
+   "wiki": "Storage",
+   "sha256": "abca1a94dd999d9905d56fb8bf05541370c473d911195749ab84e9b8b0af38c2",
+   "app_version": "0.8.38"
+  },
+  {
+   "id": "settings.profile",
+   "route": "settings#profile",
+   "title": "Profile",
+   "what": "Set the name and signature you use with agents. The phone check and Modes buttons open nearby tabs.",
+   "how": "Open Profile in Settings, enter your details and save.",
+   "interacts_with": [
+    "settings",
+    "settings.modes",
+    "help.about"
+   ],
+   "wiki": "Profile",
+   "sha256": "eb776be7675ba8e7345875ec45aca8246755a31feec0f538cef9fdd7b87fc9c7",
+   "app_version": "0.8.38"
+  },
+  {
+   "id": "settings.modes",
+   "route": "settings#modes",
+   "title": "Modes",
+   "what": "Manage clarification tone, context mode and how the app appends to tasks. Check language and any saved Ledger fingerprint.",
+   "how": "Open Modes in Settings. Use the question mark on each section for details.",
+   "interacts_with": [
+    "settings",
+    "settings.nocall_tone",
+    "settings.context_mode",
+    "settings.append_mode",
+    "settings.language",
+    "settings.ledger_key",
+    "settings.trash_days",
+    "settings.trash_clean"
+   ],
+   "wiki": "Settings",
+   "sha256": "3628f34002e3176f7a943063c528a985667ddebf179ddf7d00a8465740cfe544",
+   "app_version": "0.8.38"
+  },
+  {
+   "id": "settings.ledger_key",
+   "route": "settings#ledger_key",
+   "title": "Ledger key fingerprint",
+   "what": "A fingerprint identifies a key for checking Ledger signatures. The app does not yet verify signatures, so it has no field for a new fingerprint. A future Ledger connection would obtain its key from the first log entry.",
+   "how": "If a previously stored fingerprint appears, you can remove it. See Connectors for connection details.",
+   "interacts_with": [
+    "settings.modes",
+    "task.ledger",
+    "settings"
+   ],
+   "wiki": "Settings",
+   "sha256": "671acbf729e1e722e1ab9097c4fc271bde0fc7b985c4c15725b612cac2302b63",
+   "app_version": "0.8.38"
+  },
+  {
+   "id": "settings.agents",
+   "route": "settings#agents",
+   "title": "Agents",
+   "what": "Agents are systems you configure to handle tasks. No agent is connected by default. A name in the list is only a registration. Each system needs its own Agenda registry and a bus, outbox or manual handoff channel.",
+   "how": "Read the Agenda protocol in Help. Set up the receiving side, then add its roles and channel here. Confirm additions, changes and removals. Restore removed agents from Trash. Retention defaults to 21 days under Settings > Trash cleanup.",
+   "interacts_with": [
+    "settings",
+    "handoffs",
+    "task.exec",
+    "settings.agent_edit",
+    "settings.agent_roles"
+   ],
+   "wiki": "Manage agents",
+   "cmd": [
+    "agents"
+   ],
+   "sha256": "b6a2875a49134cb91536630d481a2ed52779cf04b4647cc1489006fb2ab90678",
+   "app_version": "0.8.38"
+  },
+  {
+   "id": "settings.agent_roles",
+   "route": "settings#agent_roles",
+   "title": "Agent roles",
+   "what": "A splitter turns recordings into tasks. An executor handles a task, a reviewer checks the result, and a witness checks the log. A matching witness check is one of two grounds for closing a task. An Agenda verifier checks that the board reflects completed work.",
+   "how": "Choose at least one role in the agent panel. One system can hold all roles. Separate systems can check each other.",
+   "interacts_with": [
+    "settings",
+    "settings.agents",
+    "settings.agent_edit"
+   ],
+   "wiki": "Manage agents",
+   "app_version": "0.8.38",
+   "sha256": "1549299e5179e0552f62dc1039a8e874e293f7423aad10258818ec75702b0bf1"
+  },
+  {
+   "id": "settings.close_modes",
+   "route": "settings#close_modes",
+   "title": "Who can close tasks",
+   "what": "User only is the default. Tasks stay open until you tap Done, even if an agent reports completion. User rule closes a task when a Ledger completion receipt and a matching witness check are both present. You can still tap Done yourself. Automatic review lets a model close approved work. These closures are labelled and counted separately.",
+   "how": "Choose a mode. Automatic review requires consent in the responsibility dialog. Refresh the mode to read the current service setting.",
+   "interacts_with": [
+    "settings",
+    "task.exec",
+    "settings.close_consent"
+   ],
+   "wiki": "Automatic review",
+   "cmd": [
+    "auto-review-show",
+    "auto-review-set"
+   ],
+   "sha256": "b67833ea9693adefe554b2d2747627712430cdc9c5d6727c85f97a994f036cf2",
+   "app_version": "0.8.38"
+  },
+  {
+   "id": "vocab.passport",
+   "route": "vocab#passport",
+   "title": "Vocabulary passport",
+   "what": "Transfer your vocabulary to another phone in a single passport file.",
+   "how": "Export a passport or load a file. Review the differences and confirm in Apply passport before any changes take effect.",
+   "interacts_with": [
+    "vocab",
+    "vocab.lang_packs"
+   ],
+   "wiki": "Passports",
+   "cmd": [
+    "passport-preview",
+    "passport-export"
+   ],
+   "sha256": "bedf57eb5fc822d88a91d413f0230896e54d201a4b8da17fb9f6ebd23759f66d",
+   "app_version": "0.8.38"
+  },
+  {
+   "id": "vocab.lang_packs",
+   "route": "vocab#lang_packs",
+   "title": "English vocabulary pack",
+   "what": "The English vocabulary pack helps with input when supported by the configured service. Availability depends on your installation.",
+   "how": "Tap Update packages to refresh the list. If the English pack is available and inactive, select it and tap Update pack.",
+   "interacts_with": [
+    "vocab",
+    "vocab.passport"
+   ],
+   "wiki": "Vocabulary packs",
+   "cmd": [
+    "lang-packs",
+    "lang-packs-set"
+   ],
+   "sha256": "9f4d1f6b2ff7c2ee630eabc5254318e2cc4274ee4b19e83904e6d7c0a8eb0698",
+   "app_version": "0.8.38"
+  },
+  {
+   "id": "task.split",
+   "route": "task/{id}#split",
+   "title": "Intent breakdown",
+   "what": "See which parts of the recording became the main task, subtasks and questions.",
+   "how": "Review the breakdown or load a server analysis from a file. Make changes in the intent card.",
+   "interacts_with": [
+    "task",
+    "card"
+   ],
+   "wiki": "Task details",
+   "sha256": "362df86f5b58eb42d7d85cd1295ccfe2c9a1723eca17a3d097135a2e1dd58e86",
+   "app_version": "0.8.38"
+  },
+  {
+   "id": "models.gguf",
+   "route": "models#gguf",
+   "title": "Local GGUF files",
+   "what": "Check model file sizes and device suitability in Download and Download/MCC/models. The app uses the original file in place.",
+   "how": "Choose a .gguf file and assign it to the main model or the helper.",
+   "interacts_with": [
+    "models",
+    "models.helper"
+   ],
+   "wiki": "Models",
+   "sha256": "7b14a3660b481e3cd28ce7f117af6b144a25c7ea8547c4194f0816192abb25ec",
+   "app_version": "0.8.38"
+  },
+  {
+   "id": "settings.trash_days",
+   "route": "settings#trash_days",
+   "title": "Trash retention",
+   "what": "This period applies to categories without their own setting. The default is 21 days. Choose 1 to 3650 days, at least as long as every individual period. Short retention can make it impossible to compare an original request with the result. Trash, tasks and results stay on your phone unless you enable a transfer.",
+   "how": "In Modes, enter the number of days and tap Save to send trash-days to the local service. Choose Default to restore 21 days. If a category requires a longer period, the message identifies it.",
+   "interacts_with": [
+    "settings.modes",
+    "settings.trash_clean",
+    "trash",
+    "settings"
+   ],
+   "wiki": "Trash retention",
+   "cmd": [
+    "trash-days"
+   ],
+   "sha256": "10b88338db9fbb042f6bba79430c2d12b70821aa749cdeabb387cfcc615ebecc",
+   "app_version": "0.8.38"
+  },
+  {
+   "id": "settings.trash_clean",
+   "route": "settings#trash_clean",
+   "title": "Trash cleanup",
+   "what": "Each category has its own cleanup period of 1 to 3650 days, initially 21 days. It cannot exceed the general retention period. Automatic cleanup is off by default. Supported categories have separate switches. Others require manual cleanup.",
+   "how": "Enter a period and save it. Clear expired permanently removes only older items. The service uses trash-kinds and trash-clean --by=user. Check the category and expiry dates before confirming.",
+   "interacts_with": [
+    "settings.trash_days",
+    "settings.trash_kind_mcc",
+    "settings.trash_kind_exec",
+    "settings.trash_kind_task",
+    "settings.trash_kind_app",
+    "settings.trash_kind_revisions",
+    "settings.trash_kind_agents",
+    "settings.trash_kind_vocab",
+    "settings.trash_kind_ideas",
+    "settings.trash_kind_files",
+    "settings.trash_auto_mcc",
+    "settings.trash_auto_exec",
+    "settings.trash_auto_task",
+    "settings.trash_auto_app",
+    "settings.trash_auto_ideas",
+    "settings.trash_auto_files",
+    "settings.automate_all",
+    "settings.trash_pending",
+    "settings"
+   ],
+   "wiki": "Trash retention",
+   "cmd": [
+    "trash-kinds",
+    "trash-clean",
+    "trash-auto"
+   ],
+   "sha256": "de340bdb3e2d5295c36138b59c3af1e4028622d54396a85e6752d42fc10ca708",
+   "app_version": "0.8.38"
+  },
+  {
+   "id": "settings.trash_auto_mcc",
+   "route": "settings#trash_auto_mcc",
+   "title": "Automatic cleanup of service trash",
+   "what": "At Termux service startup, this option permanently removes expired items from ~/mcc/trash. Newer items stay. The default is off.",
+   "how": "Toggle the category under Trash cleanup. The change applies at the next startup. When disabled, use Clear expired to remove expired items manually.",
+   "interacts_with": [
+    "settings.trash_clean",
+    "settings.trash_kind_mcc",
+    "settings"
+   ],
+   "wiki": "Trash cleanup",
+   "cmd": [
+    "trash-auto"
+   ],
+   "sha256": "8dc7a22ab5a24174e22efb8b76243c807f2ad91b799247d7b0214ac9ceac2613",
+   "app_version": "0.8.38"
+  },
+  {
+   "id": "settings.trash_auto_exec",
+   "route": "settings#trash_auto_exec",
+   "title": "Automatic cleanup of execution files",
+   "what": "At Termux service startup, this option permanently removes expired drafts and results from ~/mcc/exec-trash. It is off by default.",
+   "how": "Toggle execution cleanup under Trash cleanup. The setting applies at the next startup. When disabled, expired files remain until you clear them.",
+   "interacts_with": [
+    "settings.trash_clean",
+    "settings.trash_kind_exec",
+    "settings"
+   ],
+   "wiki": "Trash cleanup",
+   "cmd": [
+    "trash-auto"
+   ],
+   "sha256": "3f28a7c453aa76793e126ef845c397dc3f8230c7dd9e6b5128ca9c700455885f",
+   "app_version": "0.8.38"
+  },
+  {
+   "id": "settings.trash_auto_task",
+   "route": "settings#trash_auto_task",
+   "title": "Automatic cleanup of Agenda tasks",
+   "what": "At Termux service startup, this option permanently removes expired deleted tasks. Pending deletion requests are exempt. Cleanup is off by default.",
+   "how": "Toggle the Agenda tasks category under Trash cleanup. The setting applies at the next startup. Use Clear expired for manual cleanup.",
+   "interacts_with": [
+    "settings.trash_clean",
+    "settings.trash_kind_task",
+    "settings"
+   ],
+   "wiki": "Trash cleanup",
+   "cmd": [
+    "trash-auto"
+   ],
+   "sha256": "6fae8f5c8928bbcc9385fb837e64cc404cf4b69a7bbe2b42d88d0a1a6e16ccc0",
+   "app_version": "0.8.38"
+  },
+  {
+   "id": "settings.trash_auto_app",
+   "route": "settings#trash_auto_app",
+   "title": "Automatic cleanup of app entries in the service",
+   "what": "At Termux service startup, this option permanently removes expired app entries from service trash. Newer items stay. The default is off.",
+   "how": "Toggle app entry cleanup under Trash cleanup. The setting applies at the next startup. When disabled, expired entries remain until manually cleared.",
+   "interacts_with": [
+    "settings.trash_clean",
+    "settings.trash_kind_app",
+    "settings"
+   ],
+   "wiki": "Trash cleanup",
+   "cmd": [
+    "trash-auto"
+   ],
+   "sha256": "47685f181837fe84756bdbaba8e2d477b105327d249a626a6c9d05eb25a15f77",
+   "app_version": "0.8.38"
+  },
+  {
+   "id": "settings.trash_auto_ideas",
+   "route": "settings#trash_auto_ideas",
+   "title": "Automatic cleanup of ideas and local tasks",
+   "what": "At app startup, this option permanently removes expired ideas and tasks from local Trash. Newer entries stay. The default is off.",
+   "how": "Toggle local idea and task cleanup under Trash cleanup. The change applies at the next app startup. Use Clear expired for manual cleanup.",
+   "interacts_with": [
+    "settings.trash_clean",
+    "settings.trash_kind_ideas",
+    "settings"
+   ],
+   "wiki": "Trash cleanup",
+   "sha256": "5a4290d3140122010d410c40a8a8b391ad3a53bf08d6055f393ec95a48cbcd20",
+   "app_version": "0.8.38"
+  },
+  {
+   "id": "settings.trash_auto_files",
+   "route": "settings#trash_auto_files",
+   "title": "Automatic file cleanup",
+   "what": "At app startup, this option permanently removes expired files in .MCC-Trash. It is off by default. Without All files access the app skips cleanup and records the reason in the automation log.",
+   "how": "Toggle the category under Trash cleanup. To enable access, use the permission prompt in Trash cleanup or file trash. Check the log after startup.",
+   "interacts_with": [
+    "settings.trash_clean",
+    "settings.trash_kind_files",
+    "settings"
+   ],
+   "wiki": "Trash cleanup",
+   "sha256": "ac69a805f2c956e8b8d945c140fd2d3d6f6c68fcd24f4a2573a2cc1ae809fa07",
+   "app_version": "0.8.38"
+  },
+  {
+   "id": "settings.automate_all",
+   "route": "settings#automate_all",
+   "title": "Automate all",
+   "what": "This switch enables every supported automatic cleanup category. The app proceeds without confirmation, records decisions, results and errors in the local automation log and continues after errors. You are responsible for the outcome. It does not enable sending logs, cloud requests, transcripts or remote access.",
+   "how": "Review the warning at the top of General settings before enabling. Check the automation log below. You can switch automation off globally or per category.",
+   "interacts_with": [
+    "settings.trash_clean",
+    "settings.trash_pending",
+    "settings.trash_auto_mcc",
+    "settings.trash_auto_exec",
+    "settings.trash_auto_task",
+    "settings.trash_auto_app",
+    "settings.trash_auto_ideas",
+    "settings.trash_auto_files",
+    "settings"
+   ],
+   "wiki": "Settings",
+   "cmd": [
+    "trash-auto"
+   ],
+   "sha256": "a121253f33ca4f7f7368ec52656c892678c24b205e2628ae87afbf0b519bd8ff",
+   "app_version": "0.8.38"
+  },
+  {
+   "id": "settings.trash_pending",
+   "route": "settings#trash_pending",
+   "title": "Expired items awaiting your decision",
+   "what": "If automatic cleanup is off, expired items stay until you decide. The service reports pending categories through pending_decision in trash-kinds. Agenda deletion requests never expire on this timer.",
+   "how": "Review the count. Choose Clear to permanently remove expired entries in this category only, or Keep to leave them untouched.",
+   "interacts_with": [
+    "settings.trash_clean",
+    "settings.automate_all",
+    "settings"
+   ],
+   "wiki": "Trash cleanup",
+   "cmd": [
+    "trash-kinds",
+    "trash-clean"
+   ],
+   "sha256": "d029208ed0089e2bb7096e7919633d795a894f8936e6f7896e63b6e2cb84a720",
+   "app_version": "0.8.38"
+  },
+  {
+   "id": "settings.trash_kind_mcc",
+   "route": "settings#trash_kind_mcc",
+   "title": "Service trash",
+   "what": "Deleted entries and undone edits are kept in ~/mcc/trash in Termux for recovery and comparison with results.",
+   "how": "Save a period of 1 to 3650 days. The default is 21. Clear expired permanently removes only older items.",
+   "interacts_with": [
+    "settings.trash_clean",
+    "settings"
+   ],
+   "wiki": "Trash retention",
+   "cmd": [
+    "trash-days",
+    "trash-clean"
+   ],
+   "sha256": "c414883d60e20f7b2927cf39befa54a135f82017b761c48744c19d364ec771d7",
+   "app_version": "0.8.38"
+  },
+  {
+   "id": "settings.trash_kind_exec",
+   "route": "settings#trash_kind_exec",
+   "title": "Execution trash",
+   "what": "Recover removed results and drafts or review work in ~/mcc/exec-trash/<id> and its meta.json.",
+   "how": "Save a period of 1 to 3650 days. The default is 21. Clear expired permanently removes only older items.",
+   "interacts_with": [
+    "settings.trash_clean",
+    "settings"
+   ],
+   "wiki": "Trash retention",
+   "cmd": [
+    "trash-kinds",
+    "trash-clean"
+   ],
+   "sha256": "145a60e34eda5e05bbb182ba21f20311d5ed918e3a066afe3331a2eaf6476e35",
+   "app_version": "0.8.38"
+  },
+  {
+   "id": "settings.trash_kind_task",
+   "route": "settings#trash_kind_task",
+   "title": "Agenda task trash",
+   "what": "Deleted Agenda tasks use the mcc-task-trash-1 format and the task_trash marker in ~/mcc/capture/queue. Restore a task to compare it with its result.",
+   "how": "Save a period of 1 to 3650 days. The default is 21. Clear expired permanently removes only older items.",
+   "interacts_with": [
+    "settings.trash_clean",
+    "settings"
+   ],
+   "wiki": "Trash retention",
+   "cmd": [
+    "trash-kinds",
+    "trash-clean"
+   ],
+   "sha256": "e3872abd7fc13d84e399d24fdab0658bcbaac069cd5672cf2ecc9677304dd421",
+   "app_version": "0.8.38"
+  },
+  {
+   "id": "settings.trash_kind_app",
+   "route": "settings#trash_kind_app",
+   "title": "App entry trash in the service",
+   "what": "The service marks removed app entries with app_trash and trashed_at. The trash_until field records their expiry. You can recover them before permanent removal.",
+   "how": "Save a period of 1 to 3650 days. The default is 21. Clear expired permanently removes only older items.",
+   "interacts_with": [
+    "settings.trash_clean",
+    "settings"
+   ],
+   "wiki": "Trash retention",
+   "cmd": [
+    "trash-kinds",
+    "trash-clean"
+   ],
+   "sha256": "e91db74bad053d4e397f839172eb91b60a9af0dbf25f18034ad3cc7f9c330c79",
+   "app_version": "0.8.38"
+  },
+  {
+   "id": "settings.trash_kind_revisions",
+   "route": "settings#trash_kind_revisions",
+   "title": "Undone additions",
+   "what": "An append-undo operation puts a revision in ~/mcc/trash/revisions so you can restore it and review the task’s edit history.",
+   "how": "Save a period of 1 to 3650 days. The default is 21. Clear expired permanently removes only older items.",
+   "interacts_with": [
+    "settings.trash_clean",
+    "settings"
+   ],
+   "wiki": "Trash retention",
+   "cmd": [
+    "trash-kinds",
+    "trash-clean"
+   ],
+   "sha256": "93af5eb2d965ab1bf700eb27905c2086aee80f1af0cd12b9807130043fc36681",
+   "app_version": "0.8.38"
+  },
+  {
+   "id": "settings.trash_kind_agents",
+   "route": "settings#trash_kind_agents",
+   "title": "Removed agents",
+   "what": "The directory ~/mcc/agents-trash stores removed agent descriptions so you can recover an agent and its settings.",
+   "how": "Save a period of 1 to 3650 days. The default is 21. Clear expired permanently removes only older items.",
+   "interacts_with": [
+    "settings.trash_clean",
+    "settings"
+   ],
+   "wiki": "Trash retention",
+   "cmd": [
+    "trash-kinds",
+    "trash-clean"
+   ],
+   "sha256": "e7759770079a85e4bc9c947262d37a693ae2aa095170e2dec13b8e786b884826",
+   "app_version": "0.8.38"
+  },
+  {
+   "id": "settings.trash_kind_vocab",
+   "route": "settings#trash_kind_vocab",
+   "title": "Removed vocabulary",
+   "what": "The directory ~/mcc/trash/vocab stores deleted terms and their alternative spellings for recovery.",
+   "how": "Save a period of 1 to 3650 days. The default is 21. Clear expired permanently removes only older items.",
+   "interacts_with": [
+    "settings.trash_clean",
+    "settings"
+   ],
+   "wiki": "Trash retention",
+   "cmd": [
+    "trash-kinds",
+    "trash-clean"
+   ],
+   "sha256": "1ebccd68c8309bfe56ca1c43a8f3030f0050cd9e8d7f83ee19370a765a8af0fa",
+   "app_version": "0.8.38"
+  },
+  {
+   "id": "settings.trash_kind_ideas",
+   "route": "settings#trash_kind_ideas",
+   "title": "Local idea and task trash",
+   "what": "If the bridge cannot manage deletion, the app records a trashed event locally. You can restore the idea with its title and history.",
+   "how": "Save a period of 1 to 3650 days. The default is 21. Clear expired permanently removes only older items.",
+   "interacts_with": [
+    "settings.trash_clean",
+    "settings"
+   ],
+   "wiki": "Trash retention",
+   "sha256": "87c7a450b14e7c4341056cbc94bb01893bf29b8bda47938973fa6db7310d9b4c",
+   "app_version": "0.8.38"
+  },
+  {
+   "id": "settings.trash_kind_files",
+   "route": "settings#trash_kind_files",
+   "title": "Shared file trash",
+   "what": "Files removed in Files go to /storage/emulated/0/.MCC-Trash. The files and info folders hold the content and deletion details needed to restore the original location.",
+   "how": "Save a period of 1 to 3650 days. The default is 21. Clear expired permanently removes only older items.",
+   "interacts_with": [
+    "settings.trash_clean",
+    "settings"
+   ],
+   "wiki": "Trash retention",
+   "sha256": "c2733a33b547c00ed5383a2e6d6c318e4e5a96145be74abc87761da8898cd5ff",
+   "app_version": "0.8.38"
+  },
+  {
+   "id": "settings.close_consent",
+   "route": "settings#close_consent",
+   "title": "Automatic review consent",
+   "what": "Before a model can close tasks, this dialog shows which model is responsible and where it can act. Its closures are labelled as closed by a model.",
+   "how": "Review the scope. To accept, check the consent box and tap Enable. Cancel leaves the mode unchanged.",
+   "interacts_with": [
+    "settings.close_modes",
+    "settings"
+   ],
+   "wiki": "Automatic review",
+   "cmd": [
+    "auto-review-set"
+   ],
+   "sha256": "0f1e851605847ef2047c4919ab89a810ad7637cc3d330e4025fec7679e4da37e",
+   "app_version": "0.8.38"
+  },
+  {
+   "id": "settings.cloud_consent",
+   "route": "settings#cloud_consent",
+   "title": "Cloud consent",
+   "what": "The dialog identifies the destination before a supported cloud stage sends data. The local cloud-journal.jsonl file records call time, address and size. It excludes the key and text.",
+   "how": "Review the destination and choose whether to agree. Revoke consent on the Cloud tab.",
+   "interacts_with": [
+    "settings.cloud",
+    "settings"
+   ],
+   "wiki": "Settings",
+   "sha256": "8c8f455e8dd3bc158cbdb0b0ce59bf829b875694175e1c3dbba6756d36054829",
+   "app_version": "0.8.38"
+  },
+  {
+   "id": "settings.termux_autostart",
+   "route": "settings#termux_autostart",
+   "title": "Allow Termux commands",
+   "what": "The app needs one-time setup to run commands in Termux. This includes allow-external-apps, termux-setup-storage and battery settings.",
+   "how": "Follow the steps in order. This command setup does not require Termux:Boot.",
+   "interacts_with": [
+    "settings.service",
+    "settings.termux",
+    "settings"
+   ],
+   "wiki": "Service and startup",
+   "sha256": "dcc490f90bc54458db25f01923696c1ed3c97682ba7ab4601e6090d9bc3c3a8c",
+   "app_version": "0.8.38"
+  },
+  {
+   "id": "settings.termux_new",
+   "route": "settings#termux_new",
+   "title": "First use of Termux",
+   "what": "A new Termux installation needs packages and permissions before you can use Start all.",
+   "how": "Complete the steps in this section in order, then check the phone.",
+   "interacts_with": [
+    "settings.termux",
+    "voice.raise_all",
+    "settings"
+   ],
+   "wiki": "Service and startup",
+   "sha256": "d3552fbd5568ee17ed34eee881107c4fe0c6ca7670a1005468987bfa608f9e05",
+   "app_version": "0.8.38"
+  },
+  {
+   "id": "settings.phone_check",
+   "route": "settings#phone_check",
+   "title": "Phone check",
+   "what": "Check Termux, the selected model, the bridge and required permissions.",
+   "how": "Tap Check and follow the instructions for any flagged items.",
+   "interacts_with": [
+    "settings.termux",
+    "settings.bridge",
+    "settings"
+   ],
+   "wiki": "Settings",
+   "cmd": [
+    "start-check"
+   ],
+   "sha256": "0e31e7bdc6b2c1e3ce34eb0f8d0562a02dbd985fbf05dcceb914fef9107a74e8",
+   "app_version": "0.8.38"
+  },
+  {
+   "id": "settings.recording",
+   "route": "settings#recording",
+   "title": "Recording settings",
+   "what": "Choose recording length and what happens afterwards. You can move Opus files older than one day from Download/MCC to the app’s recording trash. Only this app shows them. They share the file trash retention period, initially 21 days. Expired recordings are removed automatically only if file cleanup is enabled.",
+   "how": "Restore returns a recording to Download/MCC under an available name without overwriting anything. Delete permanently requires confirmation. Android system trash only shows older recordings stored there.",
+   "interacts_with": [
+    "settings.speech",
+    "voice",
+    "settings"
+   ],
+   "wiki": "Settings",
+   "sha256": "5cf4f76eaa16ef8aff0f5a8301ce643fd16f91ed8a457d4d6b4495bca148a0e3",
+   "app_version": "0.8.38"
+  },
+  {
+   "id": "settings.connections",
+   "route": "settings#connections",
+   "title": "Connections",
+   "what": "Connectors manages external services. Internal components such as Coura, Meta-Coura and Ledger do not appear in that list. Check the Coura mailbox under Diagnostics on this screen.",
+   "how": "Tap Open Connectors to manage available integrations.",
+   "interacts_with": [
+    "settings.cloud",
+    "settings"
+   ],
+   "wiki": "Settings",
+   "sha256": "ebfa62876cbe19c577c88558a8779e4c53cd3ec1470997bb80e0957d591da845",
+   "app_version": "0.8.38"
+  },
+  {
+   "id": "settings.stuck",
+   "route": "settings#stuck",
+   "title": "When a task is stuck",
+   "what": "Agenda flags a task after it stays at the same stage for the selected time. Presets range from 4 to 168 hours. A previously saved number of hours stays in effect.",
+   "how": "Choose 4, 8, 24, 48, 72 or 168 hours, or choose Custom and save 0 to 999 hours and 0 to 59 minutes. The total must be positive.",
+   "interacts_with": [
+    "settings",
+    "agenda"
+   ],
+   "wiki": "Settings",
+   "sha256": "fd8595eb3e64822f7507f0d28ed97b893332a246535005ebc9f28a86930518a3",
+   "app_version": "0.8.38"
+  },
+  {
+   "id": "settings.board_check",
+   "route": "settings#board_check",
+   "title": "Agenda refresh interval",
+   "what": "While Agenda is open, it checks the current board, task or step every five seconds by default.",
+   "how": "Choose a longer interval up to 15 minutes. In Manual mode, checks happen only when you open the screen or tap Refresh.",
+   "interacts_with": [
+    "settings",
+    "our_agenda"
+   ],
+   "wiki": "Settings",
+   "sha256": "6cf1a9de13f3f5b49b0f7ceb4352d7edb9df821945b167459e834499182e3ac9",
+   "app_version": "0.8.38"
+  },
+  {
+   "id": "settings.logs",
+   "route": "settings#errors",
+   "title": "Send logs",
+   "what": "The app collects the past hour of logs and filters tokens, keys and passwords. It adds ~/mcc logs only if the service responds. App logs can be saved without Termux. The archive goes to Download/MCC, then the app’s logs folder or internal logs-out as fallbacks. A message shows the path or failure reason.",
+   "how": "Tap Send logs. The archive stays local unless you connected your own GitHub repository and enabled log delivery. In that case the app commits it to the logs branch. You control access to that repository. Termux does not upload logs or read ~/mcc/gh_token.",
+   "interacts_with": [
+    "settings.github",
+    "settings.errors",
+    "settings"
+   ],
+   "wiki": "Logs",
+   "cmd": [
+    "logs"
+   ],
+   "sha256": "7de13eab982e1f76ca3f480e90a4c9089a820147fdcbd8a299da7cc3f03d94f3",
+   "app_version": "0.8.38"
+  },
+  {
+   "id": "connectors",
+   "route": "connectors",
+   "title": "Connectors",
+   "what": "Each supported external service has its own tab. Use the GitHub tab to configure a personal repository and token for log delivery.",
+   "how": "Choose a service tab. Add connector lists supported integrations and opens the one you select.",
+   "interacts_with": [
+    "settings.github",
+    "menu"
+   ],
+   "wiki": "Connectors",
+   "app_version": "0.8.38",
+   "sha256": "85f5f80bd3f6fde66b42c21d476d5f37cb365c487bdc770486cfb5bf3a84563f"
+  },
+  {
+   "id": "settings.github",
+   "route": "connectors#github",
+   "title": "Connect your GitHub repository",
+   "what": "Your repository name and token stay on the phone. Android Keystore protects the token, which is hidden after entry and excluded from logs. Log uploads use mcc-logs on the logs branch, created on first upload. The limit is 50 MB. A private repository is preferable.",
+   "how": "In Connectors > GitHub, enter owner/repo and your token, then connect. Separately enable sending logs to your GitHub. Review the responsibility notice before you confirm.",
+   "interacts_with": [
+    "settings.logs",
+    "connectors"
+   ],
+   "wiki": "Connectors",
+   "sha256": "585c722362ae8ce488f608d4e56211aafbdb8d06b42832f27a592ad04b2bb761",
+   "app_version": "0.8.38"
+  },
+  {
+   "id": "settings.speech",
+   "route": "settings#speech",
+   "title": "Speech recognition",
+   "what": "Choose an available transcription method on the phone or through a configured service. Google cloud recognition sends audio off the phone.",
+   "how": "Review where your audio will go before selecting a method.",
+   "interacts_with": [
+    "settings.recording",
+    "voice",
+    "settings"
+   ],
+   "wiki": "Settings",
+   "sha256": "4ff466d3d637c6407404a61f8a562dccbd80e61b50267b868386bf8de0435eb1",
+   "app_version": "0.8.38"
+  },
+  {
+   "id": "settings.termux",
+   "route": "settings#termux",
+   "title": "Termux status",
+   "what": "Check whether Termux is installed and whether the app can issue commands.",
+   "how": "Follow the suggested action if a check fails.",
+   "interacts_with": [
+    "settings.termux_new",
+    "settings.termux_autostart",
+    "settings"
+   ],
+   "wiki": "Service and startup",
+   "sha256": "ea78c5609fb93be203509e6af7a99ab2bb523724309692cb5c88d6d717c1cf0f",
+   "app_version": "0.8.38"
+  },
+  {
+   "id": "settings.bridge",
+   "route": "settings#bridge",
+   "title": "App bridge",
+   "what": "Check whether the bridge to the service is running and which port it uses.",
+   "how": "Choose Install bridge or Update bridge. Start all on Capture also handles bridge setup when needed.",
+   "interacts_with": [
+    "voice.raise_all",
+    "settings.mcp",
+    "settings"
+   ],
+   "wiki": "Service and startup",
+   "sha256": "e26fb26f941775191f0d6158e32a020df812c19c2d0da55c69eb03b661680158",
+   "app_version": "0.8.38"
+  },
+  {
+   "id": "settings.mcp",
+   "route": "settings#mcp",
+   "title": "Service on port 8765",
+   "what": "See whether the configured server responds and which version is running. In HTTP token mode, anyone with access to the phone’s port and the token in ~/mcc/token can connect.",
+   "how": "If a configured server is unavailable, check its settings and tap Start all. Keep the token private.",
+   "interacts_with": [
+    "voice.raise_all",
+    "settings.bridge",
+    "settings"
+   ],
+   "wiki": "Service and startup",
+   "sha256": "6f19029a78f49d08e64d63a869e6d0e37c3b5374dd17cd8ece98a2b2f5408ca7",
+   "app_version": "0.8.38"
+  },
+  {
+   "id": "settings.suggest",
+   "route": "settings#suggest",
+   "title": "Suggest tasks from recordings",
+   "what": "When enabled, intent cards include model suggestions. When disabled, the app keeps only tasks you explicitly request.",
+   "how": "Toggle Suggest tasks in Settings.",
+   "interacts_with": [
+    "card.suggestions",
+    "settings"
+   ],
+   "wiki": "Intent card",
+   "cmd": [
+    "suggest"
+   ],
+   "sha256": "289b2da33430d5fd027c11274d3f4508d77aa252df3ef7428dfdabaad1738176",
+   "app_version": "0.8.38"
+  },
+  {
+   "id": "voice.failed",
+   "route": "voice#failed",
+   "title": "Recording could not be processed",
+   "what": "Capture displays a reason and details when a recording does not reach the card stage.",
+   "how": "Review the reason, tap Close and try again when ready.",
+   "interacts_with": [
+    "voice",
+    "settings.errors"
+   ],
+   "wiki": "Capture",
+   "sha256": "1d0769db45f65973c8f7896ca15bf2b6f9b9880d23424b506bdd5f25d662b2b8",
+   "app_version": "0.8.38"
+  },
+  {
+   "id": "voice.status",
+   "route": "voice#status",
+   "title": "Phone status",
+   "what": "Check the availability of the model, bridge and local service.",
+   "how": "If a configured component is down, tap Start all.",
+   "interacts_with": [
+    "voice.raise_all",
+    "settings.mcp",
+    "voice"
+   ],
+   "wiki": "Capture",
+   "sha256": "e4c112219f46917317dd1e2c41db35e1625564ce3830b37c328ab9b807950ec2",
+   "app_version": "0.8.38"
+  },
+  {
+   "id": "card.suggestions",
+   "route": "card/{id}#suggestions",
+   "title": "Suggestions",
+   "what": "A suggestion on an intent card only becomes a task when you accept it.",
+   "how": "Tap Make a task to create a task or Reject to remove the suggestion.",
+   "interacts_with": [
+    "card",
+    "settings.suggest"
+   ],
+   "wiki": "Intent card",
+   "cmd": [
+    "suggestion-accept",
+    "suggestion-reject"
+   ],
+   "sha256": "acbd51e9d9734de0c9d3cb04dfed8f8a321a62369206557d0fc2709674ecc1ec",
+   "app_version": "0.8.38"
+  },
+  {
+   "id": "help.wiki_ask",
+   "route": "help#wiki_ask",
+   "title": "Ask the wiki",
+   "what": "When available, the lightweight model answers from the matching section and links to the source.",
+   "how": "Enter a question and tap Ask. Choose Open section to read the original.",
+   "interacts_with": [
+    "help.wiki",
+    "help"
+   ],
+   "wiki": "Help and wiki",
+   "cmd": [
+    "ask"
+   ],
+   "sha256": "880f8d5652c5d9de082ae79bc9d7f4c9d6be627d64e21e3b658b9dc10a2a67a2",
+   "app_version": "0.8.38"
+  },
+  {
+   "id": "help.context_pending",
+   "route": "help#context_pending",
+   "title": "Pending decisions",
+   "what": "Review requests to unpin context entries, including who proposed the change and when.",
+   "how": "Confirm or reject each request separately.",
+   "interacts_with": [
+    "help.context",
+    "help"
+   ],
+   "wiki": "Context",
+   "sha256": "6d454cbc78c2b4a0b5227663f6bae5d7dc9e1c405d14a810ab932df1dfaf4dc0",
+   "app_version": "0.8.38"
+  },
+  {
+   "id": "help.context_pinned",
+   "route": "help#context_pinned",
+   "title": "Pinned context",
+   "what": "See entries that remain in context and how many tokens they use. Rolling entries cannot displace them.",
+   "how": "Review the list. This view is read-only.",
+   "interacts_with": [
+    "help.context",
+    "help"
+   ],
+   "wiki": "Context",
+   "sha256": "04ec84e21c655bc4bae8bd8c70a443954974d64e62a5bdc7d5adbed9d8594e43",
+   "app_version": "0.8.38"
+  },
+  {
+   "id": "help.context_sliding",
+   "route": "help#context_sliding",
+   "title": "Rolling context",
+   "what": "This part of the context holds recent entries and summaries.",
+   "how": "Expand the rolling context to see the list.",
+   "interacts_with": [
+    "help.context",
+    "help"
+   ],
+   "wiki": "Context",
+   "sha256": "8ded4c8709afb2cafc35e50692ea5d6159a243fdf0177e43addef58f10230b0f",
+   "app_version": "0.8.38"
+  },
+  {
+   "id": "files.conflict",
+   "route": "files#conflict",
+   "title": "File name conflict",
+   "what": "A file with the same name already exists at the copy or move destination.",
+   "how": "Choose Skip, Keep both, Replace or Cancel. Replace moves the previous file to the app’s file trash.",
+   "interacts_with": [
+    "files",
+    "trash.files"
+   ],
+   "wiki": "Files",
+   "sha256": "96e16f117c45d61d1e878cf43ffbe57234d75167ad67d8f135a12a3cd45ae32f",
+   "app_version": "0.8.38"
+  },
+  {
+   "id": "files.progress",
+   "route": "files#progress",
+   "title": "Copy or move progress",
+   "what": "Track the current file operation.",
+   "how": "Tap Cancel to stop after the current file.",
+   "interacts_with": [
+    "files"
+   ],
+   "wiki": "Files",
+   "sha256": "47470881164cf7c3a8803edceb97174cfa37a6e2063d31249d17704da471b37e",
+   "app_version": "0.8.38"
+  },
+  {
+   "id": "files.rename",
+   "route": "files#rename",
+   "title": "Rename",
+   "what": "Choose a new file or folder name. If the name already exists, the app leaves the other item intact.",
+   "how": "Enter a name and tap Rename.",
+   "interacts_with": [
+    "files"
+   ],
+   "wiki": "Files",
+   "sha256": "1b62b50bc1b681b16f44cc64671827628f58136bf27cd1c14f2f158d0f4f1d58",
+   "app_version": "0.8.38"
+  },
+  {
+   "id": "files.mkdir",
+   "route": "files#mkdir",
+   "title": "New folder",
+   "what": "Create a folder in the current directory.",
+   "how": "Enter a folder name and tap Create.",
+   "interacts_with": [
+    "files"
+   ],
+   "wiki": "Files",
+   "sha256": "635a48c80536a872758d59d7f7b989e008cd3c11798d1e1b6ccd1cf52d773d15",
+   "app_version": "0.8.38"
+  },
+  {
+   "id": "files.to_trash",
+   "route": "files#to_trash",
+   "title": "Move files to Trash",
+   "what": "The confirmation dialog lists files to move to the app’s file trash. Retention defaults to 21 days.",
+   "how": "Tap Move to Trash. To recover a file, open the Files tab in Trash.",
+   "interacts_with": [
+    "files",
+    "trash.files",
+    "settings.trash_days"
+   ],
+   "wiki": "Shared file trash",
+   "sha256": "0ac2c17152030c09e61209d6c08c903e46b98d187dc140088fc28709de4bd7e9",
+   "app_version": "0.8.38"
+  },
+  {
+   "id": "files.install",
+   "route": "files#install",
+   "title": "Allow APK installation",
+   "what": "Android can require permission to install unknown apps from this source.",
+   "how": "For an APK you trust, open Android settings, grant permission for this source, return and tap the file again.",
+   "interacts_with": [
+    "files"
+   ],
+   "wiki": "Files",
+   "sha256": "695692d0a65a04505f4e2dd8937d8ae45cae8f750c3a11b8e24e91103e34fbce",
+   "app_version": "0.8.38"
+  },
+  {
+   "id": "files.sort_confirm",
+   "route": "files#sort_confirm",
+   "title": "Confirm file sorting",
+   "what": "Review how many selected files will move. Sorting does not delete files.",
+   "how": "Tap Sort to move the files. Use Undo to reverse the move.",
+   "interacts_with": [
+    "files.sort",
+    "files"
+   ],
+   "wiki": "File plans",
+   "cmd": [
+    "files-plan"
+   ],
+   "sha256": "6754e4508fca1db15e8bc5c23bdfb8edf195883b4fad2f70b02a355b2f627939",
+   "app_version": "0.8.38"
+  },
+  {
+   "id": "task.correct",
+   "route": "task/{id}#correct",
+   "title": "Correct a transcript",
+   "what": "Correct the full transcript or a recognised word. Saving creates a new revision and keeps the original text.",
+   "how": "Edit the text or spelling and tap Save or Done.",
+   "interacts_with": [
+    "task",
+    "vocab"
+   ],
+   "wiki": "Task details",
+   "sha256": "b95a6954db36ee631bf3f71ebd778ff92424a1af4f31b002f56efce87ed50737",
+   "app_version": "0.8.38"
+  },
+  {
+   "id": "task.confirm",
+   "route": "task/{id}#confirm",
+   "title": "Confirm a recording action",
+   "what": "These dialogs cover taking work, sending to Coura again or cancelling an entry. Coura is the phone mailbox. Its receipt confirms delivery to the mailbox only. Reading and execution require separate evidence.",
+   "how": "Read what will happen, then confirm or cancel.",
+   "interacts_with": [
+    "task",
+    "handoffs"
+   ],
+   "wiki": "Task details",
+   "sha256": "6281ead39e522ed40c3a0d7292ba4991e1d44e9db9b465e9d3eb960f6cfe3a73",
+   "app_version": "0.8.38"
+  },
+  {
+   "id": "task.delete",
+   "route": "task/{id}#delete",
+   "title": "Confirm deletion",
+   "what": "Before you delete a recording or task, the dialog shows its destination and retention period. The default is 21 days.",
+   "how": "Tap Delete to move the item to Trash, where it can be restored. If deletion is unavailable, read the reason and dismiss the message.",
+   "interacts_with": [
+    "task",
+    "trash.tasks",
+    "settings.trash_days"
+   ],
+   "wiki": "Delete a task",
+   "sha256": "9158dcb49bf519c90eb63911a0278607a7b9d086db3d33b8a01fb48305852b8e",
+   "app_version": "0.8.38"
+  },
+  {
+   "id": "task.quadrant",
+   "route": "task/{id}#quadrant",
+   "title": "Eisenhower quadrant",
+   "what": "Classify a task by importance and urgency. A manual selection stays on the phone.",
+   "how": "Choose a quadrant or return to the service’s classification.",
+   "interacts_with": [
+    "task",
+    "idea",
+    "agenda"
+   ],
+   "wiki": "Task details",
+   "sha256": "2087bfaa33c9d19ea8c6fa94b7bc67ff30fa15525bdcf9fa3f25955b4271ff5f",
+   "app_version": "0.8.38"
+  },
+  {
+   "id": "idea.edit",
+   "route": "idea/{id}#edit",
+   "title": "Idea text, title and type",
+   "what": "New ideas stay in the app, encrypted with a key protected by Android Keystore. They do not go to the service, Termux or Download/MCC. Local titles and types are encrypted too. Editing them preserves the original service text.",
+   "how": "Enter an idea, change its title or create a type. Tap Save or Done.",
+   "interacts_with": [
+    "idea",
+    "ideas",
+    "result"
+   ],
+   "wiki": "Idea details",
+   "sha256": "179195cfcca12e5af68903f5b4ca2d2f63e42c2268b6b940373bc9249cf53235",
+   "app_version": "0.8.38"
+  },
+  {
+   "id": "vocab.term",
+   "route": "vocab#term",
+   "title": "Vocabulary term",
+   "what": "Manage a term, its category and alternative spellings. Deleted terms go to vocabulary trash.",
+   "how": "Complete the fields and tap Save. To remove an entry, choose Delete and confirm.",
+   "interacts_with": [
+    "vocab"
+   ],
+   "wiki": "Vocabulary",
+   "sha256": "2b1e6d4d1050784a00170385d45aa8c7bb538dc137f69db0acf30d18454dc8d7",
+   "app_version": "0.8.38"
+  },
+  {
+   "id": "settings.agent_edit",
+   "route": "settings#agent_edit",
+   "title": "Manage an agent",
+   "what": "Add, edit or remove an agent. Removed descriptions go to agent trash for a configurable period, initially 21 days.",
+   "how": "Give a new agent an ID of 1 to 40 characters. Start with a letter or digit. The remaining characters can also include dots, underscores and hyphens. Enter the name, role and channel, then save. You cannot edit an existing ID. You can restore a removed agent from Trash.",
+   "interacts_with": [
+    "settings.agents",
+    "handoffs",
+    "settings"
+   ],
+   "wiki": "Manage agents",
+   "cmd": [
+    "agent-set",
+    "agent-remove",
+    "agent-restore"
+   ],
+   "sha256": "d53fc6f9cec352c3cecf59c51d2ae8f912eaa4e7dda9623571b8c39e270a8ca2",
+   "app_version": "0.8.38"
+  },
+  {
+   "id": "settings.look",
+   "route": "settings#look",
+   "title": "Appearance",
+   "what": "Choose light, dark or system colours. Navigational Cybernetics 2.5 has gold waves that respond to touch behind translucent cards. Dialogs and menus stay opaque. Graphite uses a still background. Each theme has two palettes. System animation settings can freeze the background.",
+   "how": "Choose a mode and theme. Import a custom mcc-theme-1 file with two palettes, background options and panel density. The app checks size, colour format, numeric ranges and readability before copying it. The original stays in place. Check the message if import fails. Only custom themes can be removed. Disable the live background or reduce motion to save power.",
+   "interacts_with": [
+    "settings",
+    "settings.agenda_fresh"
+   ],
+   "wiki": "Settings",
+   "sha256": "24061e02572fcb32f47444882ad44e615ef1b46563cb523452abc71447ceaa7c",
+   "app_version": "0.8.38"
+  },
+  {
+   "id": "settings.agenda_fresh",
+   "route": "settings#agenda_fresh",
+   "title": "Request freshness",
+   "what": "Agenda treats a request as fresh for two minutes by default. When delivery takes longer, Agenda checks the task fingerprint before applying the request.",
+   "how": "Use the buttons beside the value to choose 1 to 30 minutes. The app saves the setting immediately.",
+   "interacts_with": [
+    "settings",
+    "our_agenda",
+    "settings.look"
+   ],
+   "wiki": "Settings",
+   "sha256": "d7b7df008e5298d7b055433cf75f0a023080c1a611a40e848d412f169fb169ed",
+   "app_version": "0.8.38"
+  },
+  {
+   "id": "agenda.summary",
+   "route": "agenda#summary",
+   "title": "Agenda summary",
+   "what": "Review counts of tasks awaiting you, assigned to agents, in progress or stuck. Each row doubles as a filter.",
+   "how": "Tap a row to show matching tasks. Tap it again to clear the filter.",
+   "interacts_with": [
+    "agenda",
+    "tasks"
+   ],
+   "wiki": "Agenda",
+   "sha256": "9eb88a17bc5752b31d54d2cd0d7860551314840a5fadeee3f94c22a48c38455a",
+   "app_version": "0.8.38"
+  },
+  {
+   "id": "agenda.history",
+   "route": "agenda#history",
+   "title": "Entry history",
+   "what": "Follow a task from recording and analysis through handoff and responses, in time order.",
+   "how": "Read the history and close the dialog. Viewing it changes nothing.",
+   "interacts_with": [
+    "agenda",
+    "task"
+   ],
+   "wiki": "Agenda",
+   "sha256": "6c2562f397a26008816e6fb2fbe8af194eaf590666f217227461f09021dff956",
+   "app_version": "0.8.38"
+  },
+  {
+   "id": "our_agenda",
+   "route": "our-agenda",
+   "title": "Desktop board in Agenda",
+   "what": "The shared board comes from your computer through a configured Termux connection or an imported file. See the Agenda protocol in Help for setup. The summary shows totals, work in progress, pauses, questions, requests for your help and unclassified tasks. In progress requires an active assignment confirmed by the computer. The snapshot shows when it was built and checked. Cards show precise creation and assignment times when known.",
+   "how": "Tap a count to jump to its section. In progress and Paused open lists. Restore returns a paused task early. Answer here counts questions you can handle on the phone. Check in chat points to the original conversation. Below the questions, review requests for manual action. Use Filters, sort unclassified tasks or create a task. Each quadrant shows up to six recent tasks. Tap its heading, remaining count or empty area for the full list. Open a task for its plan, progress and thread. Items without a stable name open read-only details. Changes during work are flagged. Use Requests to check delivery, Automation for rules and the top arrow to refresh. You have ten seconds to undo a decision while it is still on the phone.",
+   "interacts_with": [
+    "our_agenda.decisions",
+    "our_agenda.hands",
+    "our_agenda.filters",
+    "our_agenda.item",
+    "our_agenda.batch",
+    "our_agenda.requests",
+    "our_agenda.automation",
+    "our_agenda.autoanswer",
+    "our_agenda.task",
+    "our_agenda.edit",
+    "agenda",
+    "settings.board_check",
+    "our_agenda.create"
+   ],
+   "wiki": "Desktop board in Agenda",
+   "sha256": "dedea54634f07f406720757dc8eeb61a8069be63eb944f539fa2bf962a73474b",
+   "app_version": "0.8.38"
+  },
+  {
+   "id": "our_agenda.filters",
+   "route": "our-agenda#filters",
+   "title": "View and filters",
+   "what": "Search task text, select a product or chat, restrict results to items waiting for you and group cards by product or chat. Unassigned items appear under No product or No chat. Saved choices survive a restart.",
+   "how": "Tap Filters, adjust the controls and check the result count on Show. Tap Show to apply. Reset clears filters but keeps grouping. The number beside Filters counts active filters. Tap Filters again to dismiss without applying.",
+   "interacts_with": [
+    "our_agenda"
+   ],
+   "wiki": "Desktop board in Agenda",
+   "sha256": "16682c266b750229ffc1a1c70f4cc82c46b00a61dc152591a595085bdfac7664",
+   "app_version": "0.8.38"
+  },
+  {
+   "id": "our_agenda.item",
+   "route": "our-agenda#item",
+   "title": "Board item details",
+   "what": "Items without a permanent name or with hidden content open a read-only summary showing the product, assignee, pending action, date, deadline and Agenda hint when available.",
+   "how": "Read why a decision is unavailable on the phone. Tap Close to return to the board.",
+   "interacts_with": [
+    "our_agenda",
+    "our_agenda.task"
+   ],
+   "wiki": "Desktop board in Agenda",
+   "sha256": "f9533fe1ce79de4df3a329851ee24265b9518fdcda96fa7b18292e0fb46721b3",
+   "app_version": "0.8.38"
+  },
+  {
+   "id": "our_agenda.batch",
+   "route": "our-agenda/batch",
+   "title": "Sort unclassified tasks",
+   "what": "Review one unclassified task at a time. The counter shows your position and how many filtered tasks remain. Unsupported actions are disabled and labelled.",
+   "how": "Choose a quadrant to advance. Pause for a day, a week or until a date. The task returns to Unclassified when the pause ends. Delete queues removal without a second prompt. Tap Restore within ten seconds to cancel it. Keep skips the task without sending anything. Edit opens the task editor. Close returns to the board.",
+   "interacts_with": [
+    "our_agenda",
+    "our_agenda.requests",
+    "our_agenda.edit"
+   ],
+   "wiki": "Desktop board in Agenda",
+   "sha256": "9ab1a6e0956daf0630915a8f7edf00a06b1fff7f3397bf23b3ad11e89a271aa0",
+   "app_version": "0.8.38"
+  },
+  {
+   "id": "our_agenda.requests",
+   "route": "our-agenda/requests",
+   "title": "Agenda requests",
+   "what": "Discrepancies lists unapplied requests, rejections and warnings. In transit shows requests awaiting a response. Successful requests leave the list. Each card identifies the task, action, timestamps and duration. Check the explanation, age and any freshness warning. The estimate below the tabs uses recent completed requests and cannot guarantee delivery time.",
+   "how": "Retry refreshes the board and resends your decision against the new snapshot. Edit and send lets you revise the quadrant, mode, deadline or task. Open task shows details. For missed deadlines, set a new one, remove it or close the item. A replacement clears the old discrepancy. Dismiss removes it without sending anything. Withdraw works only before the request leaves the phone.",
+   "interacts_with": [
+    "our_agenda",
+    "settings.agenda_fresh",
+    "our_agenda.task",
+    "our_agenda.edit",
+    "our_agenda.deadline",
+    "our_agenda.close"
+   ],
+   "wiki": "Desktop board in Agenda",
+   "sha256": "e71d40225e74ad4f88181cc44e89e83c68397923294b1aa91098edca4badce82",
+   "app_version": "0.8.38"
+  },
+  {
+   "id": "our_agenda.automation",
+   "route": "our-agenda/automation",
+   "title": "Automation",
+   "what": "Review markers, open automated tasks and automated tasks on the board. Persistent settings define where work runs, how to assign it and what is allowed per turn. Unsupported settings are labelled. Models can make mistakes. You are responsible for automated actions.",
+   "how": "Select tasks individually or use Select all and Clear all. Dispatch sends your selection. If the computer cannot accept a selection, the app asks about dispatching everything. Dispatch is disabled while a request is pending or there is nothing to send. Save settings sends the complete set and keeps it until changed.",
+   "interacts_with": [
+    "our_agenda",
+    "our_agenda.requests"
+   ],
+   "wiki": "Desktop board in Agenda",
+   "sha256": "0847c0de2fff10b494797696782fc3bb943d4bed0e0ddcd0807d5362813d61c6",
+   "app_version": "0.8.38"
+  },
+  {
+   "id": "our_agenda.deadline",
+   "route": "our-agenda#deadline",
+   "title": "Task deadline",
+   "what": "Choose a preset or exact date and time. After the evening cutoff, the suggestion moves to tomorrow. The phone compares the time available with the lower estimate of work or a minimum from the deadline rule. It cannot see the assignee’s queue. Agenda checks again on the computer and reports scheduling conflicts. It stores the precise UTC time and flags overdue open tasks for attention.",
+   "how": "Open Deadline on the task or New deadline in Requests. Choose a preset or a custom time. For a relative deadline enter any positive total in hours and minutes. Review the date and remaining time, then confirm or go back. Removing a deadline also requires confirmation. You can undo the request for ten seconds.",
+   "interacts_with": [
+    "our_agenda",
+    "our_agenda.task",
+    "our_agenda.requests"
+   ],
+   "wiki": "Desktop board in Agenda",
+   "sha256": "a3f6f0e331b94c81097539e71f43e62bb5fb67f8fa7eacee8164f11e87d022be",
+   "app_version": "0.8.38"
+  },
+  {
+   "id": "our_agenda.close",
+   "route": "our-agenda#close",
+   "title": "Close an item",
+   "what": "Close marks an Agenda item as done by your decision and records the date.",
+   "how": "Open More on the task and choose Close item, or use the deadline card in Requests. Confirm to queue the request or cancel without changes. Undo on the board is available for ten seconds.",
+   "interacts_with": [
+    "our_agenda",
+    "our_agenda.task",
+    "our_agenda.requests"
+   ],
+   "wiki": "Desktop board in Agenda",
+   "sha256": "d5bb6a0dd6b332debe1adf470192fb2c6d85d7f0f6da37114f293a1a9b9f7507",
+   "app_version": "0.8.38"
+  },
+  {
+   "id": "our_agenda.create",
+   "route": "our-agenda#create",
+   "title": "New board task",
+   "what": "A new entry appears in Agenda under From phone with no quadrant assigned.",
+   "how": "Write one line of up to 300 characters and tap Create. Assign a quadrant afterwards.",
+   "interacts_with": [
+    "our_agenda"
+   ],
+   "wiki": "Desktop board in Agenda",
+   "sha256": "a966a16edaf880ed6c1c6e26442248b4f2e3182bc6b04e54b2aaf598bf674418",
+   "app_version": "0.8.38"
+  },
+  {
+   "id": "our_agenda.decisions",
+   "route": "our-agenda/decisions",
+   "title": "Decisions",
+   "what": "Now groups pending questions by where to answer them. Automatic replies shows answers and the rules used. My answers shows your replies from the phone and chats. If the computer has not supplied history, the phone shows its own sent answers. A sent answer may await confirmation.",
+   "how": "Under Answer here, open a question, complete every part and confirm. For hidden or expired questions, use the original chat. Tap a Check in chat entry to copy the available chat name or question number.",
+   "interacts_with": [
+    "our_agenda",
+    "our_agenda.autoanswer",
+    "our_agenda.requests"
+   ],
+   "wiki": "Desktop board in Agenda",
+   "sha256": "549744698a5057c78d6b7a5c874427b1b591ad61e15c414957c07f7078fdff0b",
+   "app_version": "0.8.38"
+  },
+  {
+   "id": "our_agenda.autoanswer",
+   "route": "our-agenda/autoanswer",
+   "title": "Automatic replies",
+   "what": "By default, you answer every question. A compatible computer can apply rules to selected questions. Always ask me lists exceptions that rules cannot override. The screen also shows the signature and where the answer is recorded. Controls are disabled without computer support. You are responsible for automatic replies.",
+   "how": "Enable automatic replies and add a rule. Choose the client, chat, supported question type, answer and waiting period. Changes are marked unsaved. Save sends the full set and shows a pending status until confirmation. Open the reply log to review the history in Decisions.",
+   "interacts_with": [
+    "our_agenda",
+    "our_agenda.decisions"
+   ],
+   "wiki": "Desktop board in Agenda",
+   "sha256": "41dbd2eabe9ff272b54080bce5136e5fe859cce68996962396af1b68e3a446d9",
+   "app_version": "0.8.38"
+  },
+  {
+   "id": "our_agenda.edit",
+   "route": "our-agenda/edit/{anchor}",
+   "title": "Edit a board task",
+   "what": "Edit the text, details, product, deadline or responsible chat across the shared Agenda. Changing the conditions during work invalidates the assignee’s fingerprint. The assignee is notified and pauses until you decide how to proceed.",
+   "how": "Keep text and details on one line each. Resolve any validation message. Save is available only after a change. It sends a single request with changed fields only. Undo it on the board within ten seconds or tap Cancel before saving.",
+   "interacts_with": [
+    "our_agenda",
+    "our_agenda.task",
+    "our_agenda.batch"
+   ],
+   "wiki": "Desktop board in Agenda",
+   "sha256": "2d69d86ca9642a7fda71af551173c3948afeef001f4b80c416b024f0a114ac44",
+   "app_version": "0.8.38"
+  },
+  {
+   "id": "our_agenda.task",
+   "route": "our-agenda/task/{anchor}",
+   "title": "Board task",
+   "what": "See the full title, status, age, assignment, deadline and step counts. Waiting for you contains questions and steps ready for acceptance. Now explains the current step, last activity, evidence and any pause. Check unresolved fields, follow-up times, who can resume work and witness observations. Plan shows steps, Progress lists events and plan edits, and Thread holds messages. A changed fingerprint flags altered conditions without proving a violation. An update badge clears after a confirmed full copy arrives. The status explains a loading error or a delay of 90 seconds.",
+   "how": "Tap a step to open it. For a task without a plan, ask the responsible chat to propose steps. Accept or reject the plan before work begins. Add a subtask or reorder steps with arrows. Nudge the assignee, ask what is blocking progress or write in Thread. Open Deadline to adjust timing. If conditions changed, continue with the new version, restore the original or stop work. Use Edit for details. More offers quadrant, manual or automatic mode, a personal colour and closure. Each decision waits on the phone for ten seconds. Answer questions individually here or in the indicated chat. Other questions remain open.",
+   "interacts_with": [
+    "our_agenda",
+    "our_agenda.step",
+    "our_agenda.edit",
+    "our_agenda.deadline",
+    "our_agenda.close",
+    "our_agenda.requests"
+   ],
+   "wiki": "Desktop board in Agenda",
+   "sha256": "d6d4cd3411ce09f52e6f5808b7fc74c4af2db43359309b35bb03ff75270ee246",
+   "app_version": "0.8.38"
+  },
+  {
+   "id": "our_agenda.hands",
+   "route": "our-agenda/hands",
+   "title": "Actions you need to take",
+   "what": "Chats can request a command they cannot run or a manual action such as connecting a drive or signing in. The request names the chat, location, purpose and wait time. Commands show the shell and any administrator requirement. Pending lists current requests. History shows completions, refusals, withdrawals and expired requests. The board previews up to three requests and shows remaining and completed counts.",
+   "how": "Open a request or All. If the content is hidden, check the original chat on the computer. Review any command before copying and running it. Tap Done to notify the chat or decline to close the request. You can undo your reply for ten seconds. Open the linked task for context.",
+   "interacts_with": [
+    "our_agenda",
+    "our_agenda.task",
+    "our_agenda.requests"
+   ],
+   "wiki": "Desktop board in Agenda",
+   "sha256": "2797f7a07e53fa1d3a74aa9be40de5006fe0162c665d2f35f1760d1536f0d970",
+   "app_version": "0.8.38"
+  },
+  {
+   "id": "our_agenda.step",
+   "route": "our-agenda/step/{anchor}/{step}",
+   "title": "Plan step",
+   "what": "Check the parent task, step number, title, status, assignee, series and attempt. The step passport shows the goal, method, tools, inputs, expected result, acceptance criteria and original instructions. Review the approver, deadline and position in the plan. Attempts appear newest first with outcomes and available evidence. Other progress entries appear in time order. Hidden details are available on the computer.",
+   "how": "Open a substep for details. Accept a submitted step to close it or return it with instructions for revision. Answer an assignee’s question or send a message about this step. Add a substep or edit only the fields that changed. When withdrawing work, let the current operation finish, request the work so far or stop immediately. Each decision waits on the phone for ten seconds. Unsupported actions are disabled and labelled.",
+   "interacts_with": [
+    "our_agenda.task",
+    "our_agenda",
+    "our_agenda.requests"
+   ],
+   "wiki": "Desktop board in Agenda",
+   "sha256": "1a42fc7ebffc5b2d737c6f51304751543fe0ff450668954377edd8e77c6d4dca",
+   "app_version": "0.8.38"
+  },
+  {
+   "id": "voice.text",
+   "route": "voice#text",
+   "title": "Enter text",
+   "what": "Type without using the microphone. Vault saves your text in Ideas. Execution sends the text to a configured service.",
+   "how": "Choose the mode, tap Enter text, type your message and tap Record.",
+   "interacts_with": [
+    "voice",
+    "result"
+   ],
+   "wiki": "Capture",
+   "sha256": "2ab0b678bb03c402eb5bd30a82f4f2156008636a580c1b1aa1daf948cb4afb8e",
+   "app_version": "0.8.38"
+  },
+  {
+   "id": "task.question_time",
+   "route": "task/{id}#question_time",
+   "title": "Custom reminder time",
+   "what": "Postpone a plan question from its notification. The time must be in the future and before the question expires seven days after it was asked. You can set at most three reminders.",
+   "how": "Choose Postpone, then Custom time. Select a day and time. The postpone command records the delay without changing the plan or status. The app shows the question again at the selected time. Cancelling leaves the task unchanged.",
+   "interacts_with": [
+    "task.exec",
+    "task"
+   ],
+   "wiki": "Postpone and rephrase",
+   "cmd": [
+    "postpone"
+   ],
+   "sha256": "770f04904f4aba9f5f7617184054e264f39d1645ec4074869af60089e806668e",
+   "app_version": "0.8.38"
+  }
+ ]
+}
