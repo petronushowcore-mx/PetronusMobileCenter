@@ -321,10 +321,6 @@ open class MccApp : Application() {
         v080 = mcc.app.v080.V080Repository(this, scope, mcc.core.exec.ExecClient(runner, MccPaths()), settings) { exec.messages.tryEmit(it) }
         scope.launch { if (settings.automateAll) v080.runAutomatedStart(ideas) else { v080.autoPurgeAppTrash(ideas).join(); v080.checkPendingTrash(ideas) } }  // With automation off, prompt for a decision.
         capture = CaptureController(this, scope, client, settings, notifier, speaker, repo, ideas, SpeechInput(this))
-        // Move legacy WAV files to trash once and report counts only.
-        scope.launch(kotlinx.coroutines.Dispatchers.IO) {
-            runCatching { mcc.app.audio.LegacyWavRunner.runOnce(this@MccApp) }.getOrNull()?.let { capture.messages.tryEmit(it) }
-        }
     }
 
     fun bridgeScript(): String = assets.open("mcc_app_bridge.py").use { it.readBytes().toString(Charsets.UTF_8) }

@@ -21,7 +21,7 @@ android {
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "dev.mcc.app"
+        applicationId = "eu.petronus.operationalcentre"
         minSdk = 29
         targetSdk = 35
         versionCode = 55

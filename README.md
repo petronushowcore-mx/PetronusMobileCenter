@@ -1,8 +1,22 @@
-# PetronusOperationalCentre
+# Petronus Operational Centre
 
-PetronusOperationalCentre (MCC) brings task management, local journals and eight small Python projects to Android. This source kit builds **0.8.38 (55)** for Android 10 and later. It contains no personal records, shared board address or release signing key.
+![PETRONUS Wear · Operational Centre for Android. The sun emerges from behind a dark disc on a phone screen.](media/eclipse.gif)
 
-Only English input is supported.
+**[Download the Android APK](https://github.com/petronushowcore-mx/PetronusOperationalCentre/releases/download/v0.8.38/PetronusOperationalCentre-0.8.38-55.apk)** · [Release notes](https://github.com/petronushowcore-mx/PetronusOperationalCentre/releases/tag/v0.8.38) · [SHA-256](https://github.com/petronushowcore-mx/PetronusOperationalCentre/releases/download/v0.8.38/SHA256SUMS.txt)
+
+**0.8.38 (55)** · Android 10 or later · English only
+
+Petronus Operational Centre (MCC) is the Android app in the PETRONUS Wear family. Keep a journal, track a workout or manage tasks on your phone. Eight small Python projects are included. You can try the local tools without a watch or a desktop connection.
+
+## Install on your phone
+
+1. Tap **Download the Android APK** above. If you have a source ZIP, leave it zipped and use the APK link instead.
+2. Open the downloaded APK. If Android asks, allow this browser or file manager to install apps from this source, then tap **Install**. You can turn that permission back off after installation.
+3. Open **PetronusOperationalCentre**. Start with a local activity below. Microphone and file permissions are optional for this first example.
+
+The signed app uses `eu.petronus.operationalcentre`. It installs separately from builds using `dev.mcc.app` and does not import their private records. Keep your existing installation and backups. Shared storage and a Termux workspace can still be visible to more than one app. Use a separate Android profile if you need to keep those files apart.
+
+Only English input is supported. Desktop services and sync require [separate setup](#data-and-external-services).
 
 ## Try it locally
 
@@ -34,7 +48,7 @@ Set-Location android
 
 The wrapper downloads Gradle 8.11.1 and missing dependencies on the first run. Find the debug APK in `android/app/build/outputs/apk/debug/`. Without signing settings, `:app:assembleRelease` produces an unsigned APK under `release/`. Run `:core:test :fm:testDebugUnitTest` from the Android directory using the same wrapper.
 
-Use an empty Android test profile with WebView. The package ID is `dev.mcc.app`. A build signed with another key cannot update an existing installation. Uninstalling the existing app can erase its local records.
+Use an empty Android test profile with WebView. A locally built APK signed with your own key cannot update the official installation. Use a separate test device for local builds. Uninstalling the app can erase its local records.
 
 ### Offline Windows build
 
