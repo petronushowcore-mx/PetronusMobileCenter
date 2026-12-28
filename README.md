@@ -1,14 +1,16 @@
-# Petronus Operational Centre
+# Petronus Mobile Center
 
-![PETRONUS Wear · Operational Centre for Android. The sun emerges from behind a dark disc on a phone screen.](media/eclipse.gif)
+![Petronus Mobile Center for Android. Sunlight breaks around a dark disc on the phone screen.](media/petronus-mobile-center.gif)
 
-**[Download the Android APK](https://github.com/petronushowcore-mx/PetronusOperationalCentre/releases/download/v0.8.38/PetronusOperationalCentre-0.8.38-55.apk)** · [Release notes](https://github.com/petronushowcore-mx/PetronusOperationalCentre/releases/tag/v0.8.38) · [SHA-256](https://github.com/petronushowcore-mx/PetronusOperationalCentre/releases/download/v0.8.38/SHA256SUMS.txt)
+**[Download the Android APK](https://github.com/petronushowcore-mx/PetronusMobileCenter/releases/download/v0.8.38/PetronusOperationalCentre-0.8.38-55.apk)** · [Release notes](https://github.com/petronushowcore-mx/PetronusMobileCenter/releases/tag/v0.8.38) · [SHA-256](https://github.com/petronushowcore-mx/PetronusMobileCenter/releases/download/v0.8.38/SHA256SUMS.txt)
 
 **0.8.38 (55)** · Android 10 or later · English only
 
-Petronus Operational Centre (MCC) is the Android app in the PETRONUS Wear family. Keep a journal, track a workout or manage tasks on your phone. Eight small Python projects are included. You can try the local tools without a watch or a desktop connection.
+Petronus Mobile Center (PMC) lets you keep a journal, track workouts and manage tasks on your Android phone. Eight small Python projects are included. You can try the local tools without a watch or a desktop connection.
 
 ## Install on your phone
+
+Until the next release, the app appears on your phone as **PetronusOperationalCentre**.
 
 1. Tap **Download the Android APK** above. If you have a source ZIP, leave it zipped and use the APK link instead.
 2. Open the downloaded APK. If Android asks, allow this browser or file manager to install apps from this source, then tap **Install**. You can turn that permission back off after installation.
