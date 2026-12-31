@@ -10,7 +10,7 @@ import kotlinx.serialization.json.*
 private val recommendedMark = Regex("\\(recommended\\)", RegexOption.IGNORE_CASE)
 
 data class DecisionOption(val label: String, val description: String) {
-    /** the chat named this option its recommendation (AskUserQuestion puts it first with such a mark) */
+    /** The label contains the recommendation marker supplied by the originating chat. */
     val recommended get() = recommendedMark.containsMatchIn(label)
 }
 data class DecisionQuestion(val question: String, val header: String, val multiSelect: Boolean, val options: List<DecisionOption>)

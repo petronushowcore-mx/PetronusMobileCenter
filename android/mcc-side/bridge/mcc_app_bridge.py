@@ -1573,7 +1573,7 @@ def ui_pub_code(pub):
     return "%s-%s-%s" % (h[:4], h[4:8], h[8:12])
 
 
-# Match TeamInput.isFilteredCodePoint for Unicode categories Cf, Cc, Zl and Zp and the filler list.
+# Reject Unicode categories Cf, Cc, Zl and Zp and the listed filler code points in a single-line reply.
 # Consent phrases occupy one line. Reject LF even though it is allowed in multiline messages.
 _N02_FILLERS = frozenset((0x3164, 0xFFA0, 0x115F, 0x1160, 0x2800, 0x034F, 0x17B4, 0x17B5))
 

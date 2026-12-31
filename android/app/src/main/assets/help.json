@@ -7,7 +7,7 @@
       "id": "menu",
       "route": "menu",
       "title": "Menu",
-      "what": "Use the bottom bar for Capture, Agenda, Vault, Connectors and Settings. The menu also opens Vocabulary, Models, Trash, Help, Projects, DoT and Files. Ideas is in Vault. Agenda contains Tasks and Transfers, Files contains Storage, and Settings contains Profile.",
+      "what": "Use the bottom bar for Capture, Agenda, Vault, Connectors and Settings. Open the menu for Vocabulary, Models, Trash, Help, DoT, Files and your installed programs.",
       "how": "Open the menu and tap +. Select a program to download it. Once installed it opens offline. To remove it, return home and open + again. Your records stay on the phone. Select the program again to restore it.",
       "interacts_with": [
         "voice",
@@ -26,8 +26,8 @@
         "digital_plate"
       ],
       "wiki": "Menu and navigation",
-      "sha256": "63713f31e5716174635e17ec013ffc10f7c0812c4e3ae2adb710199fdb04e0f9",
-      "app_version": "0.8.38"
+      "sha256": "b0b91bca25aee0f10aef9520724bf7b0d662a00527f1c12c3cba176a606f2246",
+      "app_version": "0.8.39"
     },
     {
       "id": "digital_plate",
@@ -40,7 +40,7 @@
       ],
       "wiki": "Digital Plate",
       "sha256": "9c27c665d1e606e56f284ab64efdd872b1c9f0ccc65e1a64dcebce56543739a1",
-      "app_version": "0.8.38"
+      "app_version": "0.8.39"
     },
     {
       "id": "voice",
@@ -63,7 +63,7 @@
       ],
       "wiki": "Capture",
       "sha256": "ec430a78fc7c276859116196fa93cc415853b2f57ff8de699ea2231783e31896",
-      "app_version": "0.8.38"
+      "app_version": "0.8.39"
     },
     {
       "id": "voice.new_task",
@@ -77,7 +77,7 @@
         "voice.text"
       ],
       "wiki": "Capture",
-      "app_version": "0.8.38",
+      "app_version": "0.8.39",
       "sha256": "9d4a58322d66730666af15f3c9717483891d4233d133304f511017d08e1e3f0b"
     },
     {
@@ -92,7 +92,7 @@
         "agenda"
       ],
       "wiki": "Capture",
-      "app_version": "0.8.38",
+      "app_version": "0.8.39",
       "sha256": "04b1c9bda65e72171bff2463a2d23b4b41bf8fb7a9c41f3c05281fa31fd67509"
     },
     {
@@ -109,7 +109,7 @@
       ],
       "wiki": "Capture",
       "sha256": "4066c3315043b48c60c8841f124079c00c861919bbc380ae292ee1c1c5c39a23",
-      "app_version": "0.8.38"
+      "app_version": "0.8.39"
     },
     {
       "id": "voice.autostart",
@@ -124,7 +124,7 @@
       ],
       "wiki": "Service and startup",
       "sha256": "01d81ec707028d14b3a49af63842543cefc8201bf18edaf04460c9997b692ba4",
-      "app_version": "0.8.38"
+      "app_version": "0.8.39"
     },
     {
       "id": "voice.queue",
@@ -143,7 +143,7 @@
         "card-retry"
       ],
       "sha256": "c0d4b3519937fc9a9461a3263b6c95fcf15569b07e7dcc2c89e7effa21d36c0d",
-      "app_version": "0.8.38"
+      "app_version": "0.8.39"
     },
     {
       "id": "result",
@@ -159,7 +159,7 @@
       ],
       "wiki": "Capture",
       "sha256": "a2f10bee8abeda00a56b80029525e447ac5f16441c51994dd57771a6e164d386",
-      "app_version": "0.8.38"
+      "app_version": "0.8.39"
     },
     {
       "id": "dot",
@@ -172,7 +172,7 @@
       ],
       "wiki": "Menu and navigation",
       "sha256": "c7526b24514f448fe2fe48dd8ef4094f3be242fb229689b27cf091caaabc37a6",
-      "app_version": "0.8.38"
+      "app_version": "0.8.39"
     },
     {
       "id": "safe",
@@ -185,7 +185,7 @@
         "ideas"
       ],
       "wiki": "Menu and navigation",
-      "app_version": "0.8.38",
+      "app_version": "0.8.39",
       "sha256": "8f1c38e92a2ecb6c6b2a2223784f00fbfa7baa289f737630111deb3c8f0eba03"
     },
     {
@@ -202,7 +202,7 @@
       ],
       "wiki": "Capture",
       "sha256": "fb3c18780894135f154918c951c516ac5727fcb5ca29859d76a3c5e219f3a7d3",
-      "app_version": "0.8.38"
+      "app_version": "0.8.39"
     },
     {
       "id": "agenda",
@@ -226,7 +226,7 @@
         "rank-set"
       ],
       "sha256": "8f6a9f404899864929f09b744f48032d95fda05f64833a7628fcf109285d8123",
-      "app_version": "0.8.38"
+      "app_version": "0.8.39"
     },
     {
       "id": "agenda.phone_only",
@@ -240,7 +240,7 @@
       ],
       "wiki": "Agenda",
       "sha256": "bce7d320be433f46e388c6878e55ed7dda1772f1c72029b6cd8367282a6c61f9",
-      "app_version": "0.8.38"
+      "app_version": "0.8.39"
     },
     {
       "id": "task",
@@ -263,7 +263,7 @@
       ],
       "wiki": "Task details",
       "sha256": "da9de14075ba89e8c4313eb3b5e3409c2a9588d66260ea4a1776b3c32085793c",
-      "app_version": "0.8.38"
+      "app_version": "0.8.39"
     },
     {
       "id": "task.exec",
@@ -284,7 +284,7 @@
         "retemplate"
       ],
       "sha256": "a7729336e0cb4b93c16312a74c034fff79eda416a487d6fadb011ac736bc8690",
-      "app_version": "0.8.38"
+      "app_version": "0.8.39"
     },
     {
       "id": "task.ledger",
@@ -302,7 +302,7 @@
         "chain"
       ],
       "sha256": "86d4b460f5d186198aba930ec390e04500477760ca391f7f314acbb974aee7ba",
-      "app_version": "0.8.38"
+      "app_version": "0.8.39"
     },
     {
       "id": "card",
@@ -328,7 +328,7 @@
         "card-ingest"
       ],
       "sha256": "f6473267927dfa0b58dc4f495cbb1462bfc07e86050a80985196302e9348b044",
-      "app_version": "0.8.38"
+      "app_version": "0.8.39"
     },
     {
       "id": "card.append",
@@ -349,7 +349,7 @@
         "append-history"
       ],
       "sha256": "59aba8490c7c6b28d084f9203175e7993adecaaf357a55c454e7ba2bfd344ad4",
-      "app_version": "0.8.38"
+      "app_version": "0.8.39"
     },
     {
       "id": "card.nocall",
@@ -368,7 +368,7 @@
         "nocall-choose"
       ],
       "sha256": "73e92d107f3cf734a9563a61cf7215ca849e5f02e66a378b0d344c65b05b302b",
-      "app_version": "0.8.38"
+      "app_version": "0.8.39"
     },
     {
       "id": "card.chain",
@@ -385,7 +385,7 @@
         "chain-export"
       ],
       "sha256": "2393e2f93027d873aaddf2aa04b4da392f8b2e825e2d4341e8546774f5d463d2",
-      "app_version": "0.8.38"
+      "app_version": "0.8.39"
     },
     {
       "id": "ideas",
@@ -402,7 +402,7 @@
       ],
       "wiki": "Ideas",
       "sha256": "565ba9741b8d77c51ab5fd49cf1ca85a96c568d3386af41118eeda145fb2d2e9",
-      "app_version": "0.8.38"
+      "app_version": "0.8.39"
     },
     {
       "id": "ideas.voice",
@@ -415,7 +415,7 @@
         "settings.speech"
       ],
       "wiki": "Ideas",
-      "app_version": "0.8.38",
+      "app_version": "0.8.39",
       "sha256": "81597c110480b903d6e255134e426bbb1e59a42e096f2ce4c1fed2c7d5259f9a"
     },
     {
@@ -432,7 +432,7 @@
       ],
       "wiki": "Vocabulary",
       "sha256": "aab8cf1290bd3607c9a42fe756c333c94401ac52182903336f689fabafc4af83",
-      "app_version": "0.8.38"
+      "app_version": "0.8.39"
     },
     {
       "id": "handoffs",
@@ -448,7 +448,7 @@
       ],
       "wiki": "Transfers",
       "sha256": "dcd9551c8bd3097a46f24d78531a778af72b737762f00d903cf4045f169938bb",
-      "app_version": "0.8.38"
+      "app_version": "0.8.39"
     },
     {
       "id": "trash",
@@ -464,7 +464,7 @@
       ],
       "wiki": "Trash",
       "sha256": "7d367bdb150d03d5ac18c9525a614d09d79eea57ef6ab290a2f0c5d3394119f7",
-      "app_version": "0.8.38"
+      "app_version": "0.8.39"
     },
     {
       "id": "trash.tasks",
@@ -482,7 +482,7 @@
         "task-delete"
       ],
       "sha256": "40fdf5baa59c31349b24ec8ec00c770f76a7a42255f2ae51bd565ea4d025501b",
-      "app_version": "0.8.38"
+      "app_version": "0.8.39"
     },
     {
       "id": "trash.exec",
@@ -499,7 +499,7 @@
         "trash-restore"
       ],
       "sha256": "af305fcdc0b6ed358e2043a79eab3434bf211cf3599f5efae060bc87a1a00a6e",
-      "app_version": "0.8.38"
+      "app_version": "0.8.39"
     },
     {
       "id": "trash.files",
@@ -514,7 +514,7 @@
       ],
       "wiki": "Shared file trash",
       "sha256": "3150a523f73cfc88ba8612e51951614e3624a4f62f0ced9f0edf3c19cc5faa7f",
-      "app_version": "0.8.38"
+      "app_version": "0.8.39"
     },
     {
       "id": "files",
@@ -535,7 +535,7 @@
       ],
       "wiki": "Files",
       "sha256": "f0fc48ebe88e90301e68e008d59342306adef5f703a817d615f26acaa1fc48c4",
-      "app_version": "0.8.38"
+      "app_version": "0.8.39"
     },
     {
       "id": "files.sort",
@@ -555,7 +555,7 @@
         "files-plan"
       ],
       "sha256": "fb59b4e4c1b8df4a80a02b4f16b2d27aba4cb140795bd9875ada9b895a257cd9",
-      "app_version": "0.8.38"
+      "app_version": "0.8.39"
     },
     {
       "id": "models",
@@ -576,7 +576,7 @@
         "model-slots"
       ],
       "sha256": "5854997159bc5d29dd76c52e57ad0813a3140c039ccfbaa10e9a170c811de5a8",
-      "app_version": "0.8.38"
+      "app_version": "0.8.39"
     },
     {
       "id": "models.search",
@@ -592,7 +592,7 @@
         "models-search"
       ],
       "sha256": "4d0dadbe3ff892e8e969884ffad82fa0e459c00615880ee5e2af045d9f0b0c3a",
-      "app_version": "0.8.38"
+      "app_version": "0.8.39"
     },
     {
       "id": "models.helper",
@@ -605,7 +605,7 @@
       ],
       "wiki": "Lightweight model",
       "sha256": "25b51dadaf52b6a12da573dfed8e9c482d65e350f4c43e249e2c4102f7ed2321",
-      "app_version": "0.8.38"
+      "app_version": "0.8.39"
     },
     {
       "id": "models.licenses",
@@ -618,14 +618,14 @@
       ],
       "wiki": "Models",
       "sha256": "405ad79756c73ee0df76ffdf8aa67527c7313c1255c8c05cfa5ff49d50936b90",
-      "app_version": "0.8.38"
+      "app_version": "0.8.39"
     },
     {
       "id": "settings",
       "route": "settings",
       "title": "Settings",
       "what": "Manage the time zone, cloud access, clarification tone, context and background service.",
-      "how": "Under Language, choose English or download the optional language pack. You can switch back offline. Tap a group to review or change its settings.",
+      "how": "Under Language, choose English or use Import language pack to select your matching interface ZIP. You can switch back offline. Tap a group to review or change its settings.",
       "interacts_with": [
         "settings.service",
         "settings.cloud",
@@ -657,8 +657,8 @@
         "settings.agenda_fresh"
       ],
       "wiki": "Settings",
-      "sha256": "c4800cf5d69d0efd2e5ee1fd513258309adb03fef6f769fc89cba122ed10cbfd",
-      "app_version": "0.8.38"
+      "sha256": "c76414fb44348efeb37538ecb3f527fc3baa9b5c3a059d243006a79340d1ae1d",
+      "app_version": "0.8.39"
     },
     {
       "id": "settings.service",
@@ -673,7 +673,7 @@
       ],
       "wiki": "Service and startup",
       "sha256": "d67d523fe5b5e3d997fe16c1ce52257731deb8e2f0ae88c91b9d24bfa1b42bfd",
-      "app_version": "0.8.38"
+      "app_version": "0.8.39"
     },
     {
       "id": "settings.cloud",
@@ -694,7 +694,7 @@
       ],
       "wiki": "Settings",
       "sha256": "98828c8b436202da365a680271c9f5d4305712a1631132a129e65d8d0bd7f55a",
-      "app_version": "0.8.38"
+      "app_version": "0.8.39"
     },
     {
       "id": "settings.cloud_card",
@@ -708,7 +708,7 @@
         "settings.cloud_consent"
       ],
       "wiki": "Settings",
-      "app_version": "0.8.38",
+      "app_version": "0.8.39",
       "sha256": "894b6e822814fb26e97bcdc2786566351b749b5b3369252e7d5de628423a3a5c"
     },
     {
@@ -723,7 +723,7 @@
         "settings.cloud_consent"
       ],
       "wiki": "Settings",
-      "app_version": "0.8.38",
+      "app_version": "0.8.39",
       "sha256": "8750cf799fd656eea8519b72e0685c6b6aec374acaf96b74ac6ca62959457ed4"
     },
     {
@@ -738,7 +738,7 @@
         "settings.cloud_consent"
       ],
       "wiki": "Settings",
-      "app_version": "0.8.38",
+      "app_version": "0.8.39",
       "sha256": "4bb344c83a3c98f33bcd4482702e70d167d2e25da30eafba6d5631f142af9f6f"
     },
     {
@@ -753,7 +753,7 @@
         "settings.cloud_consent"
       ],
       "wiki": "Settings",
-      "app_version": "0.8.38",
+      "app_version": "0.8.39",
       "sha256": "06f49b85a86f93eec76fe59fb8ce1931fe5a0f5c79897fe246b79837f090c135"
     },
     {
@@ -768,7 +768,7 @@
         "settings.cloud_consent"
       ],
       "wiki": "Settings",
-      "app_version": "0.8.38",
+      "app_version": "0.8.39",
       "sha256": "9052b3220beb0f3555788b1dd332181c5c23defa41c093d2c4e5374ddd554a8b"
     },
     {
@@ -787,7 +787,7 @@
         "nocall-tone"
       ],
       "sha256": "333c51b00e7c1e3f8dd33bca6b1d34b5654b4e39b58d6f4529fb50dcc699da8e",
-      "app_version": "0.8.38"
+      "app_version": "0.8.39"
     },
     {
       "id": "settings.context_mode",
@@ -807,7 +807,7 @@
         "context-compress"
       ],
       "sha256": "fb9b284163d17a33d18d500730d433c174e4f8aec49dd30f94d9ef6a3fc63bd9",
-      "app_version": "0.8.38"
+      "app_version": "0.8.39"
     },
     {
       "id": "settings.append_mode",
@@ -825,7 +825,7 @@
         "append-mode"
       ],
       "sha256": "38efd0b890c12538c3fbe5f0fdb022bc9eea594fe6b9e0355cc8e4331afea3c9",
-      "app_version": "0.8.38"
+      "app_version": "0.8.39"
     },
     {
       "id": "settings.language",
@@ -839,7 +839,7 @@
       ],
       "wiki": "Settings",
       "sha256": "2cae92ac899a12eb66fb32d47ccb46787b0f1bfd9598e9ef9e6d613cd57f6870",
-      "app_version": "0.8.38"
+      "app_version": "0.8.39"
     },
     {
       "id": "settings.timezone",
@@ -857,7 +857,7 @@
         "tz-set"
       ],
       "sha256": "ff022819378cf03073e5343e77e39de7fee106d899b4467993686fef5f3f9d5a",
-      "app_version": "0.8.38"
+      "app_version": "0.8.39"
     },
     {
       "id": "settings.errors",
@@ -875,7 +875,7 @@
         "errors"
       ],
       "sha256": "6c2e8235f165f07978dce720d35a4f7f5b13327eb18088689a69d05544444758",
-      "app_version": "0.8.38"
+      "app_version": "0.8.39"
     },
     {
       "id": "help",
@@ -891,7 +891,7 @@
       ],
       "wiki": "Help",
       "sha256": "f958cf02ad72929ada3a78ec5d96aeafee5044871d01596a6e0f8c7ea68042bb",
-      "app_version": "0.8.38"
+      "app_version": "0.8.39"
     },
     {
       "id": "help.wiki",
@@ -905,7 +905,7 @@
       ],
       "wiki": "Help and wiki",
       "sha256": "8025a1c7210cfbb4e9335b623d77ff18e8b5d9f6b1c2d50275edbcb5019814cd",
-      "app_version": "0.8.38"
+      "app_version": "0.8.39"
     },
     {
       "id": "help.context",
@@ -925,7 +925,7 @@
         "context"
       ],
       "sha256": "33f1b2135143d249f94bbe078b27d5529055c12e800cf4adf63189e76e60938d",
-      "app_version": "0.8.38"
+      "app_version": "0.8.39"
     },
     {
       "id": "help.about",
@@ -938,7 +938,7 @@
       ],
       "wiki": "About",
       "sha256": "0da7cab8ebdaa7d543ead847bb8a90183eb21e1d25896b6016d65ea8b8c1da45",
-      "app_version": "0.8.38"
+      "app_version": "0.8.39"
     },
     {
       "id": "help.map",
@@ -957,7 +957,7 @@
         "help-import"
       ],
       "sha256": "88a08f2a4bce6b02d75235a3b0a8984ab7cca0ab1ee7a3909563ae5610b5b739",
-      "app_version": "0.8.38"
+      "app_version": "0.8.39"
     },
     {
       "id": "tasks",
@@ -974,7 +974,7 @@
       ],
       "wiki": "Tasks",
       "sha256": "a5988de9bfc26c9dee82f568ac078fd886a826eeaeee64e7d1946f675aade197",
-      "app_version": "0.8.38"
+      "app_version": "0.8.39"
     },
     {
       "id": "idea",
@@ -993,7 +993,7 @@
       ],
       "wiki": "Idea details",
       "sha256": "2450f0bc9f8bbf227596709cae148694f3477ddf98c3f348a609356fab972042",
-      "app_version": "0.8.38"
+      "app_version": "0.8.39"
     },
     {
       "id": "idea.analysis",
@@ -1007,7 +1007,7 @@
         "task.quadrant"
       ],
       "wiki": "Idea details",
-      "app_version": "0.8.38",
+      "app_version": "0.8.39",
       "sha256": "b0f7ebccdc8a71657fb310d10873d22fba4e12673d5fa7c05317900f8cd0d2a2"
     },
     {
@@ -1022,7 +1022,7 @@
         "ideas"
       ],
       "wiki": "Idea details",
-      "app_version": "0.8.38",
+      "app_version": "0.8.39",
       "sha256": "aee336aba66d63c4466b294900b3706fc22e6ff8913cba2d63f65fd7eed3f16d"
     },
     {
@@ -1037,7 +1037,7 @@
       ],
       "wiki": "Storage",
       "sha256": "abca1a94dd999d9905d56fb8bf05541370c473d911195749ab84e9b8b0af38c2",
-      "app_version": "0.8.38"
+      "app_version": "0.8.39"
     },
     {
       "id": "settings.profile",
@@ -1052,7 +1052,7 @@
       ],
       "wiki": "Profile",
       "sha256": "eb776be7675ba8e7345875ec45aca8246755a31feec0f538cef9fdd7b87fc9c7",
-      "app_version": "0.8.38"
+      "app_version": "0.8.39"
     },
     {
       "id": "settings.modes",
@@ -1072,7 +1072,7 @@
       ],
       "wiki": "Settings",
       "sha256": "3628f34002e3176f7a943063c528a985667ddebf179ddf7d00a8465740cfe544",
-      "app_version": "0.8.38"
+      "app_version": "0.8.39"
     },
     {
       "id": "settings.ledger_key",
@@ -1087,7 +1087,7 @@
       ],
       "wiki": "Settings",
       "sha256": "671acbf729e1e722e1ab9097c4fc271bde0fc7b985c4c15725b612cac2302b63",
-      "app_version": "0.8.38"
+      "app_version": "0.8.39"
     },
     {
       "id": "settings.agents",
@@ -1107,7 +1107,7 @@
         "agents"
       ],
       "sha256": "b6a2875a49134cb91536630d481a2ed52779cf04b4647cc1489006fb2ab90678",
-      "app_version": "0.8.38"
+      "app_version": "0.8.39"
     },
     {
       "id": "settings.agent_roles",
@@ -1121,7 +1121,7 @@
         "settings.agent_edit"
       ],
       "wiki": "Manage agents",
-      "app_version": "0.8.38",
+      "app_version": "0.8.39",
       "sha256": "1549299e5179e0552f62dc1039a8e874e293f7423aad10258818ec75702b0bf1"
     },
     {
@@ -1141,7 +1141,7 @@
         "auto-review-set"
       ],
       "sha256": "b67833ea9693adefe554b2d2747627712430cdc9c5d6727c85f97a994f036cf2",
-      "app_version": "0.8.38"
+      "app_version": "0.8.39"
     },
     {
       "id": "vocab.passport",
@@ -1159,7 +1159,7 @@
         "passport-export"
       ],
       "sha256": "bedf57eb5fc822d88a91d413f0230896e54d201a4b8da17fb9f6ebd23759f66d",
-      "app_version": "0.8.38"
+      "app_version": "0.8.39"
     },
     {
       "id": "vocab.lang_packs",
@@ -1177,7 +1177,7 @@
         "lang-packs-set"
       ],
       "sha256": "9f4d1f6b2ff7c2ee630eabc5254318e2cc4274ee4b19e83904e6d7c0a8eb0698",
-      "app_version": "0.8.38"
+      "app_version": "0.8.39"
     },
     {
       "id": "task.split",
@@ -1191,7 +1191,7 @@
       ],
       "wiki": "Task details",
       "sha256": "362df86f5b58eb42d7d85cd1295ccfe2c9a1723eca17a3d097135a2e1dd58e86",
-      "app_version": "0.8.38"
+      "app_version": "0.8.39"
     },
     {
       "id": "models.gguf",
@@ -1205,7 +1205,7 @@
       ],
       "wiki": "Models",
       "sha256": "7b14a3660b481e3cd28ce7f117af6b144a25c7ea8547c4194f0816192abb25ec",
-      "app_version": "0.8.38"
+      "app_version": "0.8.39"
     },
     {
       "id": "settings.trash_days",
@@ -1224,7 +1224,7 @@
         "trash-days"
       ],
       "sha256": "10b88338db9fbb042f6bba79430c2d12b70821aa749cdeabb387cfcc615ebecc",
-      "app_version": "0.8.38"
+      "app_version": "0.8.39"
     },
     {
       "id": "settings.trash_clean",
@@ -1260,7 +1260,7 @@
         "trash-auto"
       ],
       "sha256": "de340bdb3e2d5295c36138b59c3af1e4028622d54396a85e6752d42fc10ca708",
-      "app_version": "0.8.38"
+      "app_version": "0.8.39"
     },
     {
       "id": "settings.trash_auto_mcc",
@@ -1278,7 +1278,7 @@
         "trash-auto"
       ],
       "sha256": "8dc7a22ab5a24174e22efb8b76243c807f2ad91b799247d7b0214ac9ceac2613",
-      "app_version": "0.8.38"
+      "app_version": "0.8.39"
     },
     {
       "id": "settings.trash_auto_exec",
@@ -1296,7 +1296,7 @@
         "trash-auto"
       ],
       "sha256": "3f28a7c453aa76793e126ef845c397dc3f8230c7dd9e6b5128ca9c700455885f",
-      "app_version": "0.8.38"
+      "app_version": "0.8.39"
     },
     {
       "id": "settings.trash_auto_task",
@@ -1314,7 +1314,7 @@
         "trash-auto"
       ],
       "sha256": "6fae8f5c8928bbcc9385fb837e64cc404cf4b69a7bbe2b42d88d0a1a6e16ccc0",
-      "app_version": "0.8.38"
+      "app_version": "0.8.39"
     },
     {
       "id": "settings.trash_auto_app",
@@ -1332,7 +1332,7 @@
         "trash-auto"
       ],
       "sha256": "47685f181837fe84756bdbaba8e2d477b105327d249a626a6c9d05eb25a15f77",
-      "app_version": "0.8.38"
+      "app_version": "0.8.39"
     },
     {
       "id": "settings.trash_auto_ideas",
@@ -1347,7 +1347,7 @@
       ],
       "wiki": "Trash cleanup",
       "sha256": "5a4290d3140122010d410c40a8a8b391ad3a53bf08d6055f393ec95a48cbcd20",
-      "app_version": "0.8.38"
+      "app_version": "0.8.39"
     },
     {
       "id": "settings.trash_auto_files",
@@ -1362,7 +1362,7 @@
       ],
       "wiki": "Trash cleanup",
       "sha256": "ac69a805f2c956e8b8d945c140fd2d3d6f6c68fcd24f4a2573a2cc1ae809fa07",
-      "app_version": "0.8.38"
+      "app_version": "0.8.39"
     },
     {
       "id": "settings.automate_all",
@@ -1386,7 +1386,7 @@
         "trash-auto"
       ],
       "sha256": "a121253f33ca4f7f7368ec52656c892678c24b205e2628ae87afbf0b519bd8ff",
-      "app_version": "0.8.38"
+      "app_version": "0.8.39"
     },
     {
       "id": "settings.trash_pending",
@@ -1405,7 +1405,7 @@
         "trash-clean"
       ],
       "sha256": "d029208ed0089e2bb7096e7919633d795a894f8936e6f7896e63b6e2cb84a720",
-      "app_version": "0.8.38"
+      "app_version": "0.8.39"
     },
     {
       "id": "settings.trash_kind_mcc",
@@ -1423,7 +1423,7 @@
         "trash-clean"
       ],
       "sha256": "c414883d60e20f7b2927cf39befa54a135f82017b761c48744c19d364ec771d7",
-      "app_version": "0.8.38"
+      "app_version": "0.8.39"
     },
     {
       "id": "settings.trash_kind_exec",
@@ -1441,7 +1441,7 @@
         "trash-clean"
       ],
       "sha256": "145a60e34eda5e05bbb182ba21f20311d5ed918e3a066afe3331a2eaf6476e35",
-      "app_version": "0.8.38"
+      "app_version": "0.8.39"
     },
     {
       "id": "settings.trash_kind_task",
@@ -1459,7 +1459,7 @@
         "trash-clean"
       ],
       "sha256": "e3872abd7fc13d84e399d24fdab0658bcbaac069cd5672cf2ecc9677304dd421",
-      "app_version": "0.8.38"
+      "app_version": "0.8.39"
     },
     {
       "id": "settings.trash_kind_app",
@@ -1477,7 +1477,7 @@
         "trash-clean"
       ],
       "sha256": "e91db74bad053d4e397f839172eb91b60a9af0dbf25f18034ad3cc7f9c330c79",
-      "app_version": "0.8.38"
+      "app_version": "0.8.39"
     },
     {
       "id": "settings.trash_kind_revisions",
@@ -1495,7 +1495,7 @@
         "trash-clean"
       ],
       "sha256": "93af5eb2d965ab1bf700eb27905c2086aee80f1af0cd12b9807130043fc36681",
-      "app_version": "0.8.38"
+      "app_version": "0.8.39"
     },
     {
       "id": "settings.trash_kind_agents",
@@ -1513,7 +1513,7 @@
         "trash-clean"
       ],
       "sha256": "e7759770079a85e4bc9c947262d37a693ae2aa095170e2dec13b8e786b884826",
-      "app_version": "0.8.38"
+      "app_version": "0.8.39"
     },
     {
       "id": "settings.trash_kind_vocab",
@@ -1531,7 +1531,7 @@
         "trash-clean"
       ],
       "sha256": "1ebccd68c8309bfe56ca1c43a8f3030f0050cd9e8d7f83ee19370a765a8af0fa",
-      "app_version": "0.8.38"
+      "app_version": "0.8.39"
     },
     {
       "id": "settings.trash_kind_ideas",
@@ -1545,7 +1545,7 @@
       ],
       "wiki": "Trash retention",
       "sha256": "87c7a450b14e7c4341056cbc94bb01893bf29b8bda47938973fa6db7310d9b4c",
-      "app_version": "0.8.38"
+      "app_version": "0.8.39"
     },
     {
       "id": "settings.trash_kind_files",
@@ -1559,7 +1559,7 @@
       ],
       "wiki": "Trash retention",
       "sha256": "c2733a33b547c00ed5383a2e6d6c318e4e5a96145be74abc87761da8898cd5ff",
-      "app_version": "0.8.38"
+      "app_version": "0.8.39"
     },
     {
       "id": "settings.close_consent",
@@ -1576,7 +1576,7 @@
         "auto-review-set"
       ],
       "sha256": "0f1e851605847ef2047c4919ab89a810ad7637cc3d330e4025fec7679e4da37e",
-      "app_version": "0.8.38"
+      "app_version": "0.8.39"
     },
     {
       "id": "settings.cloud_consent",
@@ -1590,7 +1590,7 @@
       ],
       "wiki": "Settings",
       "sha256": "8c8f455e8dd3bc158cbdb0b0ce59bf829b875694175e1c3dbba6756d36054829",
-      "app_version": "0.8.38"
+      "app_version": "0.8.39"
     },
     {
       "id": "settings.termux_autostart",
@@ -1605,7 +1605,7 @@
       ],
       "wiki": "Service and startup",
       "sha256": "dcc490f90bc54458db25f01923696c1ed3c97682ba7ab4601e6090d9bc3c3a8c",
-      "app_version": "0.8.38"
+      "app_version": "0.8.39"
     },
     {
       "id": "settings.termux_new",
@@ -1620,7 +1620,7 @@
       ],
       "wiki": "Service and startup",
       "sha256": "d3552fbd5568ee17ed34eee881107c4fe0c6ca7670a1005468987bfa608f9e05",
-      "app_version": "0.8.38"
+      "app_version": "0.8.39"
     },
     {
       "id": "settings.phone_check",
@@ -1638,7 +1638,7 @@
         "start-check"
       ],
       "sha256": "0e31e7bdc6b2c1e3ce34eb0f8d0562a02dbd985fbf05dcceb914fef9107a74e8",
-      "app_version": "0.8.38"
+      "app_version": "0.8.39"
     },
     {
       "id": "settings.recording",
@@ -1653,7 +1653,7 @@
       ],
       "wiki": "Settings",
       "sha256": "5cf4f76eaa16ef8aff0f5a8301ce643fd16f91ed8a457d4d6b4495bca148a0e3",
-      "app_version": "0.8.38"
+      "app_version": "0.8.39"
     },
     {
       "id": "settings.connections",
@@ -1667,7 +1667,7 @@
       ],
       "wiki": "Settings",
       "sha256": "ebfa62876cbe19c577c88558a8779e4c53cd3ec1470997bb80e0957d591da845",
-      "app_version": "0.8.38"
+      "app_version": "0.8.39"
     },
     {
       "id": "settings.stuck",
@@ -1681,7 +1681,7 @@
       ],
       "wiki": "Settings",
       "sha256": "fd8595eb3e64822f7507f0d28ed97b893332a246535005ebc9f28a86930518a3",
-      "app_version": "0.8.38"
+      "app_version": "0.8.39"
     },
     {
       "id": "settings.board_check",
@@ -1695,7 +1695,7 @@
       ],
       "wiki": "Settings",
       "sha256": "6cf1a9de13f3f5b49b0f7ceb4352d7edb9df821945b167459e834499182e3ac9",
-      "app_version": "0.8.38"
+      "app_version": "0.8.39"
     },
     {
       "id": "settings.logs",
@@ -1713,7 +1713,7 @@
         "logs"
       ],
       "sha256": "7de13eab982e1f76ca3f480e90a4c9089a820147fdcbd8a299da7cc3f03d94f3",
-      "app_version": "0.8.38"
+      "app_version": "0.8.39"
     },
     {
       "id": "connectors",
@@ -1726,7 +1726,7 @@
         "menu"
       ],
       "wiki": "Connectors",
-      "app_version": "0.8.38",
+      "app_version": "0.8.39",
       "sha256": "85f5f80bd3f6fde66b42c21d476d5f37cb365c487bdc770486cfb5bf3a84563f"
     },
     {
@@ -1741,7 +1741,7 @@
       ],
       "wiki": "Connectors",
       "sha256": "585c722362ae8ce488f608d4e56211aafbdb8d06b42832f27a592ad04b2bb761",
-      "app_version": "0.8.38"
+      "app_version": "0.8.39"
     },
     {
       "id": "settings.speech",
@@ -1756,7 +1756,7 @@
       ],
       "wiki": "Settings",
       "sha256": "4ff466d3d637c6407404a61f8a562dccbd80e61b50267b868386bf8de0435eb1",
-      "app_version": "0.8.38"
+      "app_version": "0.8.39"
     },
     {
       "id": "settings.termux",
@@ -1771,7 +1771,7 @@
       ],
       "wiki": "Service and startup",
       "sha256": "ea78c5609fb93be203509e6af7a99ab2bb523724309692cb5c88d6d717c1cf0f",
-      "app_version": "0.8.38"
+      "app_version": "0.8.39"
     },
     {
       "id": "settings.bridge",
@@ -1786,7 +1786,7 @@
       ],
       "wiki": "Service and startup",
       "sha256": "e26fb26f941775191f0d6158e32a020df812c19c2d0da55c69eb03b661680158",
-      "app_version": "0.8.38"
+      "app_version": "0.8.39"
     },
     {
       "id": "settings.mcp",
@@ -1801,7 +1801,7 @@
       ],
       "wiki": "Service and startup",
       "sha256": "6f19029a78f49d08e64d63a869e6d0e37c3b5374dd17cd8ece98a2b2f5408ca7",
-      "app_version": "0.8.38"
+      "app_version": "0.8.39"
     },
     {
       "id": "settings.suggest",
@@ -1818,7 +1818,7 @@
         "suggest"
       ],
       "sha256": "289b2da33430d5fd027c11274d3f4508d77aa252df3ef7428dfdabaad1738176",
-      "app_version": "0.8.38"
+      "app_version": "0.8.39"
     },
     {
       "id": "voice.failed",
@@ -1832,7 +1832,7 @@
       ],
       "wiki": "Capture",
       "sha256": "1d0769db45f65973c8f7896ca15bf2b6f9b9880d23424b506bdd5f25d662b2b8",
-      "app_version": "0.8.38"
+      "app_version": "0.8.39"
     },
     {
       "id": "voice.status",
@@ -1847,7 +1847,7 @@
       ],
       "wiki": "Capture",
       "sha256": "e4c112219f46917317dd1e2c41db35e1625564ce3830b37c328ab9b807950ec2",
-      "app_version": "0.8.38"
+      "app_version": "0.8.39"
     },
     {
       "id": "card.suggestions",
@@ -1865,7 +1865,7 @@
         "suggestion-reject"
       ],
       "sha256": "acbd51e9d9734de0c9d3cb04dfed8f8a321a62369206557d0fc2709674ecc1ec",
-      "app_version": "0.8.38"
+      "app_version": "0.8.39"
     },
     {
       "id": "help.wiki_ask",
@@ -1882,7 +1882,7 @@
         "ask"
       ],
       "sha256": "880f8d5652c5d9de082ae79bc9d7f4c9d6be627d64e21e3b658b9dc10a2a67a2",
-      "app_version": "0.8.38"
+      "app_version": "0.8.39"
     },
     {
       "id": "help.context_pending",
@@ -1896,7 +1896,7 @@
       ],
       "wiki": "Context",
       "sha256": "6d454cbc78c2b4a0b5227663f6bae5d7dc9e1c405d14a810ab932df1dfaf4dc0",
-      "app_version": "0.8.38"
+      "app_version": "0.8.39"
     },
     {
       "id": "help.context_pinned",
@@ -1910,7 +1910,7 @@
       ],
       "wiki": "Context",
       "sha256": "04ec84e21c655bc4bae8bd8c70a443954974d64e62a5bdc7d5adbed9d8594e43",
-      "app_version": "0.8.38"
+      "app_version": "0.8.39"
     },
     {
       "id": "help.context_sliding",
@@ -1924,7 +1924,7 @@
       ],
       "wiki": "Context",
       "sha256": "8ded4c8709afb2cafc35e50692ea5d6159a243fdf0177e43addef58f10230b0f",
-      "app_version": "0.8.38"
+      "app_version": "0.8.39"
     },
     {
       "id": "files.conflict",
@@ -1938,7 +1938,7 @@
       ],
       "wiki": "Files",
       "sha256": "96e16f117c45d61d1e878cf43ffbe57234d75167ad67d8f135a12a3cd45ae32f",
-      "app_version": "0.8.38"
+      "app_version": "0.8.39"
     },
     {
       "id": "files.progress",
@@ -1951,7 +1951,7 @@
       ],
       "wiki": "Files",
       "sha256": "47470881164cf7c3a8803edceb97174cfa37a6e2063d31249d17704da471b37e",
-      "app_version": "0.8.38"
+      "app_version": "0.8.39"
     },
     {
       "id": "files.rename",
@@ -1964,7 +1964,7 @@
       ],
       "wiki": "Files",
       "sha256": "1b62b50bc1b681b16f44cc64671827628f58136bf27cd1c14f2f158d0f4f1d58",
-      "app_version": "0.8.38"
+      "app_version": "0.8.39"
     },
     {
       "id": "files.mkdir",
@@ -1977,7 +1977,7 @@
       ],
       "wiki": "Files",
       "sha256": "635a48c80536a872758d59d7f7b989e008cd3c11798d1e1b6ccd1cf52d773d15",
-      "app_version": "0.8.38"
+      "app_version": "0.8.39"
     },
     {
       "id": "files.to_trash",
@@ -1992,7 +1992,7 @@
       ],
       "wiki": "Shared file trash",
       "sha256": "0ac2c17152030c09e61209d6c08c903e46b98d187dc140088fc28709de4bd7e9",
-      "app_version": "0.8.38"
+      "app_version": "0.8.39"
     },
     {
       "id": "files.install",
@@ -2005,7 +2005,7 @@
       ],
       "wiki": "Files",
       "sha256": "695692d0a65a04505f4e2dd8937d8ae45cae8f750c3a11b8e24e91103e34fbce",
-      "app_version": "0.8.38"
+      "app_version": "0.8.39"
     },
     {
       "id": "files.sort_confirm",
@@ -2022,7 +2022,7 @@
         "files-plan"
       ],
       "sha256": "6754e4508fca1db15e8bc5c23bdfb8edf195883b4fad2f70b02a355b2f627939",
-      "app_version": "0.8.38"
+      "app_version": "0.8.39"
     },
     {
       "id": "task.correct",
@@ -2036,7 +2036,7 @@
       ],
       "wiki": "Task details",
       "sha256": "b95a6954db36ee631bf3f71ebd778ff92424a1af4f31b002f56efce87ed50737",
-      "app_version": "0.8.38"
+      "app_version": "0.8.39"
     },
     {
       "id": "task.confirm",
@@ -2050,7 +2050,7 @@
       ],
       "wiki": "Task details",
       "sha256": "6281ead39e522ed40c3a0d7292ba4991e1d44e9db9b465e9d3eb960f6cfe3a73",
-      "app_version": "0.8.38"
+      "app_version": "0.8.39"
     },
     {
       "id": "task.delete",
@@ -2065,7 +2065,7 @@
       ],
       "wiki": "Delete a task",
       "sha256": "9158dcb49bf519c90eb63911a0278607a7b9d086db3d33b8a01fb48305852b8e",
-      "app_version": "0.8.38"
+      "app_version": "0.8.39"
     },
     {
       "id": "task.quadrant",
@@ -2080,7 +2080,7 @@
       ],
       "wiki": "Task details",
       "sha256": "2087bfaa33c9d19ea8c6fa94b7bc67ff30fa15525bdcf9fa3f25955b4271ff5f",
-      "app_version": "0.8.38"
+      "app_version": "0.8.39"
     },
     {
       "id": "idea.edit",
@@ -2095,7 +2095,7 @@
       ],
       "wiki": "Idea details",
       "sha256": "179195cfcca12e5af68903f5b4ca2d2f63e42c2268b6b940373bc9249cf53235",
-      "app_version": "0.8.38"
+      "app_version": "0.8.39"
     },
     {
       "id": "vocab.term",
@@ -2108,7 +2108,7 @@
       ],
       "wiki": "Vocabulary",
       "sha256": "2b1e6d4d1050784a00170385d45aa8c7bb538dc137f69db0acf30d18454dc8d7",
-      "app_version": "0.8.38"
+      "app_version": "0.8.39"
     },
     {
       "id": "settings.agent_edit",
@@ -2128,7 +2128,7 @@
         "agent-restore"
       ],
       "sha256": "d53fc6f9cec352c3cecf59c51d2ae8f912eaa4e7dda9623571b8c39e270a8ca2",
-      "app_version": "0.8.38"
+      "app_version": "0.8.39"
     },
     {
       "id": "settings.look",
@@ -2142,7 +2142,7 @@
       ],
       "wiki": "Settings",
       "sha256": "24061e02572fcb32f47444882ad44e615ef1b46563cb523452abc71447ceaa7c",
-      "app_version": "0.8.38"
+      "app_version": "0.8.39"
     },
     {
       "id": "settings.agenda_fresh",
@@ -2157,7 +2157,7 @@
       ],
       "wiki": "Settings",
       "sha256": "d7b7df008e5298d7b055433cf75f0a023080c1a611a40e848d412f169fb169ed",
-      "app_version": "0.8.38"
+      "app_version": "0.8.39"
     },
     {
       "id": "agenda.summary",
@@ -2171,7 +2171,7 @@
       ],
       "wiki": "Agenda",
       "sha256": "9eb88a17bc5752b31d54d2cd0d7860551314840a5fadeee3f94c22a48c38455a",
-      "app_version": "0.8.38"
+      "app_version": "0.8.39"
     },
     {
       "id": "agenda.history",
@@ -2185,7 +2185,7 @@
       ],
       "wiki": "Agenda",
       "sha256": "6c2562f397a26008816e6fb2fbe8af194eaf590666f217227461f09021dff956",
-      "app_version": "0.8.38"
+      "app_version": "0.8.39"
     },
     {
       "id": "our_agenda",
@@ -2210,7 +2210,7 @@
       ],
       "wiki": "Desktop board in Agenda",
       "sha256": "dedea54634f07f406720757dc8eeb61a8069be63eb944f539fa2bf962a73474b",
-      "app_version": "0.8.38"
+      "app_version": "0.8.39"
     },
     {
       "id": "our_agenda.filters",
@@ -2223,7 +2223,7 @@
       ],
       "wiki": "Desktop board in Agenda",
       "sha256": "16682c266b750229ffc1a1c70f4cc82c46b00a61dc152591a595085bdfac7664",
-      "app_version": "0.8.38"
+      "app_version": "0.8.39"
     },
     {
       "id": "our_agenda.item",
@@ -2237,7 +2237,7 @@
       ],
       "wiki": "Desktop board in Agenda",
       "sha256": "f9533fe1ce79de4df3a329851ee24265b9518fdcda96fa7b18292e0fb46721b3",
-      "app_version": "0.8.38"
+      "app_version": "0.8.39"
     },
     {
       "id": "our_agenda.batch",
@@ -2252,7 +2252,7 @@
       ],
       "wiki": "Desktop board in Agenda",
       "sha256": "9ab1a6e0956daf0630915a8f7edf00a06b1fff7f3397bf23b3ad11e89a271aa0",
-      "app_version": "0.8.38"
+      "app_version": "0.8.39"
     },
     {
       "id": "our_agenda.requests",
@@ -2270,7 +2270,7 @@
       ],
       "wiki": "Desktop board in Agenda",
       "sha256": "e71d40225e74ad4f88181cc44e89e83c68397923294b1aa91098edca4badce82",
-      "app_version": "0.8.38"
+      "app_version": "0.8.39"
     },
     {
       "id": "our_agenda.automation",
@@ -2284,7 +2284,7 @@
       ],
       "wiki": "Desktop board in Agenda",
       "sha256": "0847c0de2fff10b494797696782fc3bb943d4bed0e0ddcd0807d5362813d61c6",
-      "app_version": "0.8.38"
+      "app_version": "0.8.39"
     },
     {
       "id": "our_agenda.deadline",
@@ -2299,7 +2299,7 @@
       ],
       "wiki": "Desktop board in Agenda",
       "sha256": "a3f6f0e331b94c81097539e71f43e62bb5fb67f8fa7eacee8164f11e87d022be",
-      "app_version": "0.8.38"
+      "app_version": "0.8.39"
     },
     {
       "id": "our_agenda.close",
@@ -2314,7 +2314,7 @@
       ],
       "wiki": "Desktop board in Agenda",
       "sha256": "d5bb6a0dd6b332debe1adf470192fb2c6d85d7f0f6da37114f293a1a9b9f7507",
-      "app_version": "0.8.38"
+      "app_version": "0.8.39"
     },
     {
       "id": "our_agenda.create",
@@ -2327,7 +2327,7 @@
       ],
       "wiki": "Desktop board in Agenda",
       "sha256": "a966a16edaf880ed6c1c6e26442248b4f2e3182bc6b04e54b2aaf598bf674418",
-      "app_version": "0.8.38"
+      "app_version": "0.8.39"
     },
     {
       "id": "our_agenda.decisions",
@@ -2342,7 +2342,7 @@
       ],
       "wiki": "Desktop board in Agenda",
       "sha256": "549744698a5057c78d6b7a5c874427b1b591ad61e15c414957c07f7078fdff0b",
-      "app_version": "0.8.38"
+      "app_version": "0.8.39"
     },
     {
       "id": "our_agenda.autoanswer",
@@ -2356,7 +2356,7 @@
       ],
       "wiki": "Desktop board in Agenda",
       "sha256": "41dbd2eabe9ff272b54080bce5136e5fe859cce68996962396af1b68e3a446d9",
-      "app_version": "0.8.38"
+      "app_version": "0.8.39"
     },
     {
       "id": "our_agenda.edit",
@@ -2371,7 +2371,7 @@
       ],
       "wiki": "Desktop board in Agenda",
       "sha256": "2d69d86ca9642a7fda71af551173c3948afeef001f4b80c416b024f0a114ac44",
-      "app_version": "0.8.38"
+      "app_version": "0.8.39"
     },
     {
       "id": "our_agenda.task",
@@ -2389,7 +2389,7 @@
       ],
       "wiki": "Desktop board in Agenda",
       "sha256": "d6d4cd3411ce09f52e6f5808b7fc74c4af2db43359309b35bb03ff75270ee246",
-      "app_version": "0.8.38"
+      "app_version": "0.8.39"
     },
     {
       "id": "our_agenda.hands",
@@ -2404,7 +2404,7 @@
       ],
       "wiki": "Desktop board in Agenda",
       "sha256": "2797f7a07e53fa1d3a74aa9be40de5006fe0162c665d2f35f1760d1536f0d970",
-      "app_version": "0.8.38"
+      "app_version": "0.8.39"
     },
     {
       "id": "our_agenda.step",
@@ -2419,7 +2419,7 @@
       ],
       "wiki": "Desktop board in Agenda",
       "sha256": "1a42fc7ebffc5b2d737c6f51304751543fe0ff450668954377edd8e77c6d4dca",
-      "app_version": "0.8.38"
+      "app_version": "0.8.39"
     },
     {
       "id": "voice.text",
@@ -2433,7 +2433,7 @@
       ],
       "wiki": "Capture",
       "sha256": "2ab0b678bb03c402eb5bd30a82f4f2156008636a580c1b1aa1daf948cb4afb8e",
-      "app_version": "0.8.38"
+      "app_version": "0.8.39"
     },
     {
       "id": "task.question_time",
@@ -2450,7 +2450,7 @@
         "postpone"
       ],
       "sha256": "770f04904f4aba9f5f7617184054e264f39d1645ec4074869af60089e806668e",
-      "app_version": "0.8.38"
+      "app_version": "0.8.39"
     }
   ]
 }

@@ -1,21 +1,21 @@
 # Petronus Mobile Center user guide
 
-## Programs and language
-
-Tap **+** in the menu and select a program. The download includes only missing files. Keep the app open while it downloads. After installation, open the program from the menu, even offline. To free space, return home and use **+** to remove a program. This keeps your records and the files required by other programs. Add it again whenever you need it.
-
-English is the default. Choose **Settings → Language** to download an optional language pack. You can switch back to English without a connection. Changing the language leaves stored records and command formats unchanged.
-
-MCC splits this file into pages under ~/mcc/wiki and writes wiki-index.json when a connected help service first needs it. A new source digest triggers a rebuild and moves old pages to ~/mcc/trash/wiki-<time>/. Page markers and second-level headings identify topics. Use the ASCII hyphen in headings.
+The separate Termux service splits this file into pages under ~/mcc/wiki and writes wiki-index.json when a connected help service first needs it. A new source digest triggers a rebuild and moves old pages to ~/mcc/trash/wiki-<time>/. Page markers and second-level headings identify topics. Use the ASCII hyphen in headings.
 
 <!-- page: about.md | Petronus Mobile Center -->
 Capture tasks and ideas on your phone, sort tasks by priority, hand work to configured agents and review their replies. The Android app also contains self-contained projects. For example, open Sport to log a workout without a desktop connection. The app service and startup depend on the startup switch.
 
 This edition accepts English input. It includes local resources and adapters. Command examples describe a compatible, separately installed MCC environment in Termux. Desktop exchange, cloud services and model files require additional configuration. Some commands may be unavailable in your environment.
 
+## Programs and language
+
+Tap **+** in the menu and select a program. The download includes only missing files. Keep the app open while it downloads. After installation, open the program from the menu, even offline. To free space, return home and use **+** to remove a program. This keeps your records and the files required by other programs. Add it again whenever you need it.
+
+English is the default. To use an existing matching language ZIP, open **Settings → Language → Import language pack** and select it. You can switch back to English without a connection. Changing the language leaves stored records and command formats unchanged.
+
 ## Version
 
-Android 0.8.38 (55). Open Settings to check the installed version. For a separate Termux installation use `bash ~/mcc/mcc-exec.sh version` and `bash ~/mcc/mcc-capture.sh --version`. The command reference describes the 3.1.19 series, including mcc_capture 1.11.4, mcc_voice 3.1.19, mcc_exec 1.4.1 and mcc_card 1.2.0. Confirm the bridge version on both sides before enabling it.
+Android 0.8.39 (56). Open Settings to check the installed version. For a separate Termux installation use `bash ~/mcc/mcc-exec.sh version` and `bash ~/mcc/mcc-capture.sh --version`. The command reference describes the 3.1.19 series, including mcc_capture 1.11.4, mcc_voice 3.1.19, mcc_exec 1.4.1 and mcc_card 1.2.0. Confirm the bridge version on both sides before enabling it.
 
 ## Changes in 3.1.12-3.1.19
 
@@ -49,9 +49,9 @@ Android 0.8.38 (55). Open Settings to check the installed version. For a separat
 A model can suggest actions. The user decides which to accept. Local records normally pass through Trash, where the default retention period is 21 days. Permanent cleanup cannot be undone. Verify the journal with `bash ~/mcc/mcc-journal.sh verify`. A task waiting for the user has status waiting_user. Keep credentials, including ~/mcc/gh_token, out of help questions and reports.
 
 <!-- page: install.md | Installation and update -->
-## Installation and update 0.8.38
+## Installation and update 0.8.39
 
-Follow the source kit README to verify a fresh checkout and build Android 0.8.38 (55). Use an empty test profile. The Termux 3.1.19 distribution is separate. Follow that distribution's instructions to verify SHA256SUMS, install its Python, shell, Markdown and JSON files in ~/mcc and run `bash ~/mcc/mcc-smoke.sh`. The older mcc-update.sh script was not supplied with that release.
+Follow the source kit README to verify a fresh checkout and build Android 0.8.39 (56). Use an empty test profile. The Termux 3.1.19 distribution is separate. Follow that distribution's instructions to verify SHA256SUMS, install its Python, shell, Markdown and JSON files in ~/mcc and run `bash ~/mcc/mcc-smoke.sh`.
 
 ## Android app
 
@@ -68,7 +68,7 @@ The external mcc-smoke.sh script checks files, tests and MCP exchange. mcc-statu
 With local weights and the appropriate Termux runtime installed, use `bash ~/mcc/mcc-model.sh fast --bg` or `bash ~/mcc/mcc-model.sh medium --bg` on port 8080. The optional help model uses port 8081 and MCC_LIGHT_GGUF. Models are not downloaded automatically. Protect loopback access because other apps can connect to local ports. A compatible llama-server uses the private key file ~/mcc/state/llama-api-key with mode 600. Check support for --api-key-file before enabling the service. An older server may warn and continue without this protection.
 
 <!-- page: commands-exec.md | mcc-exec.sh command reference -->
-Petronus Mobile Center 0.8.38 includes the Android adapters. The commands below describe a separately installed Termux service. The source kit does not include the Termux service, its shell commands or remote agents.
+Petronus Mobile Center 0.8.39 includes the Android adapters. The commands below describe a separately installed Termux service. The source kit does not include the Termux service, its shell commands or remote agents.
 
 Use `bash ~/mcc/mcc-exec.sh <command> [id] [options] --mode=exec [--json]`. The examples below use short forms. Include `--mode=exec` when running them manually. With `--json` the service returns one JSON line, as expected by the app. Exit code 0 means success, 1 means the service declined the request and 2 means the call was invalid. The bridge accepts `yes`, `no` and `cancel` in English.
 
@@ -247,7 +247,7 @@ The separate Termux service captures tasks and ideas with `bash ~/mcc/mcc-captur
 ## Capture commands
 Use `--text "..."` for a single text capture or `--keyboard` for a loop that reads phrases and answers one line at a time. `--source text|keyboard|voice-android|voice-whisper` records the input source. `--punct on|off` controls punctuation before parsing. `--llm <address>` sets the model address, which defaults to `127.0.0.1:8080`. `--no-autostart` prevents the service from starting an unresponsive model. `--speak` reads three lines about Q1 aloud.
 
-Select execution mode before capture. The app supplies `--mode=exec` automatically. Manual calls to `mcc-capture.sh`, `mcc-capture-push.sh` or `mcc-exec.sh` in Termux must explicitly select this mode for both text and microphone input. If the mode is missing, empty, unrecognized or set to `--mode=idea`, the service refuses the call before invoking a model, writing a file or sending anything. Ideas stay in the vault on the phone.
+Select execution mode before capture. For a voice or text capture in execution mode, PMC supplies `--mode=exec` automatically. For a manual capture in Termux, set the mode explicitly when calling `mcc-capture.sh` with text or microphone input. If the mode is missing, empty, unrecognized or set to `--mode=idea`, the service refuses the call before invoking a model, writing a file or sending anything. Ideas stay in the vault on the phone.
 
 The app always supplies `--whitelist-sha=<sha>`, the hash of its allowlist. It is optional for manual calls. If the supplied value differs, processing stops before any remote, token or Git access.
 
@@ -280,7 +280,7 @@ These scripts belong to the separate Termux installation. `bash ~/mcc/mcc-model.
 
 The script does not start models automatically or download them. It pins each model at first launch using the file size and SHA-256 checks of the beginning and end of the file. If another app replaces the shared file, the script refuses to launch it and leaves any running model alone. If you replaced it yourself, use `bash ~/mcc/mcc-model.sh pin fast|medium|light|helper` for the relevant slot. If several files match a pattern, leave only one match or set the file explicitly, for example with `MCC_FAST_GGUF`. Assigning a model to a slot from the app clears the previous pin for that slot.
 
-## mcc-update.sh
+## Updating the separate Termux service
 For manual updates, follow the instructions provided with your Termux service. See Installation and updates for the Android app.
 
 ## mcc-journal.sh
@@ -874,7 +874,7 @@ Handoff sets `assigned_pending_start`. The `working` state requires an acknowled
 - `bash ~/mcc/mcc-exec.sh sufficiency <id> --json` checks current metadata and start status without changing the task.
 - `bash ~/mcc/mcc-exec.sh sufficiency-watch --json` runs one watchdog pass. Use `--interval=60` to check every 60 seconds and `--rounds=N` to limit the number of passes. Each `pull` also runs a pass.
 - With `MCC_AUTOMATE_ALL=1`, the server reports a block without asking a question. It does not apply automatic fixes.
-- `mcc_verdict.py` returns `READY`, `BLOCKED` or `UNKNOWN`. Any missing requirement means `BLOCKED`. Otherwise an unmeasured check, including an agent with no availability data, means `UNKNOWN`.
+- The external verdict service returns `READY`, `BLOCKED` or `UNKNOWN`. Any missing requirement means `BLOCKED`. Otherwise an unmeasured check, including an agent with no availability data, means `UNKNOWN`.
 - Name one specific assignee. A lane, group, mention, comma-separated list or generic selection such as anyone or everyone is insufficient. This includes `lane:`, `group:` and `@`.
 - The watchdog and polling can reserve a task in `assigned_pending_start`. Only an assignee acknowledgement plus evidence of work sets `working`.
 - The server publishes `eta_utc` only when the verdict is `READY` and `estimate_min` is available.
@@ -886,7 +886,7 @@ Handoff sets `assigned_pending_start`. The `working` state requires an acknowled
 
 <!-- page: app-nav.md | App navigation -->
 ## Menu and navigation
-In version 0.8.38 the bottom bar opens Capture, Agenda, Vault, Connectors and Settings. Tap the top-left menu for these sections, Vocabulary, Models, Trash and Help. Additional entries include DoT, Files, Digital Plate and Projects. To close the menu, tap the header arrow or Android Back. Vault uses one password and contains Ideas. Open Vocabulary from the menu.
+In version 0.8.39 the bottom bar opens Capture, Agenda, Vault, Connectors and Settings. Tap the top-left menu for these sections, Vocabulary, Models, Trash and Help. DoT and Files stay in the menu. Tap **+** to add Digital Plate and other programs. To close the menu, tap the header arrow or Android Back. Vault uses one password and contains Ideas. Open Vocabulary from the menu.
 
 Agenda has tabs for Agenda, Tasks and Transfers. On deeper screens, such as task details or task trash, the top Back button appears when there is a previous screen. Android Back is always available. Tap ? for the current help card. If the screen has no card, the app shows menu help. Read the Digital Plate card in Help when using full-screen mode.
 
