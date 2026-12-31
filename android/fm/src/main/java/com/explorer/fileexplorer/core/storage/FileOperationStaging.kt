@@ -2,7 +2,7 @@
  * Ported from FileExplorer by SysAdminDoc, https://github.com/SysAdminDoc/FileExplorer (commit 6492cdc).
  * MIT License. Copyright (c) 2025 SysAdminDoc. Full license text: fm/LICENSE-FileExplorer-MIT.txt
  * (also shown in the app: About / Licences).
- * Any changes by PetronusOperationalCentre are licensed under PolyForm Noncommercial 1.0.0.
+ * Any changes by Petronus Mobile Center are licensed under PolyForm Noncommercial 1.0.0.
  * Changes for MCC (0.8.1): move recovery never deletes the only complete copy (keeps both, reports
  * a conflict); manifest paths are confined (staged inside the operation folder, deleted/committed paths direct
  * children of the base folder); a journal with a path outside is kept, not acted on, and reported.

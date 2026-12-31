@@ -225,12 +225,14 @@
           {
             "id": "csv",
             "label": "Bank statement CSV",
-            "type": "file"
+            "type": "file",
+            "hint": "Added {added}. Skipped {matched} matching transactions with an ID."
           },
           {
             "id": "config",
             "label": "Column mapping JSON",
-            "type": "file"
+            "type": "file",
+            "hint": "Skipped {pending} possible duplicates without an ID. Check these CSV lines (up to 10) — {lines}. Check the flagged rows against your statement. If a purchase is missing, import a separate file with just that row. Give it a unique ID and map the ID column name in columns.id. Keep that ID and source for retries. Do not assign new IDs to the whole statement."
           }
         ]
       },

@@ -103,7 +103,7 @@ internal fun DecisionOverview(groups: DecisionGroups, nowMs: Long, now: java.tim
         focusHandled()
     }
     if (groups.confirmed.isNotEmpty()) {
-        Text("Awaiting your reply", style = MaterialTheme.typography.labelLarge)
+        Text(mcc.app.programs.Language.text("Awaiting your reply"), style = MaterialTheme.typography.labelLarge)
         groups.confirmed.forEach { item -> key(item.qid) {
             val expanded = selected == item.qid
             val focusModifier = if (focusQid == item.qid) Modifier.bringIntoViewRequester(focusedRow) else Modifier
@@ -121,7 +121,7 @@ internal fun DecisionOverview(groups: DecisionGroups, nowMs: Long, now: java.tim
                 sourceDetail(item)
                 if (openRule != null && item.allowsPhoneAnswer(now)) {
                     TextButton(onClick = { openRule(item.client, item.chat) }, modifier = Modifier.testTag("decision-rule-" + item.qid)) {
-                        Text("Always reply this way…")
+                        Text(mcc.app.programs.Language.text("Always reply this way…"))
                     }
                 }
             }
@@ -171,7 +171,7 @@ internal fun DecisionOverview(groups: DecisionGroups, nowMs: Long, now: java.tim
                         mcc.core.board.BoardText.waited(item.askedAt, now), now)
                     if (openRule != null && item.allowsPhoneAnswer(now)) {
                         TextButton(onClick = { openRule(item.client, item.chat) }, modifier = Modifier.testTag("decision-rule-" + item.qid)) {
-                            Text("Always reply this way…")
+                            Text(mcc.app.programs.Language.text("Always reply this way…"))
                         }
                     }
                 }
@@ -268,9 +268,9 @@ private fun <T> DecisionSourcePages(entries: List<T>, tag: String, show: @Compos
     if (last > 0) {
         Row(Modifier.fillMaxWidth().testTag(tag), horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically) {
-            TextButton(onClick = { index = page - 1 }, enabled = page > 0) { Text("Back") }
+            TextButton(onClick = { index = page - 1 }, enabled = page > 0) { Text(mcc.app.programs.Language.text("Back")) }
             Text("${page + 1} of ${last + 1}", style = MaterialTheme.typography.bodySmall)
-            TextButton(onClick = { index = page + 1 }, enabled = page < last) { Text("Next") }
+            TextButton(onClick = { index = page + 1 }, enabled = page < last) { Text(mcc.app.programs.Language.text("Next")) }
         }
     }
 }
@@ -286,10 +286,10 @@ private fun DecisionSource(item: DecisionItem, openTask: (() -> Unit)?) {
     Text("Question number · " + item.qid, style = MaterialTheme.typography.bodySmall)
     if (openTask != null) {
         OutlinedButton(onClick = openTask, modifier = Modifier.testTag("decision-open-task-" + item.qid)) {
-            Text("Open task")
+            Text(mcc.app.programs.Language.text("Open task"))
         }
     } else {
-        Text("Give your Agenda the question number to find the request on the computer.",
+        Text(mcc.app.programs.Language.text("Give your Agenda the question number to find the request on the computer."),
             Modifier.testTag("decision-qid-help-" + item.qid), style = MaterialTheme.typography.bodySmall)
     }
     CopyDecisionSource(client, null, item.qid, item.qid)
@@ -354,14 +354,14 @@ internal fun DecisionCard(item: DecisionItem, request: OurAgendaRequest?, nowMs:
                 else -> "Filter hid the question. Check the reply status in the chat."
             }, style = MaterialTheme.typography.bodySmall)
             else item.questions.forEach { Text(it.question, style = MaterialTheme.typography.bodyMedium) }
-            if (!item.withheld && item.answerState == "recorded") Text("Reply sent, awaiting confirmation",
+            if (!item.withheld && item.answerState == "recorded") Text(mcc.app.programs.Language.text("Reply sent, awaiting confirmation"),
                 Modifier.testTag("decision-recorded-" + item.qid), style = MaterialTheme.typography.labelLarge)
             if (item.operatorWait == "not_waiting") {
-                if (!item.withheld) Text("The original chat no longer expects a reply.", style = MaterialTheme.typography.bodySmall)
+                if (!item.withheld) Text(mcc.app.programs.Language.text("The original chat no longer expects a reply."), style = MaterialTheme.typography.bodySmall)
             } else if (item.windowEnd?.let { !it.isAfter(now) } == true || windowClosed && item.allowsPhoneAnswer(now)) {
-                Text("The MCC reply window expired.", style = MaterialTheme.typography.bodySmall)
+                Text(mcc.app.programs.Language.text("The MCC reply window expired."), style = MaterialTheme.typography.bodySmall)
             } else if (!item.withheld && item.answerState != "recorded") {
-                Text("You can reply in the original chat.", style = MaterialTheme.typography.bodySmall)
+                Text(mcc.app.programs.Language.text("You can reply in the original chat."), style = MaterialTheme.typography.bodySmall)
             }
             DecisionSource(item, openTask)
             return@Column
@@ -372,10 +372,10 @@ internal fun DecisionCard(item: DecisionItem, request: OurAgendaRequest?, nowMs:
             held -> Row(verticalAlignment = Alignment.CenterVertically) {
                 Text("Sending reply in " + (((request!!.holdUntil ?: 0L) - nowMs + 999) / 1000) + " s", Modifier.weight(1f),
                     style = MaterialTheme.typography.bodySmall)
-                TextButton(onClick = { cancel(request.eventId) }) { Text("Cancel") }
+                TextButton(onClick = { cancel(request.eventId) }) { Text(mcc.app.programs.Language.text("Cancel")) }
             }
-            sent -> Text("Reply sent, awaiting the computer", style = MaterialTheme.typography.bodySmall)
-            request?.state == "applied" -> Text("Reply accepted for delivery to chat", style = MaterialTheme.typography.bodySmall)
+            sent -> Text(mcc.app.programs.Language.text("Reply sent, awaiting the computer"), style = MaterialTheme.typography.bodySmall)
+            request?.state == "applied" -> Text(mcc.app.programs.Language.text("Reply accepted for delivery to chat"), style = MaterialTheme.typography.bodySmall)
             request?.state == "conflict" -> Text("Question already closed" + (request.detail?.let { ": $it" } ?: ""),
                 style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
             request?.state == "rejected" -> Text("Reply rejected" + (request.detail?.let { ": $it" } ?: ""),
@@ -407,6 +407,6 @@ internal fun DecisionCard(item: DecisionItem, request: OurAgendaRequest?, nowMs:
             }
         }
         if (!oneTap) Button(onClick = { answer(item, picks.map { it.sorted() }) }, enabled = picks.all { it.isNotEmpty() },
-            modifier = Modifier.testTag("decision-submit-" + item.qid)) { Text("Reply") }
+            modifier = Modifier.testTag("decision-submit-" + item.qid)) { Text(mcc.app.programs.Language.text("Reply")) }
     }
 }

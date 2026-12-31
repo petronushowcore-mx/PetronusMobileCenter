@@ -1,7 +1,7 @@
 @file:OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
 package mcc.app.ui.screens
 
-import androidx.compose.ui.res.stringResource
+import mcc.app.programs.stringResource
 import mcc.app.R
 import androidx.compose.material3.SegmentedButton
 import androidx.compose.material3.SegmentedButtonDefaults
@@ -96,7 +96,7 @@ fun StackUpCard(status: Status, op: StackOp, withMcp: Boolean, onWithMcp: (Boole
             if (status.llm?.running == true) OutlinedButton(onClick = onStopModel, enabled = op.running == null) { Text(stringResource(R.string.ui_113)) }
             if (status.mcp?.running == true) OutlinedButton(onClick = onStopMcp, enabled = op.running == null) { Text(stringResource(R.string.ui_114)) }
         }
-        if (!enabled) Text("Bridge missing or outdated. The app will run mcc-model.sh and mcc_mcp.py directly from ~/mcc and check ports.", style = MaterialTheme.typography.bodySmall,
+        if (!enabled) Text(mcc.app.programs.Language.text("Bridge missing or outdated. The app will run mcc-model.sh and mcc_mcp.py directly from ~/mcc and check ports."), style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }
@@ -197,7 +197,7 @@ fun TermuxSetupCard(st: mcc.core.termux.TermuxSetup.Status, onGrant: () -> Unit,
                             style = MaterialTheme.typography.bodySmall)
                     }
                     Button(onClick = { onCopy(mcc.core.termux.TermuxSetup.ONE_TIME_LINE) }) { Text(stringResource(R.string.ui_120)) }
-                    Text("One-time setup. App updates keep it.", style = MaterialTheme.typography.bodySmall,
+                    Text(mcc.app.programs.Language.text("One-time setup. App updates keep it."), style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
                 Text(mcc.core.termux.TermuxSetup.REINSTALL_NOTE, style = MaterialTheme.typography.bodySmall,

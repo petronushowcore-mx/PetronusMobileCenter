@@ -36,9 +36,9 @@ export default function GuideView({ goals, onOpenGoals, onNewAnalysis }: { goals
       <div className="method-grid">
         <section className="method-section">
           <span className="overline">HOW WE CALCULATE</span>
-          <h2>From photo to portion</h2>
+          <h2>How portions are estimated</h2>
           <ol className="method-list">
-            <li><span>1</span><div><strong>Recognition</strong><p>The Swin model compares your photo with 101 Food-101 categories. Below 45% confidence, you choose the dish before calories are added.</p></div></li>
+            <li><span>1</span><div><strong>Recognition</strong><p>In the standalone browser edition, the Swin model compares your photo with 101 Food-101 categories. Below 45% confidence, you choose the dish before calories are added.</p></div></li>
             <li><span>2</span><div><strong>Typical ingredients</strong><p>An approximate recipe divides the total across ingredients. Remove or add foods to match your meal.</p></div></li>
             <li><span>3</span><div><strong>Weight and nutrients</strong><p>Calories and nutrients come from the reference data for the dish. Changing the portion scales your ingredients and preserves your edits.</p></div></li>
           </ol>
@@ -53,7 +53,7 @@ export default function GuideView({ goals, onOpenGoals, onNewAnalysis }: { goals
             <li>The model can misidentify mixed or uncommon dishes.</li>
             <li>Values vary by product. Check packaging for labelled foods.</li>
           </ul>
-          <div className="privacy-card"><ShieldCheck size={24} /><div><strong>Photo analysis runs on your device</strong><p>In MCC, add ingredients manually and attach a photo if you like. Only the standalone browser edition can download the Food-101 model from Hugging Face. After that, the cached model may work offline. The browser stores diary text in localStorage and photos in IndexedDB.</p></div></div>
+          <div className="privacy-card"><ShieldCheck size={24} /><div><strong>How photos are used</strong><p>In PMC, add ingredients manually and attach a photo if you like. Only the standalone browser edition can download the Food-101 model from Hugging Face. After that, the cached model may work offline. The browser stores diary text in localStorage and photos in IndexedDB.</p></div></div>
         </section>
       </div>
 

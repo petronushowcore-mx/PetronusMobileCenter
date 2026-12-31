@@ -1,6 +1,6 @@
 package mcc.app.ui.screens
 
-import androidx.compose.ui.res.stringResource
+import mcc.app.programs.stringResource
 import mcc.app.R
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -83,7 +83,7 @@ fun TaskTrashScreen() {
     LaunchedEffect(Unit) { app.exec.refreshTaskTrash() }
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Text("Task trash", style = MaterialTheme.typography.headlineSmall, modifier = Modifier.weight(1f))
+            Text(mcc.app.programs.Language.text("Task trash"), style = MaterialTheme.typography.headlineSmall, modifier = Modifier.weight(1f))
             IconButton(onClick = { app.exec.refreshTaskTrashByUser() }) { Icon(Icons.Filled.Refresh, "Refresh task trash") }
         }
         Small("Task trash keeps entries for ${mcc.core.v080.TrashPeriod.label(trash.value?.days ?: mcc.core.v080.TrashPeriod.days)} (configurable, default ${mcc.core.v080.TrashPeriod.DEFAULT}). Each task shows its expiry date. Use Clear expired items in Settings → Trash cleanup to remove them. Agenda tasks stay unchanged on the phone. " +

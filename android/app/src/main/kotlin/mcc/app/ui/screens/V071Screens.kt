@@ -1,6 +1,6 @@
 package mcc.app.ui.screens
 
-import androidx.compose.ui.res.stringResource
+import mcc.app.programs.stringResource
 import mcc.app.R
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -120,14 +120,14 @@ private fun AgentDialog(e: AgentEdit, rolesRu: Map<String, String>, channelsRu: 
                     isError = id.isNotEmpty() && !idOk, modifier = Modifier.fillMaxWidth())
                 else S("id: ${e.row.id}")
                 OutlinedTextField(name, { name = it.replace("\n", " ").take(60) }, label = { mcc.app.ui.screens.FieldLabel(stringResource(R.string.ui_102)) }, singleLine = true, modifier = Modifier.fillMaxWidth())
-                Text("Channel", style = MaterialTheme.typography.labelLarge)
+                Text(mcc.app.programs.Language.text("Channel"), style = MaterialTheme.typography.labelLarge)
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     AgentRegistry.CHANNELS.forEach { c -> FilterChip(channel == c, { channel = c }, { Text(channelsRu[c] ?: c) }) }
                 }
                 OutlinedTextField(path, { path = it.replace("\n", " ").take(200) }, label = { mcc.app.ui.screens.FieldLabel(stringResource(R.string.ui_103)) }, singleLine = true,
                     modifier = Modifier.fillMaxWidth())
                 Row(verticalAlignment = Alignment.CenterVertically) {   // what each role means
-                    Text("Roles", style = MaterialTheme.typography.labelLarge); HelpDot("settings.agent_roles")
+                    Text(mcc.app.programs.Language.text("Roles"), style = MaterialTheme.typography.labelLarge); HelpDot("settings.agent_roles")
                 }
                 AgentRegistry.ROLES.forEach { ro ->
                     Row(Modifier.fillMaxWidth().clickable(onClickLabel = rolesRu[ro] ?: ro) { roles = if (ro in roles) roles - ro else roles + ro },
@@ -215,10 +215,10 @@ fun WikiScreen() {
     fun openSection(id: String) { app.exec.openWikiSection(id); ui.launch { scroll.animateScrollTo(0) } }
     Column(Modifier.fillMaxSize().verticalScroll(scroll).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Text("Help / Wiki", style = MaterialTheme.typography.headlineSmall, modifier = Modifier.weight(1f))
+            Text(mcc.app.programs.Language.text("Help / Wiki"), style = MaterialTheme.typography.headlineSmall, modifier = Modifier.weight(1f))
             IconButton(onClick = { app.exec.refreshWikiByUser() }) { Icon(Icons.Filled.Refresh, "Refresh help") }
         }
-        S("PetronusOperationalCentre help. A lightweight model looks up answers and cites the relevant section.")
+        S("Petronus Mobile Center help. A lightweight model looks up answers and cites the relevant section.")
         SectionCard() {
             HelpTitle("Ask", "help.wiki_ask")
             OutlinedTextField(q, { q = it.take(500) }, label = { mcc.app.ui.screens.FieldLabel(stringResource(R.string.ui_107)) }, modifier = Modifier.fillMaxWidth())
@@ -267,7 +267,7 @@ fun ContextScreen() {
     var showSliding by rememberSaveable { mutableStateOf(false) }
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Text("Context", style = MaterialTheme.typography.headlineSmall, modifier = Modifier.weight(1f))
+            Text(mcc.app.programs.Language.text("Context"), style = MaterialTheme.typography.headlineSmall, modifier = Modifier.weight(1f))
             IconButton(onClick = { app.exec.refreshContextByUser() }) { Icon(Icons.Filled.Refresh, "Refresh context") }
         }
         S("Read-only view of what MCC passes to a new model. Models propose edits and MCC records them. " +

@@ -38,6 +38,14 @@ internal fun VaultPlateJournalScreen(onBack: () -> Unit) {
     val app = LocalApp.current
     val epoch = app.vault.accessEpoch.collectAsState().value
     if (!app.vault.isOpen) return
+    BackHandler(onBack = onBack)
+    if (!mcc.app.programs.ProgramMenu.installed("digital_plate")) {
+        Column(Modifier.fillMaxSize().padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            TextButton(onClick = onBack) { Text(mcc.app.programs.Language.text("Back to profile")) }
+            Button(onClick = { mcc.app.programs.ProgramMenu.visible = true }) { Text(mcc.app.programs.Language.text("Add Digital Plate to use the journal")) }
+        }
+        return
+    }
     val access = remember(app) { VaultPlateJournal(app) }
     val uiScope = rememberCoroutineScope()
     var scope by remember(epoch) { mutableStateOf<VaultPlateJournal.Scope?>(null) }
@@ -54,16 +62,15 @@ internal fun VaultPlateJournalScreen(onBack: () -> Unit) {
             pending = false
         }
     }
-    BackHandler(onBack = onBack)
     Column(Modifier.fillMaxSize().padding(16.dp).testTag("vault_plate_journal"),
         verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        TextButton(onClick = onBack) { Text("Back to profile") }
-        Text("Digital Plate journal", style = MaterialTheme.typography.headlineSmall)
-        Text("Import saved entries, intervals and measurements from this device into your vault.")
+        TextButton(onClick = onBack) { Text(mcc.app.programs.Language.text("Back to profile")) }
+        Text(mcc.app.programs.Language.text("Digital Plate journal"), style = MaterialTheme.typography.headlineSmall)
+        Text(mcc.app.programs.Language.text("Import saved entries, intervals and measurements from this device into your vault."))
         message?.let { Text(it) }
         val granted = scope
         if (granted == null) {
-            Button(enabled = !pending, onClick = { confirming = true }) { Text("Connect journal") }
+            Button(enabled = !pending, onClick = { confirming = true }) { Text(mcc.app.programs.Language.text("Connect journal")) }
         } else {
             Text("Saved · $applied")
             Text("Already in vault · $unchanged")
@@ -101,8 +108,8 @@ internal fun VaultPlateJournalScreen(onBack: () -> Unit) {
     }
     if (confirming) AlertDialog(
         onDismissRequest = { confirming = false },
-        title = { Text("Connect the journal to this vault?") },
-        text = { Text("This links the journal on this device to the current profile.") },
+        title = { Text(mcc.app.programs.Language.text("Connect the journal to this vault?")) },
+        text = { Text(mcc.app.programs.Language.text("This links the journal on this device to the current profile.")) },
         confirmButton = { TextButton(onClick = {
             confirming = false
             pending = true
@@ -116,7 +123,7 @@ internal fun VaultPlateJournalScreen(onBack: () -> Unit) {
                     message = if (authorized == null) "Open the vault and link the journal owner’s profile" else null
                 }
             }
-        }) { Text("Connect") } },
-        dismissButton = { TextButton(onClick = { confirming = false }) { Text("Cancel") } },
+        }) { Text(mcc.app.programs.Language.text("Connect")) } },
+        dismissButton = { TextButton(onClick = { confirming = false }) { Text(mcc.app.programs.Language.text("Cancel")) } },
     )
 }

@@ -19,6 +19,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.CenterFocusStrong
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Lock
@@ -63,7 +64,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.stringResource
+import mcc.app.programs.stringResource
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
@@ -111,6 +112,7 @@ class MainActivity : ComponentActivity(), AppActions {
     override fun onCreate(savedInstanceState: Bundle?) {
         installSplashScreen()
         super.onCreate(savedInstanceState)
+        mcc.app.programs.Language.restore(applicationContext)
         setTaskDescription(taskDescription())
         // A recreated Activity still carries the original launch Intent. The navigation
         // entry owns delivered taps. Only a tap still waiting for that handoff belongs here.
@@ -296,6 +298,7 @@ internal fun Root(openResultTick: Int, startRoute: String? = null, openTask: Str
     LaunchedEffect(openResultTick) { if (openResultTick > 0) { nav.currentBackStackEntryFlow.first(); mcc.app.ui.screens.push(nav, Screens.RESULT_ROUTE, single = true) } }
     val entry by nav.currentBackStackEntryAsState()
     val route = entry?.destination?.route
+    mcc.app.programs.ProgramMenu.Host(route)
     LaunchedEffect(route) { app.vault.onRoute(route); onRouteChanged(route) }   // Lock outside idea screens.
     // Hide both bars in full-screen DoT.
     val fullBleed = mcc.core.dot.DotChrome.fullBleed(route) || route in setOf(Screens.DIGITAL_PLATE_ROUTE, "project/tarelka", "project/tarelka_core")
@@ -322,12 +325,12 @@ internal fun Root(openResultTick: Int, startRoute: String? = null, openTask: Str
                     Column(Modifier.weight(1f)) {
                         Text(stringResource(R.string.app_name), style = MaterialTheme.typography.titleLarge)
                         Text(stringResource(R.string.app_role), style = MaterialTheme.typography.bodyMedium)
-                        Text("by Navigational Cybernetics", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        Text(mcc.app.programs.Language.text("by Navigational Cybernetics"), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                     // Allow the user to collapse the panel using the button or Back.
                     androidx.compose.material3.FilledTonalIconButton(onClick = { scope.launch { drawer.close() } },
                                                                      modifier = Modifier.testTag("drawer_close")) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, "Collapse menu")
+                        Icon(Icons.AutoMirrored.Filled.ArrowBack, mcc.app.programs.Language.text("Collapse menu"))
                     }
                 }
                 // Respect screen-specific Back handlers before exiting the app.
@@ -338,7 +341,7 @@ internal fun Root(openResultTick: Int, startRoute: String? = null, openTask: Str
                 Column(Modifier.verticalScroll(androidx.compose.foundation.rememberScrollState())) {
                     drawerItems.forEach { m ->
                         NavigationDrawerItem(
-                            label = { Text(m.title) },
+                            label = { Text(mcc.app.programs.Language.text(m.title)) },
                             icon = { Icon(Screens.icon(m), contentDescription = null, tint = Screens.tint(m)) },
                             selected = route == m.route || ModuleRegistry.HUB[route] == m.id,
                             onClick = {
@@ -348,11 +351,23 @@ internal fun Root(openResultTick: Int, startRoute: String? = null, openTask: Str
                             modifier = Modifier.padding(horizontal = 12.dp),
                         )
                     }
-                    // Group embedded products below a divider in the drawer.
+                    // Installed programs and built-in tools appear below the picker.
                     HorizontalDivider(Modifier.padding(vertical = 8.dp).testTag("drawer_products"))
+                    NavigationDrawerItem(
+                        label = { Text(mcc.app.programs.Language.text("Choose programs")) },
+                        icon = { Icon(Icons.Filled.Add, contentDescription = null) },
+                        selected = false,
+                        onClick = {
+                            scope.launch {
+                                drawer.close()
+                                mcc.app.programs.ProgramMenu.visible = true
+                            }
+                        },
+                        modifier = Modifier.padding(horizontal = 12.dp).testTag("program_picker")
+                    )
                     ModuleRegistry.PRODUCTS.forEach { p ->
-                        NavigationDrawerItem(
-                            label = { Text(p.title) },
+                        if (p.id == "files" || p.id == "dot" || mcc.app.programs.ProgramMenu.installed(p.id)) NavigationDrawerItem(
+                            label = { Text(mcc.app.programs.Language.text(p.title)) },
                             // Use the section icon for integrated products such as the file manager.
                             icon = {
                                 val module = ModuleRegistry.DEFAULT.firstOrNull { it.id == p.id }
@@ -387,19 +402,19 @@ internal fun Root(openResultTick: Int, startRoute: String? = null, openTask: Str
             },
             topBar = {
                 if (!fullBleed) TopAppBar(
-                    title = { if (route in mcc.app.ui.screens.AGENDA_TABS) mcc.app.ui.screens.AgendaTabs(route!!, nav) else Text(title) },
+                    title = { if (route in mcc.app.ui.screens.AGENDA_TABS) mcc.app.ui.screens.AgendaTabs(route!!, nav) else Text(mcc.app.programs.Language.text(title)) },
                     navigationIcon = {
                         if (ModuleRegistry.showBack(route, nav.previousBackStackEntry != null, mcc.app.ui.screens.AGENDA_TABS,
                                 prevRoute = nav.previousBackStackEntry?.destination?.route,
                                 moved = entry?.savedStateHandle?.get<Boolean>(mcc.app.ui.screens.MOVED_KEY) == true))
-                            IconButton(onClick = { nav.popBackStack() }) { Icon(Icons.AutoMirrored.Filled.ArrowBack, "Back") }
-                        else IconButton(onClick = { scope.launch { drawer.open() } }) { Icon(Icons.Filled.Menu, "Menu") }
+                            IconButton(onClick = { nav.popBackStack() }) { Icon(Icons.AutoMirrored.Filled.ArrowBack, mcc.app.programs.Language.text("Back")) }
+                        else IconButton(onClick = { scope.launch { drawer.open() } }) { Icon(Icons.Filled.Menu, mcc.app.programs.Language.text("Menu")) }
                     },
                     actions = {
                         // the shared Agenda has its own card (our-agenda) now, so its “?” is shown like on every screen
                         val hid = mcc.app.ui.screens.helpIdFor(app, route)
                         IconButton(onClick = { app.v080.openHelp(hid) }) {
-                            Icon(Icons.Filled.Info, "Help · " + (app.v080.help.byId(hid)?.title ?: title))
+                            Icon(Icons.Filled.Info, mcc.app.programs.Language.text("Help") + " · " + mcc.app.programs.Language.text(app.v080.help.byId(hid)?.title ?: title))
                         }
                     },
                     colors = TopAppBarDefaults.topAppBarColors(containerColor = mcc.app.ui.theme.Tokens.Page),
@@ -416,17 +431,17 @@ internal fun Root(openResultTick: Int, startRoute: String? = null, openTask: Str
                 composable(Screens.RESULT_ROUTE) { CaptureResultScreen(nav) }
                 composable(Screens.DOT_ROUTE) { mcc.app.ui.screens.DotScreen(nav) }
                 composable(Screens.DIGITAL_PLATE_ROUTE) {
-                    mcc.app.ui.screens.DigitalPlateScreen(onBack = { nav.popBackStack() })
+                    mcc.app.programs.ProgramMenu.Require("digital_plate") { mcc.app.ui.screens.DigitalPlateScreen(onBack = { nav.popBackStack() }) }
                 }
                 composable("project/tarelka") {
-                    mcc.app.ui.screens.DigitalPlateScreen(mcc.app.ui.screens.PlateEdition.PLATE) { nav.popBackStack() }
+                    mcc.app.programs.ProgramMenu.Require("tarelka") { mcc.app.ui.screens.DigitalPlateScreen(mcc.app.ui.screens.PlateEdition.PLATE) { nav.popBackStack() } }
                 }
                 composable("project/tarelka_core") {
-                    mcc.app.ui.screens.DigitalPlateScreen(mcc.app.ui.screens.PlateEdition.CORE) { nav.popBackStack() }
+                    mcc.app.programs.ProgramMenu.Require("tarelka_core") { mcc.app.ui.screens.DigitalPlateScreen(mcc.app.ui.screens.PlateEdition.CORE) { nav.popBackStack() } }
                 }
-                composable("project/klavish") { mcc.app.ui.screens.TypingProjectScreen() }
+                composable("project/klavish") { mcc.app.programs.ProgramMenu.Require("klavish") { mcc.app.ui.screens.TypingProjectScreen() } }
                 ModuleRegistry.CORE_PROJECTS.forEach { project ->
-                    composable(project.route) { mcc.app.ui.screens.CoreProjectScreen(project.id) }
+                    composable(project.route) { mcc.app.programs.ProgramMenu.Require(project.id) { mcc.app.ui.screens.CoreProjectScreen(project.id) } }
                 }
                 composable(Screens.IDEA_ROUTE) { e -> mcc.app.ui.screens.VaultGateScreen { IdeaDetailScreen(e.arguments?.getString("id").orEmpty(), nav) } }
                 composable(Screens.TASK_ROUTE) { e -> TaskDetailScreen(e.arguments?.getString("id").orEmpty(), nav) }

@@ -60,7 +60,7 @@ abstract class TermuxVaultTransport(private val runner: TermuxRunner, private va
 class BridgeTransport(runner: TermuxRunner, ready: () -> String?, install: () -> String, private val paths: MccPaths = MccPaths()) : TermuxVaultTransport(runner, ready, install) {
     override val name = NAME
     override fun command(e: VaultFailEvent) = TermuxCommand(TermuxPaths.PYTHON, VaultAlertArgv.bridge(paths.bridge, install(), e),
-        label = "PetronusOperationalCentre vault alert", kind = "vault-alert", mutating = true, timeoutMs = 30_000L)
+        label = "Petronus Mobile Center vault alert", kind = "vault-alert", mutating = true, timeoutMs = 30_000L)
     companion object { const val NAME = "termux-bridge" }
 }
 
@@ -69,6 +69,6 @@ class PushTransport(runner: TermuxRunner, ready: () -> String?, install: () -> S
     override val name = NAME
     override fun command(e: VaultFailEvent) = TermuxCommand(TermuxPaths.BASH,
         VaultAlertArgv.push(paths.mccHome + "/mcc-capture-push.sh", install(), e, mcc.core.exec.Exec3111.WHITELIST_SHA_ARG),
-        label = "PetronusOperationalCentre vault alert (push)", kind = "vault-alert-push", mutating = true, timeoutMs = 120_000L)
+        label = "Petronus Mobile Center vault alert (push)", kind = "vault-alert-push", mutating = true, timeoutMs = 120_000L)
     companion object { const val NAME = "capture-push" }
 }

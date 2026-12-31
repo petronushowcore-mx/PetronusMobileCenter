@@ -2,7 +2,7 @@
 package mcc.app.ui.screens
 
 import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.ui.res.stringResource
+import mcc.app.programs.stringResource
 import mcc.app.R
 import androidx.compose.material.icons.filled.Check
 

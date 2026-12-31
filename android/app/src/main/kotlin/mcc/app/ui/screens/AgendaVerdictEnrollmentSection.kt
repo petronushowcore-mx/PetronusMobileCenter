@@ -91,7 +91,7 @@ private fun <T, K> AgendaKeyEnrollmentSection(
     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(6.dp)) {
         Text(title, style = MaterialTheme.typography.titleSmall)
         current?.let { pair ->
-            Text("Verified pairing on this phone", style = MaterialTheme.typography.bodySmall)
+            Text(mcc.app.programs.Language.text("Verified pairing on this phone"), style = MaterialTheme.typography.bodySmall)
             SelectionContainer {
                 Text(
                     pairText(pair),
@@ -111,29 +111,28 @@ private fun <T, K> AgendaKeyEnrollmentSection(
                     current = pair
                 }
             },
-        ) { Text("Show public key") }
+        ) { Text(mcc.app.programs.Language.text("Show public key")) }
         publicKey?.let { details ->
             val (point, fingerprintText) = keyText(details)
             SelectionContainer {
                 Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    Text("Public key (SEC1)", style = MaterialTheme.typography.bodySmall)
+                    Text(mcc.app.programs.Language.text("Public key (SEC1)"), style = MaterialTheme.typography.bodySmall)
                     Text(point, style = MaterialTheme.typography.bodySmall, fontFamily = FontFamily.Monospace)
-                    Text("SHA-256 fingerprint", style = MaterialTheme.typography.bodySmall)
+                    Text(mcc.app.programs.Language.text("SHA-256 fingerprint"), style = MaterialTheme.typography.bodySmall)
                     Text(fingerprintText, style = MaterialTheme.typography.bodySmall, fontFamily = FontFamily.Monospace)
                 }
             }
         }
-        Text(
-            "Enter the computer UUID and the complete fingerprint verified on the computer.",
+        Text(mcc.app.programs.Language.text("Enter the computer UUID and the complete fingerprint verified on the computer."),
             style = MaterialTheme.typography.bodySmall,
         )
         OutlinedTextField(
             audience, { audience = it }, Modifier.fillMaxWidth(),
-            enabled = !busy, singleLine = true, label = { Text("Computer UUID") },
+            enabled = !busy, singleLine = true, label = { Text(mcc.app.programs.Language.text("Computer UUID")) },
         )
         OutlinedTextField(
             fingerprint, { fingerprint = it }, Modifier.fillMaxWidth(),
-            enabled = !busy, singleLine = true, label = { Text("Verified SHA-256 fingerprint") },
+            enabled = !busy, singleLine = true, label = { Text(mcc.app.programs.Language.text("Verified SHA-256 fingerprint")) },
         )
         OutlinedButton(
             enabled = !busy && validPair(audience, fingerprint),
@@ -150,14 +149,14 @@ private fun <T, K> AgendaKeyEnrollmentSection(
                     onConfirmed(pair)
                 }
             },
-        ) { Text("Save pairing") }
+        ) { Text(mcc.app.programs.Language.text("Save pairing")) }
         if (current != null && answerChallenge != null) {
             OutlinedTextField(
                 challenge,
                 { if (it.length <= 1024) { challenge = it; keyProof = null } },
                 Modifier.fillMaxWidth(),
                 enabled = !busy,
-                label = { Text("One-time key challenge") },
+                label = { Text(mcc.app.programs.Language.text("One-time key challenge")) },
             )
             OutlinedButton(
                 enabled = !busy && challenge.isNotBlank(),
@@ -168,9 +167,9 @@ private fun <T, K> AgendaKeyEnrollmentSection(
                         keyProof = withContext(Dispatchers.IO) { answerChallenge(input) }
                     }
                 },
-            ) { Text("Sign key challenge") }
+            ) { Text(mcc.app.programs.Language.text("Sign key challenge")) }
             keyProof?.let { proof ->
-                Text("Copy the response to verify it on the computer.", style = MaterialTheme.typography.bodySmall)
+                Text(mcc.app.programs.Language.text("Copy the response to verify it on the computer."), style = MaterialTheme.typography.bodySmall)
                 SelectionContainer {
                     Text(proof, style = MaterialTheme.typography.bodySmall, fontFamily = FontFamily.Monospace)
                 }

@@ -258,13 +258,13 @@ internal fun BoardTaskContent(anchor: String?, state: OurAgendaState, seal: (Our
         steps?.steps?.firstOrNull { it.status == AgendaStep.WAITING_USER && !it.withheld }?.let { asking ->
             BoardPanel(Modifier.testTag("board-task-asks"), urgent = true) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text("Waiting for you", Modifier.weight(1f), style = MaterialTheme.typography.titleSmall, color = Tokens.SteelBlue)
+                    Text(mcc.app.programs.Language.text("Waiting for you"), Modifier.weight(1f), style = MaterialTheme.typography.titleSmall, color = Tokens.SteelBlue)
                     BoardText.waited(asking.statusAt, at)?.let { Text("question from assignee · $it", style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant) }
                 }
                 Text(asking.question ?: PlanText.title(asking), Modifier.testTag("board-task-question"), style = MaterialTheme.typography.bodyMedium)
                 MessageBox(canWrite, "board-task-answer", label = "Your reply to the assignee") { text -> plan.message(row, asking.id, "none", text) }
-                TextButton(onClick = { plan.openStep(name, asking.id) }, modifier = Modifier.testTag("board-task-asks-step")) { Text("Open step") }
+                TextButton(onClick = { plan.openStep(name, asking.id) }, modifier = Modifier.testTag("board-task-asks-step")) { Text(mcc.app.programs.Language.text("Open step")) }
             }
         }
         steps?.steps?.filter { it.status in OurAgendaRequests.VERDICT_SEEN && !it.withheld }?.forEach { handed ->
@@ -287,7 +287,7 @@ internal fun BoardTaskContent(anchor: String?, state: OurAgendaState, seal: (Our
         if (!row.withheld && (lastCommand != null || pulse != null || current != null || row.management.nextAction != null ||
                 operatorTarget != null)) BoardPanel(Modifier.testTag("board-task-now")) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Text("Now", Modifier.weight(1f), style = MaterialTheme.typography.titleSmall)
+                Text(mcc.app.programs.Language.text("Now"), Modifier.weight(1f), style = MaterialTheme.typography.titleSmall)
                 if (steps != null && current != null) Text(PlanText.place(steps, current), Modifier.testTag("board-task-now-place"),
                     style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
@@ -300,25 +300,25 @@ internal fun BoardTaskContent(anchor: String?, state: OurAgendaState, seal: (Our
                     maxLines = 3, overflow = TextOverflow.Ellipsis)
             }
             if (inWorkFor != null) Row {
-                Text("Since claim", Modifier.width(112.dp), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(mcc.app.programs.Language.text("Since claim"), Modifier.width(112.dp), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 Text(inWorkFor, Modifier.testTag("board-task-now-work-time"), style = MaterialTheme.typography.bodySmall)
             }
             current?.startedAt?.let { started ->
                 val stepTime = listOfNotNull(whenWords(started, zone), stepElapsedWords(current, at, running = !row.pausedAt(at)))
                     .joinToString(" · ")
                 Row {
-                    Text("Step started", Modifier.width(112.dp), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text(mcc.app.programs.Language.text("Step started"), Modifier.width(112.dp), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     Text(stepTime, Modifier.testTag("board-task-now-step-time"), style = MaterialTheme.typography.bodySmall)
                 }
             }
             (current?.executor ?: row.executor)?.let { executor ->
-                Row { Text("Assignee", Modifier.width(112.dp), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Row { Text(mcc.app.programs.Language.text("Assignee"), Modifier.width(112.dp), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     Text(executor, style = MaterialTheme.typography.bodySmall) }
             }
             if (pulse != null) {
                 val stands = PlanText.stalled(pulse.state)
                 pulseSeen(pulse, at)?.let { seen ->
-                    Row { Text("Last activity", Modifier.width(112.dp), style = MaterialTheme.typography.bodySmall,
+                    Row { Text(mcc.app.programs.Language.text("Last activity"), Modifier.width(112.dp), style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant)
                         Text(seen, Modifier.testTag("board-task-seen"), style = MaterialTheme.typography.bodySmall,
                             color = if (stands) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurface) }
@@ -383,14 +383,14 @@ internal fun BoardTaskContent(anchor: String?, state: OurAgendaState, seal: (Our
             // one request of the user per task: while one waits, the buttons of the seal are off and the line says why
             val can = state.supports(OurAgendaRequests.SEAL) && waiting == null && row.movable
             Button(onClick = { seal(row, "resume") }, enabled = can, modifier = Modifier.fillMaxWidth().testTag("board-task-resume")) {
-                Icon(Icons.Filled.PlayArrow, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp)); Text("Continue with the new version")
+                Icon(Icons.Filled.PlayArrow, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp)); Text(mcc.app.programs.Language.text("Continue with the new version"))
             }
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 OutlinedButton(onClick = { seal(row, "revert") }, enabled = can, modifier = Modifier.weight(1f).testTag("board-task-revert")) {
-                    Text("Restore previous version", maxLines = 2)
+                    Text(mcc.app.programs.Language.text("Restore previous version"), maxLines = 2)
                 }
                 OutlinedButton(onClick = { seal(row, "stop") }, enabled = can, modifier = Modifier.weight(1f).testTag("board-task-stop")) {
-                    Text("Stop", maxLines = 1)
+                    Text(mcc.app.programs.Language.text("Stop"), maxLines = 1)
                 }
             }
             if (!state.supports(OurAgendaRequests.SEAL)) BoardUnsupported()
@@ -428,7 +428,7 @@ internal fun BoardTaskContent(anchor: String?, state: OurAgendaState, seal: (Our
             }
         }
         if (row.movable) OutlinedButton(onClick = { row.anchor?.let(edit) }, modifier = Modifier.testTag("board-task-edit")) {
-            Icon(Icons.Filled.Edit, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp)); Text("Edit task")
+            Icon(Icons.Filled.Edit, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp)); Text(mcc.app.programs.Language.text("Edit task"))
         }
         if (row.movable) TaskMore(row, state, free, plan)
     }
@@ -448,31 +448,31 @@ private fun PlanTab(row: OurAgendaItem, steps: AgendaPlan?, state: OurAgendaStat
     if (steps == null) {
         var hint by rememberSaveable(name) { mutableStateOf("") }
         BoardPanel(Modifier.testTag("board-task-no-plan")) {
-            Text("This task has no plan yet.", style = MaterialTheme.typography.bodyMedium)
-            Text("Ask the responsible chat to break the task into steps. You can then accept or reject the proposed plan.",
+            Text(mcc.app.programs.Language.text("This task has no plan yet."), style = MaterialTheme.typography.bodyMedium)
+            Text(mcc.app.programs.Language.text("Ask the responsible chat to break the task into steps. You can then accept or reject the proposed plan."),
                 style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             OutlinedTextField(value = hint, onValueChange = { if (it.length <= 500 && '\n' !in it) hint = it },
                 modifier = Modifier.fillMaxWidth().testTag("board-task-hint"), label = { FieldLabel("Optional instructions for the plan") }, singleLine = true)
             val canAsk = state.supports(OurAgendaRequests.PLAN_PROPOSE) && free
             Button(onClick = { plan.propose(row, OurAgendaRequests.strip(hint)) }, enabled = canAsk,
-                modifier = Modifier.testTag("board-task-propose")) { Text("Break into steps") }
+                modifier = Modifier.testTag("board-task-propose")) { Text(mcc.app.programs.Language.text("Break into steps")) }
             if (!state.supports(OurAgendaRequests.PLAN_PROPOSE)) BoardUnsupported()
         }
     } else {
         if (steps.proposed) BoardPanel(Modifier.testTag("board-task-proposed"), urgent = true) {
-            Text("Plan proposed", style = MaterialTheme.typography.titleSmall)
-            Text("Review the steps. Work starts once you accept the plan.", style = MaterialTheme.typography.bodySmall)
+            Text(mcc.app.programs.Language.text("Plan proposed"), style = MaterialTheme.typography.titleSmall)
+            Text(mcc.app.programs.Language.text("Review the steps. Work starts once you accept the plan."), style = MaterialTheme.typography.bodySmall)
             val canSay = state.supports(OurAgendaRequests.PLAN_ACCEPT) && free
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Button(onClick = { plan.acceptPlan(row, true) }, enabled = canSay, modifier = Modifier.testTag("board-task-plan-accept")) { Text("Accept plan") }
-                OutlinedButton(onClick = { plan.acceptPlan(row, false) }, enabled = canSay, modifier = Modifier.testTag("board-task-plan-reject")) { Text("Decline") }
+                Button(onClick = { plan.acceptPlan(row, true) }, enabled = canSay, modifier = Modifier.testTag("board-task-plan-accept")) { Text(mcc.app.programs.Language.text("Accept plan")) }
+                OutlinedButton(onClick = { plan.acceptPlan(row, false) }, enabled = canSay, modifier = Modifier.testTag("board-task-plan-reject")) { Text(mcc.app.programs.Language.text("Decline")) }
             }
             if (!state.supports(OurAgendaRequests.PLAN_ACCEPT)) BoardUnsupported()
         }
         val top = steps.children(null)
         BoardPanel(Modifier.testTag("board-task-plan")) {
             val shown = order?.mapNotNull { id -> top.firstOrNull { it.id == id } } ?: top
-            if (shown.isEmpty()) Text("No steps in this plan yet.", style = MaterialTheme.typography.bodyMedium)
+            if (shown.isEmpty()) Text(mcc.app.programs.Language.text("No steps in this plan yet."), style = MaterialTheme.typography.bodyMedium)
             shown.forEachIndexed { index, step ->
                 if (index > 0) HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
                 val moving = order
@@ -488,23 +488,23 @@ private fun PlanTab(row: OurAgendaItem, steps: AgendaPlan?, state: OurAgendaStat
             }
             Text(planFooter(steps, zone), Modifier.testTag("board-task-plan-footer"), style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant)
-            if (row.trimmed) Text("Showing part of the plan and thread. View both in full on the computer.", Modifier.testTag("board-task-trimmed"),
+            if (row.trimmed) Text(mcc.app.programs.Language.text("Showing part of the plan and thread. View both in full on the computer."), Modifier.testTag("board-task-trimmed"),
                 style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
         BoardFinalization(row)
         val moving = order
         if (moving != null) Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Button(onClick = { plan.order(row, null, moving); order = null }, enabled = moving != top.map { it.id },
-                modifier = Modifier.testTag("board-task-order-save")) { Text("Save order") }
-            OutlinedButton(onClick = { order = null }, modifier = Modifier.testTag("board-task-order-cancel")) { Text("Cancel") }
+                modifier = Modifier.testTag("board-task-order-save")) { Text(mcc.app.programs.Language.text("Save order")) }
+            OutlinedButton(onClick = { order = null }, modifier = Modifier.testTag("board-task-order-cancel")) { Text(mcc.app.programs.Language.text("Cancel")) }
         } else if (!adding) Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            OutlinedButton(onClick = { adding = true }, enabled = canAdd, modifier = Modifier.testTag("board-task-add-step")) { Text("+ Subtask") }
+            OutlinedButton(onClick = { adding = true }, enabled = canAdd, modifier = Modifier.testTag("board-task-add-step")) { Text(mcc.app.programs.Language.text("+ Subtask")) }
             OutlinedButton(onClick = { order = top.map { it.id } }, enabled = state.supports(OurAgendaRequests.PLAN_ORDER) && free && top.size > 1,
-                modifier = Modifier.testTag("board-task-order")) { Text("Reorder") }
+                modifier = Modifier.testTag("board-task-order")) { Text(mcc.app.programs.Language.text("Reorder")) }
         }
     }
     if (steps == null && !adding) OutlinedButton(onClick = { adding = true }, enabled = canAdd,
-        modifier = Modifier.testTag("board-task-add-step")) { Text("+ Subtask") }
+        modifier = Modifier.testTag("board-task-add-step")) { Text(mcc.app.programs.Language.text("+ Subtask")) }
     if (adding) StepForm("New subtask", StepDraft(), "Create", withPlace = true, can = canAdd, tag = "board-step-form",
         onDone = { draft -> adding = false; plan.createStep(row, null, if (draft.urgent) "urgent" else "end", OurAgendaRequests.strip(draft.title), draft.passport()) },
         onCancel = { adding = false })
@@ -515,13 +515,13 @@ private fun PlanTab(row: OurAgendaItem, steps: AgendaPlan?, state: OurAgendaStat
 private fun ThreadTab(row: OurAgendaItem, steps: AgendaPlan?, state: OurAgendaState, canWrite: Boolean, nowMs: Long, zone: ZoneId,
                       plan: PlanActions) {
     val thread = row.thread
-    if (thread.isEmpty()) Text("No messages with the assignee yet.", Modifier.testTag("board-task-no-thread"),
+    if (thread.isEmpty()) Text(mcc.app.programs.Language.text("No messages with the assignee yet."), Modifier.testTag("board-task-no-thread"),
         style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
     thread.forEach { message ->
         BoardPanel(Modifier.testTag("board-task-msg-" + message.id), inner = true) {
             Text(messageHead(message, steps, zone), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             Text(if (message.withheld) "Message hidden by filter" else message.text.orEmpty(), style = MaterialTheme.typography.bodyMedium)
-            if (message.more) Text("Preview only. Read the full message on the computer.", style = MaterialTheme.typography.labelSmall,
+            if (message.more) Text(mcc.app.programs.Language.text("Preview only. Read the full message on the computer."), style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }
@@ -533,12 +533,12 @@ private fun ThreadTab(row: OurAgendaItem, steps: AgendaPlan?, state: OurAgendaSt
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text("You · " + (if (held) "sending in " + secondsLeft(sent, nowMs) + " s" else boardRequestState(sent.state, sent.action)),
                     Modifier.weight(1f), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                if (sent.withdrawable) TextButton(onClick = { plan.cancel(sent.eventId) }) { Text("Cancel") }
+                if (sent.withdrawable) TextButton(onClick = { plan.cancel(sent.eventId) }) { Text(mcc.app.programs.Language.text("Cancel")) }
             }
             Text(sent.to, style = MaterialTheme.typography.bodyMedium, maxLines = 8, overflow = TextOverflow.Ellipsis)
         }
     }
-    if (row.trimmed) Text("Showing part of the plan and thread. View both in full on the computer.", style = MaterialTheme.typography.labelSmall,
+    if (row.trimmed) Text(mcc.app.programs.Language.text("Showing part of the plan and thread. View both in full on the computer."), style = MaterialTheme.typography.labelSmall,
         color = MaterialTheme.colorScheme.onSurfaceVariant)
     MessageBox(canWrite, "board-task-message") { text -> plan.message(row, null, "none", text) }
     if (!state.supports(OurAgendaRequests.MESSAGE)) BoardUnsupported()
@@ -565,7 +565,7 @@ private fun TaskColorButton(anchor: String) {
                 )
             }
             if (colour != null) DropdownMenuItem(
-                text = { Text("Remove label") },
+                text = { Text(mcc.app.programs.Language.text("Remove label")) },
                 onClick = { colour = null; prefs.edit().remove(anchor).apply(); expanded = false },
             )
         }
@@ -609,17 +609,17 @@ private fun TaskMore(row: OurAgendaItem, state: OurAgendaState, free: Boolean, p
     if (!open) return
     BoardPanel(Modifier.testTag("board-task-more-panel")) {
         if (row.clarify) Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            OutlinedButton(onClick = { plan.classify(row, "user") }, enabled = free, modifier = Modifier.testTag("board-task-kind-user")) { Text("Manual") }
-            OutlinedButton(onClick = { plan.classify(row, "auto") }, enabled = free, modifier = Modifier.testTag("board-task-kind-auto")) { Text("Automatic") }
+            OutlinedButton(onClick = { plan.classify(row, "user") }, enabled = free, modifier = Modifier.testTag("board-task-kind-user")) { Text(mcc.app.programs.Language.text("Manual")) }
+            OutlinedButton(onClick = { plan.classify(row, "auto") }, enabled = free, modifier = Modifier.testTag("board-task-kind-auto")) { Text(mcc.app.programs.Language.text("Automatic")) }
         }
         if (!closing) OutlinedButton(onClick = { closing = true }, enabled = target != null,
-            modifier = Modifier.testTag("board-task-close")) { Text("Close item") }
+            modifier = Modifier.testTag("board-task-close")) { Text(mcc.app.programs.Language.text("Close item")) }
         else BoardTitledPanel("Close item", Modifier.testTag("board-task-close-panel"), help = "our_agenda.close") {
-            Text("Agenda will mark this item as done.", style = MaterialTheme.typography.bodySmall)
+            Text(mcc.app.programs.Language.text("Agenda will mark this item as done."), style = MaterialTheme.typography.bodySmall)
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Button(onClick = { closing = false; target?.let(plan.close) }, enabled = target != null,
-                    modifier = Modifier.testTag("board-task-close-yes")) { Text("Close") }
-                TextButton(onClick = { closing = false }, modifier = Modifier.testTag("board-task-close-no")) { Text("Cancel") }
+                    modifier = Modifier.testTag("board-task-close-yes")) { Text(mcc.app.programs.Language.text("Close")) }
+                TextButton(onClick = { closing = false }, modifier = Modifier.testTag("board-task-close-no")) { Text(mcc.app.programs.Language.text("Cancel")) }
             }
         }
     }

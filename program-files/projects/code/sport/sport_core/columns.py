@@ -50,13 +50,20 @@ def column_map(custom: Iterable[Column] = ()) -> Dict[str, Column]:
 
 def alias_map(columns: Dict[str, Column]) -> Dict[str, str]:
     result = {}
+    defaults = ("burpee", "burpees")
     for column in columns.values():
         if column.arcade:
             continue
         for alias in column.aliases + (column.name,):
             key = normalize_words(alias)
+            # Older journals can contain personal names that predate these defaults.
+            if column.code == "burpee" and key in defaults:
+                continue
             previous = result.get(key)
             if previous is not None and previous != column.code:
                 raise ValueError(f"Ambiguous exercise alias {alias!r}")
             result[key] = column.code
+    if "burpee" in columns and not columns["burpee"].arcade:
+        for key in defaults:
+            result.setdefault(key, "burpee")
     return result

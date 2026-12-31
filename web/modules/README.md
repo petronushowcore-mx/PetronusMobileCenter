@@ -1,4 +1,4 @@
-# PetronusOperationalCentre web modules
+# Petronus Mobile Center web modules
 
 Keys and Digital Plate run locally in Android WebView. Building the web interfaces requires no device, user data, recognition server or keys. Integrations depend on the corresponding Android interfaces. Both modules use English for their interface and input.
 

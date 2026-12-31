@@ -1,6 +1,6 @@
 package mcc.app.ui.screens
 
-import androidx.compose.ui.res.stringResource
+import mcc.app.programs.stringResource
 import mcc.app.R
 import android.Manifest
 import android.content.Intent
@@ -101,8 +101,8 @@ internal fun AgendaMessageEnrollmentSection(
     }
 
     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-        Text("Agenda command signing", style = MaterialTheme.typography.titleSmall)
-        Text("The computer confirms permission for commands on each task.", style = MaterialTheme.typography.bodySmall)
+        Text(mcc.app.programs.Language.text("Agenda command signing"), style = MaterialTheme.typography.titleSmall)
+        Text(mcc.app.programs.Language.text("The computer confirms permission for commands on each task."), style = MaterialTheme.typography.bodySmall)
         val pair = localPair
         Text(when {
             pair != null -> "Pairing saved on phone"
@@ -122,28 +122,28 @@ internal fun AgendaMessageEnrollmentSection(
                 publicDetails = details
                 localPair = details.localScope
             }
-        }) { Text("Create or show public key") }
+        }) { Text(mcc.app.programs.Language.text("Create or show public key")) }
         publicDetails?.let { details ->
             SelectionContainer {
                 Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    Text("MCC installation ID", style = MaterialTheme.typography.bodySmall)
+                    Text(mcc.app.programs.Language.text("MCC installation ID"), style = MaterialTheme.typography.bodySmall)
                     Text(details.deviceId, Modifier.testTag("agenda-message-device"), fontFamily = FontFamily.Monospace,
                         style = MaterialTheme.typography.bodySmall)
-                    Text("Public key (SEC1)", style = MaterialTheme.typography.bodySmall)
+                    Text(mcc.app.programs.Language.text("Public key (SEC1)"), style = MaterialTheme.typography.bodySmall)
                     Text(details.key.sec1Hex, Modifier.testTag("agenda-message-sec1"), fontFamily = FontFamily.Monospace,
                         style = MaterialTheme.typography.bodySmall)
-                    Text("SHA-256 fingerprint", style = MaterialTheme.typography.bodySmall)
+                    Text(mcc.app.programs.Language.text("SHA-256 fingerprint"), style = MaterialTheme.typography.bodySmall)
                     Text(details.key.keyId, Modifier.testTag("agenda-message-key-id"), fontFamily = FontFamily.Monospace,
                         style = MaterialTheme.typography.bodySmall)
                 }
             }
         }
 
-        Text("Enter the computer UUID and the key fingerprint you checked there.", style = MaterialTheme.typography.bodySmall)
+        Text(mcc.app.programs.Language.text("Enter the computer UUID and the key fingerprint you checked there."), style = MaterialTheme.typography.bodySmall)
         OutlinedTextField(audience, { audience = it }, Modifier.fillMaxWidth().testTag("agenda-message-audience"),
-            enabled = !busy, singleLine = true, label = { Text("Computer UUID") })
+            enabled = !busy, singleLine = true, label = { Text(mcc.app.programs.Language.text("Computer UUID")) })
         OutlinedTextField(fingerprint, { fingerprint = it }, Modifier.fillMaxWidth().testTag("agenda-message-fingerprint"),
-            enabled = !busy, singleLine = true, label = { Text("Verified SHA-256 fingerprint") })
+            enabled = !busy, singleLine = true, label = { Text(mcc.app.programs.Language.text("Verified SHA-256 fingerprint")) })
         OutlinedButton(
             enabled = !busy && SignedAgendaMessage.validAudience(audience) && SignedAgendaMessage.validKeyId(fingerprint),
             modifier = Modifier.testTag("agenda-message-confirm"),
@@ -159,11 +159,10 @@ internal fun AgendaMessageEnrollmentSection(
                     onConfirmed()
                 }
             },
-        ) { Text("Save pairing on phone") }
+        ) { Text(mcc.app.programs.Language.text("Save pairing on phone")) }
         if (signChallenge != null) {
-            Text("Proof of key ownership", style = MaterialTheme.typography.titleSmall)
-            Text(
-                "Paste the full challenge from your computer. Sign it using the saved key.",
+            Text(mcc.app.programs.Language.text("Proof of key ownership"), style = MaterialTheme.typography.titleSmall)
+            Text(mcc.app.programs.Language.text("Paste the full challenge from your computer. Sign it using the saved key."),
                 style = MaterialTheme.typography.bodySmall,
             )
             OutlinedTextField(
@@ -176,7 +175,7 @@ internal fun AgendaMessageEnrollmentSection(
                 enabled = !busy,
                 minLines = 2,
                 maxLines = 5,
-                label = { Text("Computer challenge") },
+                label = { Text(mcc.app.programs.Language.text("Computer challenge")) },
             )
             OutlinedButton(
                 enabled = !busy && challenge.isNotBlank(),
@@ -190,9 +189,9 @@ internal fun AgendaMessageEnrollmentSection(
                         }
                     }
                 },
-            ) { Text("Sign challenge") }
+            ) { Text(mcc.app.programs.Language.text("Sign challenge")) }
             proof?.let { response ->
-                Text("Response ready", style = MaterialTheme.typography.bodySmall)
+                Text(mcc.app.programs.Language.text("Response ready"), style = MaterialTheme.typography.bodySmall)
                 OutlinedButton(
                     enabled = !busy,
                     modifier = Modifier.testTag("agenda-message-copy-proof"),
@@ -200,7 +199,7 @@ internal fun AgendaMessageEnrollmentSection(
                         clipboardContext.getSystemService(android.content.ClipboardManager::class.java)
                             ?.setPrimaryClip(android.content.ClipData.newPlainText("Key verification response", response))
                     },
-                ) { Text("Copy response") }
+                ) { Text(mcc.app.programs.Language.text("Copy response")) }
             }
         }
         error?.let { Text(it, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall) }
@@ -262,10 +261,11 @@ fun SettingsScreen(openConnectors: () -> Unit = {}) {
 
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Text("Settings", style = MaterialTheme.typography.headlineSmall, modifier = Modifier.weight(1f))
+            Text(mcc.app.programs.Language.text("Settings"), style = MaterialTheme.typography.headlineSmall, modifier = Modifier.weight(1f))
             TextButton(onClick = { tick++; app.repo.refreshStatus(); app.repo.refreshStack(); app.capture.refreshRecognizer() }) { Text(stringResource(R.string.ui_6)) }
         }
 
+        mcc.app.programs.Language.Picker()
         AutomateAllCard()   // Keep the explanation immediately visible at the top of General.
         // Appearance and the Agenda threshold.
         LookCard()
@@ -294,7 +294,7 @@ fun SettingsScreen(openConnectors: () -> Unit = {}) {
             })
         if (!termux.ok && termux.showLine) SectionCard() {
             HelpTitle("New to Termux?", "settings.termux_new")
-            Text("Install Python and allow storage access once before running the line above.", style = MaterialTheme.typography.bodySmall)
+            Text(mcc.app.programs.Language.text("Install Python and allow storage access once before running the line above."), style = MaterialTheme.typography.bodySmall)
             SelectionContainer { Text(SETUP_COMMANDS, fontFamily = FontFamily.Monospace, style = MaterialTheme.typography.bodySmall) }
             OutlinedButton(onClick = {
                 ctx.getSystemService(android.content.ClipboardManager::class.java)
@@ -307,7 +307,7 @@ fun SettingsScreen(openConnectors: () -> Unit = {}) {
         BridgeCard(d?.bridgeVersion ?: app.settings.bridgeVersion, d != null || app.settings.bridgeVersion != null, bridgeOp,
             onInstall = { askInstall = true },
             onDoctor = { app.repo.refreshDoctor(); app.capture.messages.tryEmit("Diagnostic request sent to Termux") })
-        if (doctor.loading) Text("Running diagnostics…", style = MaterialTheme.typography.bodySmall)
+        if (doctor.loading) Text(mcc.app.programs.Language.text("Running diagnostics…"), style = MaterialTheme.typography.bodySmall)
         doctor.error?.let { ErrorText(it) }
         SectionCard() {
             HelpTitle("Phone check", "settings.phone_check")
@@ -329,7 +329,7 @@ fun SettingsScreen(openConnectors: () -> Unit = {}) {
                 StatusDot(d.audioDirReadable, "Termux sees ${d.audioDir ?: "Download/MCC"}" + if (!d.audioDirReadable) " · run termux-setup-storage" else "")
                 SvcRow(d.stack?.llm ?: status.llm, mcc.core.mcc.StackWords.LLM_TITLE + ": " + mcc.core.mcc.StackWords.llm(d.stack?.llm ?: status.llm))
                 Text("MCC flags · " + d.flags.sorted().joinToString(" "), style = MaterialTheme.typography.bodySmall)
-            } else Text("Run diagnostics for MCC details.", style = MaterialTheme.typography.bodySmall)
+            } else Text(mcc.app.programs.Language.text("Run diagnostics for MCC details."), style = MaterialTheme.typography.bodySmall)
             StatusDot(mic, "Microphone")
             StatusDot(notif, "Notifications")
             if (!notif) TextButton(onClick = { actions.requestNotifications(); tick++ }) { Text(stringResource(R.string.ui_72)) }
@@ -399,7 +399,7 @@ fun SettingsScreen(openConnectors: () -> Unit = {}) {
             // Read recording format and bitrate from paths.json. Protect ideas in the encrypted app vault.
             Text("Recording format · " + runCatching { mcc.core.audio.RecordingFormat.label() }.getOrElse { "Could not read paths.json" },
                 style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            Text("Idea recordings and raw transcripts stay in the encrypted app vault. Other recordings go to Download/MCC.",
+            Text(mcc.app.programs.Language.text("Idea recordings and raw transcripts stay in the encrypted app vault. Other recordings go to Download/MCC."),
                 style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
 
@@ -412,7 +412,7 @@ fun SettingsScreen(openConnectors: () -> Unit = {}) {
             HelpTitle("Connections", "settings.connections")
             Text("Connect external services under Connectors. Built-in MCC components (Coura, Meta-Coura, Ledger) " +
                 "are part of the app and do not appear in Connections.", style = MaterialTheme.typography.bodySmall)
-            TextButton(onClick = openConnectors, modifier = Modifier.testTag("settings_open_connectors")) { Text("Open Connectors") }
+            TextButton(onClick = openConnectors, modifier = Modifier.testTag("settings_open_connectors")) { Text(mcc.app.programs.Language.text("Open Connectors")) }
         }
         Text("${stringResource(R.string.app_name)} ${BuildConfig.VERSION_NAME} · status · ${if (status.at > 0) "updated" else "?"}", style = MaterialTheme.typography.labelSmall)
         Spacer(Modifier.height(24.dp))
@@ -470,14 +470,14 @@ fun RecordingTrashCard(tick: Int) {
                 style = MaterialTheme.typography.bodySmall, modifier = Modifier.weight(1f))
             TextButton(onClick = { scope.launch {
                 val r = withContext(Dispatchers.IO) { runCatching { mcc.app.audio.RecordingTrashAndroid.restore(ctx, e.name) }.getOrNull() }
-                app.capture.messages.tryEmit(if (r != null) "Restored to Download/MCC · $r" else "Restore failed. Recording still in trash"); ver++ } }) { Text("Restore") }
-            TextButton(onClick = { askDelete = e.name }) { Text("Delete permanently") }
+                app.capture.messages.tryEmit(if (r != null) "Restored to Download/MCC · $r" else "Restore failed. Recording still in trash"); ver++ } }) { Text(mcc.app.programs.Language.text("Restore")) }
+            TextButton(onClick = { askDelete = e.name }) { Text(mcc.app.programs.Language.text("Delete permanently")) }
         }
     }
     TextButton(onClick = { scope.launch {
         val l = withContext(Dispatchers.IO) { runCatching { mcc.app.audio.RecordingTrashAndroid.listSystemTrashed(ctx) }.getOrElse { emptyList() } }
         sys = if (l.isEmpty()) "No $appName recordings in Android system trash" else l.joinToString("\n") { "${it.name} · ${it.size} bytes, until ${java.util.Date(it.expiresSec * 1000)}" } } }) {
-        Text("Show Android system trash (read-only)") }
+        Text(mcc.app.programs.Language.text("Show Android system trash (read-only)")) }
     sys?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
     askDelete?.let { n -> ConfirmDialog("Delete permanently?", "$n will be permanently deleted.", "Delete permanently",
         onConfirm = { t.deleteForever(n); askDelete = null; ver++ }, onDismiss = { askDelete = null }, help = "settings.recording") }

@@ -85,7 +85,7 @@ internal fun BoardEditContent(anchor: String?, state: OurAgendaState, save: (Our
     Column(Modifier.fillMaxSize().testTag("board-edit-screen").verticalScroll(rememberScrollState())
         .padding(horizontal = 12.dp, vertical = 4.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         if (row == null || snap == null || row.withheld) {
-            Text("This task is missing from the board.", Modifier.testTag("board-task-missing"), style = MaterialTheme.typography.bodyMedium)
+            Text(mcc.app.programs.Language.text("This task is missing from the board."), Modifier.testTag("board-task-missing"), style = MaterialTheme.typography.bodyMedium)
             return@Column
         }
         var title by rememberSaveable(row.anchor) { mutableStateOf(row.title) }
@@ -117,10 +117,10 @@ internal fun BoardEditContent(anchor: String?, state: OurAgendaState, save: (Our
             ". You can edit again after Agenda replies.", Modifier.testTag("board-edit-waiting"), style = MaterialTheme.typography.bodySmall)
         if (!state.supports(OurAgendaRequests.EDIT)) BoardUnsupported()
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End)) {
-            TextButton(onClick = back, modifier = Modifier.testTag("board-edit-cancel")) { Text("Cancel") }
+            TextButton(onClick = back, modifier = Modifier.testTag("board-edit-cancel")) { Text(mcc.app.programs.Language.text("Cancel")) }
             Button(onClick = { save(row, change); back() }, modifier = Modifier.testTag("board-edit-save"),
                 enabled = !change.isEmpty && problem == null && waiting == null && row.movable && state.supports(OurAgendaRequests.EDIT)) {
-                Text("Save")
+                Text(mcc.app.programs.Language.text("Save"))
             }
         }
     }
@@ -140,7 +140,7 @@ private fun EditDeadline(value: String?, now: ZonedDateTime, openHelp: (String) 
     val ready = listOf("Today at 20:00" to at(0, 20), "Tomorrow at 12:00" to at(1, 12), "In 3 days" to at(3, 12),
         "In a week" to at(7, 12)).filter { it.second.isAfter(now) }
     Column(modifier, verticalArrangement = Arrangement.spacedBy(2.dp)) {
-        Text("Due date", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Text(mcc.app.programs.Language.text("Due date"), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         Box {
             Row(Modifier.fillMaxWidth().height(40.dp).clip(shape).border(1.dp, MaterialTheme.colorScheme.outline, shape)
                 .clickable(role = Role.DropdownList, onClickLabel = "Due date") { open = true }.padding(start = 12.dp, end = 4.dp)
@@ -149,16 +149,16 @@ private fun EditDeadline(value: String?, now: ZonedDateTime, openHelp: (String) 
                 Icon(Icons.Filled.ArrowDropDown, null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
-                DropdownMenuItem(text = { Text("No due date") }, onClick = { past = false; onPick(null); open = false })
+                DropdownMenuItem(text = { Text(mcc.app.programs.Language.text("No due date")) }, onClick = { past = false; onPick(null); open = false })
                 ready.forEach { (label, moment) ->
                     DropdownMenuItem(text = { Text(label) }, onClick = { past = false; onPick(moment.toOffsetDateTime().toString()); open = false })
                 }
-                DropdownMenuItem(text = { Text("Custom date…") }, onClick = {
+                DropdownMenuItem(text = { Text(mcc.app.programs.Language.text("Custom date…")) }, onClick = {
                     open = false
                     pickDeadline(ctx, now, openHelp, { past = true }) { moment -> past = false; onPick(moment.toOffsetDateTime().toString()) }
                 })
             }
         }
-        if (past) Text("Choose a future due date", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
+        if (past) Text(mcc.app.programs.Language.text("Choose a future due date"), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
     }
 }

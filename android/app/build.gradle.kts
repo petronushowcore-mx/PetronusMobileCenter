@@ -16,6 +16,18 @@ val signingPassword: String? = signingProps.getProperty("passwordFile")?.let { p
     file(p).takeIf { it.isFile }?.readText()?.trim()
 }
 
+// Trusted distribution root for this edition. Never use a URL supplied by a WebView or a ZIP.
+fun downloadDirectory(property: String): String {
+    val value = providers.gradleProperty(property).orNull.orEmpty()
+    require(value.isEmpty() || value.matches(
+    Regex("https://[a-zA-Z0-9.-]+(:[0-9]{1,5})?/([a-zA-Z0-9_-]+/)*")
+)) { "Use an HTTPS directory ending in / without credentials or URL parameters" }
+    return value
+}
+val pmcProgramsUrl = downloadDirectory("pmcProgramsUrl")
+val pmcLanguagesUrl = downloadDirectory("pmcLanguagesUrl")
+if (signingPassword != null) require(pmcProgramsUrl.isNotEmpty()) { "Configure the program directory before signing" }
+
 android {
     namespace = "mcc.app"
     compileSdk = 35
@@ -24,8 +36,10 @@ android {
         applicationId = "eu.petronus.operationalcentre"
         minSdk = 29
         targetSdk = 35
-        versionCode = 55
-        versionName = "0.8.38"
+        buildConfigField("String", "PMC_PROGRAMS_URL", "\"$pmcProgramsUrl\"")
+        buildConfigField("String", "PMC_LANGUAGES_URL", "\"$pmcLanguagesUrl\"")
+        versionCode = 56
+        versionName = "0.8.39"
     }
 
     signingConfigs {
@@ -61,10 +75,13 @@ android {
     sourceSets["main"].assets.srcDirs("../mcc-side/bridge")
 
     packaging { resources.excludes += "/META-INF/{AL2.0,LGPL2.1}" }
+    testOptions { unitTests.isIncludeAndroidResources = true }
     lint { abortOnError = false; checkReleaseBuilds = false }
 }
 
 dependencies {
+    testImplementation("junit:junit:4.13.2")
+    testImplementation("org.robolectric:robolectric:4.14.1")
     implementation(project(":core"))
     implementation(project(":fm"))
     val bom = platform("androidx.compose:compose-bom:2024.12.01")

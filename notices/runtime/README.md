@@ -1,6 +1,6 @@
 # Embedded runtime and Android dependencies
 
-The [inventory](index.json) lists versions, SHA-256 digests, relative paths and notice sources for PetronusOperationalCentre 0.8.38 (55). Entries with identical content share a text. This index covers the listed components. Individual library licences apply to those libraries’ own materials.
+The [inventory](index.json) lists versions, SHA-256 digests, relative paths and notice sources for Petronus Mobile Center 0.8.39 (55). Entries with identical content share a text. This index covers the listed components. Individual library licences apply to those libraries’ own materials.
 
 ## Python runtime
 

@@ -34,7 +34,7 @@ object TermuxSetup {
         State.NOT_INSTALLED -> Status(state, "Termux is not installed",
             "Install Termux from F-Droid or GitHub and open it once. The Google Play version is incompatible.", detail)
         State.NO_PERMISSION -> Status(state, "“Run commands in Termux environment” permission missing",
-            "Tap Grant permission and allow the request. If no prompt appears, open Android settings → Apps → PetronusOperationalCentre → Permissions → Additional permissions", detail)
+            "Tap Grant permission and allow the request. If no prompt appears, open Android settings → Apps → Petronus Mobile Center → Permissions → Additional permissions", detail)
         State.NOT_ALLOWED -> Status(state, "Termux does not accept commands from other apps",
             "Open Termux, paste the command below using Copy, press Enter, then tap Check again", detail)
         State.NO_ANSWER -> Status(state, "Termux did not respond",

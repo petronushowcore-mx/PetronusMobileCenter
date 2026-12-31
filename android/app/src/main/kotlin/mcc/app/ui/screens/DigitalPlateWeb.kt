@@ -18,10 +18,15 @@ internal const val DIGITAL_PLATE_PREFIX = "/digital-plate/"
 internal const val DIGITAL_PLATE_ENTRY = DIGITAL_PLATE_ORIGIN + DIGITAL_PLATE_PREFIX + "index.html"
 
 internal enum class PlateEdition(val title: String, val authority: String, val index: String) {
-    MOBILE("MCC journal", "appassets.androidplatform.net", "digital-plate/index.html"),
+    MOBILE("Digital Plate", "appassets.androidplatform.net", "digital-plate/index.html"),
     PLATE("Plate", "plate.mcc.invalid", "plate-projects/plate.html"),
     CORE("Plate Core", "plate-core.mcc.invalid", "plate-projects/core.html");
 
+    val programId get() = when (this) {
+        MOBILE -> "digital_plate"
+        PLATE -> "tarelka"
+        CORE -> "tarelka_core"
+    }
     val origin get() = "https://" + authority
     val entry get() = origin + DIGITAL_PLATE_PREFIX + "index.html"
 }
@@ -159,7 +164,7 @@ internal class DigitalPlateWeb(
                     ByteArrayInputStream((prelude + script).toByteArray(Charsets.UTF_8))
                 }
                 "index.html" -> {
-                    val html = context.assets.open(edition.index).bufferedReader().use { it.readText() }
+                    val html = mcc.app.programs.ProgramStore.open(context, edition.programId, edition.index).bufferedReader().use { it.readText() }
                     val head = indexHead.find(html) ?: return blocked()
                     val prefix = "<script src=\"./$HOST_SCRIPT\"></script>" +
                         if (edition == PlateEdition.MOBILE) "" else "<script src=\"./$PROJECT_SCRIPT\"></script>"
@@ -167,11 +172,11 @@ internal class DigitalPlateWeb(
                         prefix + html.substring(head.range.last + 1)).toByteArray(Charsets.UTF_8))
                 }
                 else -> when {
-                    edition == PlateEdition.MOBILE -> context.assets.open("digital-plate/$path")
+                    edition == PlateEdition.MOBILE -> mcc.app.programs.ProgramStore.open(context, edition.programId, "digital-plate/$path")
                     path.startsWith("assets/") || (edition == PlateEdition.CORE && path.startsWith("ocr/")) -> {
-                        // AAPT expands assets ending in .gz. Keep compressed dictionaries opaque in the APK.
+                        // Keep the dictionary filename used by the package catalog.
                         val builtPath = if (path.endsWith(".gz")) "$path.bin" else path
-                        context.assets.open("plate-projects/$builtPath")
+                        mcc.app.programs.ProgramStore.open(context, edition.programId, "plate-projects/$builtPath")
                     }
                     else -> return blocked()
                 }

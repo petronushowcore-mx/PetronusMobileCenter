@@ -8,7 +8,7 @@ import stat
 import sys
 
 ROOT = Path(__file__).resolve().parent
-ASSETS = "android/app/src/main/assets/"
+ASSETS = "program-files/"
 
 
 def require(condition, reason):
@@ -79,6 +79,33 @@ def check_notices(checked):
             raise ValueError("Missing checksum: " + prefix + min(remaining))
 
 
+def check_packages(checked):
+    from zipfile import ZipFile
+    root = "android/app/src/main/assets/"
+    path = root + "programs-v1.json"
+    catalog = read_json(path)
+    require(catalog["schema"] == 1 and catalog["source"]["language"] == "en", "Unexpected catalog")
+    required = {key for entry in catalog["programs"].values() for key in entry["parts"]}
+    require(len(catalog["programs"]) == 12 and len(required) == 14 and required == set(catalog["parts"]), "Package selection")
+    require(checked[path][0] in path_for("android/app/src/main/kotlin/mcc/app/programs/ProgramStore.kt").read_text(encoding="utf-8"), "Unpinned catalog")
+    seen = set()
+    for key, part in catalog["parts"].items():
+        name = "android/app/src/test/resources/pack-56/" + part["path"]
+        require(part["path"] == key + "-" + part["sha256"][:16] + ".zip", "Invalid archive name")
+        require(checked[name] == (part["sha256"], part["bytes"]), name)
+        with ZipFile(path_for(name)) as archive:
+            require(sorted(archive.namelist()) == sorted(part["members"]), "Archive contents")
+            for member, item in part["members"].items():
+                require(member not in seen and root + member not in checked, "Conflicting member")
+                seen.add(member)
+                pin = (item["sha256"], item["bytes"])
+                require(checked[ASSETS + member] == pin, "Unpacked " + member)
+                raw = archive.read(member)
+                require((hashlib.sha256(raw).hexdigest(), len(raw)) == pin, "Packed " + member)
+    require(seen == {n[len(ASSETS):] for n in checked if n.startswith(ASSETS)}, "Unassigned resource")
+    print(len(required), "packages,", len(seen), "program files")
+
+
 def check(strict=False):
     checked = {}
     seen = set()
@@ -95,6 +122,7 @@ def check(strict=False):
     if strict:
         check_tree(checked)
     check_notices(checked)
+    check_packages(checked)
 
     plates = read_json("web/plates/web-inputs.json")
     modules = read_json("web/modules/web-dist.json")

@@ -136,9 +136,7 @@ internal fun DigitalPlateScreen(initialEdition: PlateEdition, onBack: () -> Unit
         }
     }
     val localSpeech = remember(speech) { speech.isAvailable() }
-    val packaged = remember(context, edition) {
-        runCatching { context.assets.open(edition.index).use { it.read() >= 0 } }.getOrDefault(false)
-    }
+    val packaged = mcc.app.programs.ProgramMenu.installed(edition.programId)
     val cameraAvailable = remember(context) { context.packageManager.hasSystemFeature(PackageManager.FEATURE_CAMERA_ANY) }
     var photo by remember { mutableStateOf<PlatePending?>(null) }
     var dictate by remember { mutableStateOf<PlatePending?>(null) }
@@ -370,10 +368,10 @@ internal fun DigitalPlateScreen(initialEdition: PlateEdition, onBack: () -> Unit
             TopAppBar(
                 title = {
                     Box {
-                        TextButton(onClick = { chooseEdition = true }) { Text(edition.title + " ▾") }
+                        TextButton(onClick = { chooseEdition = true }) { Text(mcc.app.programs.Language.text(edition.title) + " ▾") }
                         DropdownMenu(expanded = chooseEdition, onDismissRequest = { chooseEdition = false }) {
-                            PlateEdition.values().forEach { item ->
-                                DropdownMenuItem(text = { Text(item.title) }, onClick = {
+                            PlateEdition.values().filter { mcc.app.programs.ProgramMenu.installed(it.programId) }.forEach { item ->
+                                DropdownMenuItem(text = { Text(mcc.app.programs.Language.text(item.title)) }, onClick = {
                                     chooseEdition = false
                                     edition = item
                                 })
@@ -383,18 +381,18 @@ internal fun DigitalPlateScreen(initialEdition: PlateEdition, onBack: () -> Unit
                 },
                 actions = {
                     if (packaged && edition == PlateEdition.MOBILE) IconButton(onClick = ::loadModels, enabled = !checkingModels) {
-                        Icon(Icons.Filled.Settings, "Photo recognition")
+                        Icon(Icons.Filled.Settings, mcc.app.programs.Language.text("Photo recognition"))
                     }
                 },
                 navigationIcon = {
-                    IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, "Back") }
+                    IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, mcc.app.programs.Language.text("Back")) }
                 },
             )
         },
     ) { padding ->
         if (!packaged) {
             Box(Modifier.fillMaxSize().padding(padding).padding(16.dp), contentAlignment = Alignment.Center) {
-                Text("This build does not include Digital Plate.")
+                androidx.compose.material3.Button(onClick = { mcc.app.programs.ProgramMenu.visible = true }) { Text(mcc.app.programs.Language.text("Choose programs")) }
             }
         } else key(edition) {
             val client = remember(context, cameraAvailable, localSpeech, edition) {
@@ -459,12 +457,12 @@ internal fun DigitalPlateScreen(initialEdition: PlateEdition, onBack: () -> Unit
     }
     if (visionSettings) AlertDialog(
         onDismissRequest = { if (!checkingModels) visionSettings = false },
-        title = { Text("Photo recognition") },
+        title = { Text(mcc.app.programs.Language.text("Photo recognition")) },
         text = {
             Column(Modifier.heightIn(max = 360.dp).verticalScroll(rememberScrollState())) {
-                Text("Choose an Ollama model that runs on this phone and accepts images.")
+                Text(mcc.app.programs.Language.text("Choose an Ollama model that runs on this phone and accepts images."))
                 checkedModel?.let { Text("Connected · $it") }
-                if (checkingModels) Text("Checking local models…")
+                if (checkingModels) Text(mcc.app.programs.Language.text("Checking local models…"))
                 modelProblem?.let { Text(it) }
                 modelList.forEach { model ->
                     TextButton(onClick = { chooseModel(model) }, enabled = !checkingModels,
@@ -476,9 +474,9 @@ internal fun DigitalPlateScreen(initialEdition: PlateEdition, onBack: () -> Unit
                     selectedModel = null
                     checkedModel = null
                     visionSettings = false
-                }, enabled = !checkingModels) { Text("Turn off recognition") }
+                }, enabled = !checkingModels) { Text(mcc.app.programs.Language.text("Turn off recognition")) }
             }
         },
-        confirmButton = { TextButton(onClick = { visionSettings = false }, enabled = !checkingModels) { Text("Close") } },
+        confirmButton = { TextButton(onClick = { visionSettings = false }, enabled = !checkingModels) { Text(mcc.app.programs.Language.text("Close")) } },
     )
 }

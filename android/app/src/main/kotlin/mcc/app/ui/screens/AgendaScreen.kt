@@ -1,6 +1,6 @@
 package mcc.app.ui.screens
 
-import androidx.compose.ui.res.stringResource
+import mcc.app.programs.stringResource
 import mcc.app.R
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -118,7 +118,7 @@ fun AgendaScreen(nav: NavHostController) {
     val sum = Pipeline.summary(cards, now, stuckMinutes, phoneLeft.size)
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Text("Agenda", style = MaterialTheme.typography.headlineSmall, modifier = Modifier.weight(1f))
+            Text(mcc.app.programs.Language.text("Agenda"), style = MaterialTheme.typography.headlineSmall, modifier = Modifier.weight(1f))
             IconButton(onClick = { app.exec.refreshPipelineByUser() }) { Icon(Icons.Filled.Refresh, "Refresh Agenda") }
         }
         TextButton(onClick = { openRoute(nav, "trash#tasks") }) { Text(stringResource(R.string.ui_126)) }
@@ -188,7 +188,7 @@ private fun FiltersBar(open: Boolean, onToggle: () -> Unit, stages: List<Stage>,
     MccCard {
         Row(Modifier.fillMaxWidth().clickable(onClickLabel = if (open) "Hide filters" else "Show filters", onClick = onToggle)
             .padding(horizontal = 16.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
-            Text("Filters", style = MaterialTheme.typography.titleMedium)
+            Text(mcc.app.programs.Language.text("Filters"), style = MaterialTheme.typography.titleMedium)
             Spacer(Modifier.width(8.dp))
             val sel = stages.map { it.ru to stageTone(it) } + executors.map { it to null } + (if (onlyStuck) listOf("stalled > ${mcc.core.exec.StuckThreshold.label(stuckMinutes)}" to Tokens.StackUp) else emptyList())
             Row(Modifier.weight(1f).horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -304,7 +304,7 @@ fun Strip(c: Pipeline.Card, open: Boolean, now: Instant, stuckMinutes: Int, modi
                 Button(onClick = onOpen) { Text(stringResource(R.string.ui_139)) }
                 if (onUp != null) TextButton(onClick = onUp) { Text(stringResource(R.string.ui_147)) }
                 if (onDown != null) TextButton(onClick = onDown) { Text(stringResource(R.string.ui_148)) }
-                if (onDelete != null) TextButton(onClick = onDelete) { Text("Delete", color = MaterialTheme.colorScheme.error) }
+                if (onDelete != null) TextButton(onClick = onDelete) { Text(mcc.app.programs.Language.text("Delete"), color = MaterialTheme.colorScheme.error) }
             }
         }
         if (open && !brief) Column(Modifier.padding(start = 16.dp, end = 12.dp, bottom = 10.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -332,7 +332,7 @@ fun Strip(c: Pipeline.Card, open: Boolean, now: Instant, stuckMinutes: Int, modi
                 TextButton(onClick = onHistory) { Text("History (${c.events.size})") }
                 if (onUp != null) TextButton(onClick = onUp) { Text(stringResource(R.string.ui_147)) }
                 if (onDown != null) TextButton(onClick = onDown) { Text(stringResource(R.string.ui_148)) }
-                if (onDelete != null) TextButton(onClick = onDelete) { Text("Delete", color = MaterialTheme.colorScheme.error) }
+                if (onDelete != null) TextButton(onClick = onDelete) { Text(mcc.app.programs.Language.text("Delete"), color = MaterialTheme.colorScheme.error) }
             }
         }
     }

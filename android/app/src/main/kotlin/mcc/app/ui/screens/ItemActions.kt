@@ -1,6 +1,6 @@
 package mcc.app.ui.screens
 
-import androidx.compose.ui.res.stringResource
+import mcc.app.programs.stringResource
 import mcc.app.R
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -133,17 +133,17 @@ fun ItemActions(item: CaptureItem, onTrashed: () -> Unit = {}, showDelete: Boole
             }
         }
         if (!localIdea && "correct" !in bridge && phase in setOf(AnswerCard.Phase.ASK, AnswerCard.Phase.SAID_NO))
-            Text("Edit becomes available after updating the bridge in Settings → Install bridge.",
+            Text(mcc.app.programs.Language.text("Edit becomes available after updating the bridge in Settings → Install bridge."),
                 style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         if (item.isOnPhoneIdea && !item.isTrashed && !item.isSuperseded) {
-            Text("This idea stays on the phone.", style = MaterialTheme.typography.bodySmall,
+            Text(mcc.app.programs.Language.text("This idea stays on the phone."), style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant)
             Button(enabled = !busy, onClick = { askPromote = true }) { Text(stringResource(R.string.ui_150)) }
         }
         val words = item.unclearWords.filter { (item.id + "|" + it) !in wordOk.value }
         if (words.isNotEmpty()) {
             HorizontalDivider()
-            Text("Uncertain words", style = MaterialTheme.typography.bodyMedium)
+            Text(mcc.app.programs.Language.text("Uncertain words"), style = MaterialTheme.typography.bodyMedium)
             words.forEach { w ->
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                     Text("“$w”", Modifier.weight(1f), style = MaterialTheme.typography.titleSmall)
@@ -213,9 +213,9 @@ fun CorrectionDialog(item: CaptureItem, onDismiss: () -> Unit, onSaved: (Capture
             title = { DialogTitle(stringResource(R.string.ui_154), "task.correct") },
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Text("Previous recording and original text preserved.", style = MaterialTheme.typography.bodySmall)
+                    Text(mcc.app.programs.Language.text("Previous recording and original text preserved."), style = MaterialTheme.typography.bodySmall)
                     if (p.isEmpty()) Text(stringResource(R.string.ui_155))
-                    else Text("Improve recognition in future recordings", style = MaterialTheme.typography.bodyMedium)
+                    else Text(mcc.app.programs.Language.text("Improve recognition in future recordings"), style = MaterialTheme.typography.bodyMedium)
                     p.forEach { (heard, correct) ->
                         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                             Text("“$heard” → “$correct”", Modifier.weight(1f))
@@ -234,7 +234,7 @@ fun CorrectionDialog(item: CaptureItem, onDismiss: () -> Unit, onSaved: (Capture
         title = { DialogTitle(stringResource(R.string.ui_157), "task.correct") },
         text = {
             Column(Modifier.heightIn(max = 460.dp).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text("Saves a new revision and keeps the original text.",
+                Text(mcc.app.programs.Language.text("Saves a new revision and keeps the original text."),
                     style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 raw?.takeIf { it != text }?.let { Text("Recognized “$it”", style = MaterialTheme.typography.bodySmall) }
                 OutlinedTextField(text, { text = it }, Modifier.fillMaxWidth(), enabled = loaded, label = { mcc.app.ui.screens.FieldLabel(stringResource(R.string.ui_158)) })

@@ -144,22 +144,22 @@ internal fun BoardDecisionsContent(state: OurAgendaState, answer: (DecisionItem,
         when (tab) {
             "auto" -> when {
                 history == null -> Text(NO_HISTORY, Modifier.testTag("board-decisions-no-history"), style = MaterialTheme.typography.bodyMedium, color = dim)
-                auto.isEmpty() -> Text("No automatic replies yet.", style = MaterialTheme.typography.bodyMedium, color = dim)
+                auto.isEmpty() -> Text(mcc.app.programs.Language.text("No automatic replies yet."), style = MaterialTheme.typography.bodyMedium, color = dim)
                 else -> auto.forEach { record -> key(record.qid) { DecisionRecordCard(record, zone) } }
             }
             "mine" -> if (mine == null) {
                 Text(NO_HISTORY, Modifier.testTag("board-decisions-no-history"), style = MaterialTheme.typography.bodyMedium, color = dim)
-                if (sentHere.isEmpty()) Text("No replies from this phone yet.", style = MaterialTheme.typography.bodyMedium, color = dim)
+                if (sentHere.isEmpty()) Text(mcc.app.programs.Language.text("No replies from this phone yet."), style = MaterialTheme.typography.bodyMedium, color = dim)
                 sentHere.forEach { r ->
                     key(r.eventId) {
                         BoardPanel(Modifier.testTag("decision-sent"), inner = true) {
-                            Text("Reply to a chat question", style = MaterialTheme.typography.labelLarge)
+                            Text(mcc.app.programs.Language.text("Reply to a chat question"), style = MaterialTheme.typography.labelLarge)
                             Text(listOfNotNull(boardRequestState(r.state, r.action), r.times.created?.let { clockWords(it, zone, false) },
                                 r.detail).joinToString(" · "), style = MaterialTheme.typography.bodySmall, color = dim)
                         }
                     }
                 }
-            } else if (mine.isEmpty()) Text("You have not answered any questions yet.", style = MaterialTheme.typography.bodyMedium, color = dim)
+            } else if (mine.isEmpty()) Text(mcc.app.programs.Language.text("You have not answered any questions yet."), style = MaterialTheme.typography.bodyMedium, color = dim)
             else mine.forEach { record -> key(record.qid) { DecisionRecordCard(record, zone) } }
             else -> {
                 val summary = when {

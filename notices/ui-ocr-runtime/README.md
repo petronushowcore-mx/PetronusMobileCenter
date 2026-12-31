@@ -10,11 +10,11 @@ All three directories contain the same 53 component files. The [New York registr
 
 ## base64-js
 
-The [Plate Core OCR worker](../../android/app/src/main/assets/plate-projects/ocr/worker.min.js) includes [base64-js 1.5.1](https://github.com/beatgammit/base64-js/tree/v1.5.1) under its [MIT licence](base64-js-1.5.1-MIT.txt). The worker matches the file in the [Tesseract.js 7.0.0 package](https://registry.npmjs.org/tesseract.js/-/tesseract.js-7.0.0.tgz). The source map from that package maps worker code to base64-js. The embedded source matches the package entry point for version 1.5.1 byte for byte.
+The [Plate Core OCR worker](../../program-files/plate-projects/ocr/worker.min.js) includes [base64-js 1.5.1](https://github.com/beatgammit/base64-js/tree/v1.5.1) under its [MIT licence](base64-js-1.5.1-MIT.txt). The worker matches the file in the [Tesseract.js 7.0.0 package](https://registry.npmjs.org/tesseract.js/-/tesseract.js-7.0.0.tgz). The source map from that package maps worker code to base64-js. The embedded source matches the package entry point for version 1.5.1 byte for byte.
 
 ## HACL* and KaRaMeL
 
-The [Pyodide runtime](../../android/app/src/main/assets/projects/runtime/pyodide.asm.wasm) contains the source path for Hacl_Hash_SHA3.c. The [runtime package list](../../android/app/src/main/assets/projects/runtime/pyodide-lock.json) identifies Pyodide 0.27.7 and CPython 3.12.7. See also the [runtime inventory](../runtime/index.json).
+The [Pyodide runtime](../../program-files/projects/runtime/pyodide.asm.wasm) contains the source path for Hacl_Hash_SHA3.c. The [runtime package list](../../program-files/projects/runtime/pyodide-lock.json) identifies Pyodide 0.27.7 and CPython 3.12.7. See also the [runtime inventory](../runtime/index.json).
 
 The [CPython source](https://raw.githubusercontent.com/python/cpython/v3.12.7/Modules/_hacl/Hacl_Hash_SHA3.c) and the [generated HACL* source](https://raw.githubusercontent.com/hacl-star/hacl-star/bb3d0dc8d9d15a5cd51094d5b69e70aa09005ff0/dist/gcc-compatible/Hacl_Hash_SHA3.c) are identical. The [MIT notice](HACL-MIT.txt) preserves the complete licence header from that file. The [HACL* project](https://raw.githubusercontent.com/hacl-star/hacl-star/bb3d0dc8d9d15a5cd51094d5b69e70aa09005ff0/README.md) also distributes its generated C code under MIT.
 

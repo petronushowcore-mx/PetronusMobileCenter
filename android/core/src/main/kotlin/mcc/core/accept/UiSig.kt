@@ -68,7 +68,7 @@ object UiSig {
 }
 
 /**
- * Match the phrase filter in TeamInput.isFilteredCodePoint for Unicode categories
+ * UiPhraseFilter filters code points by Unicode category
  * Cf/Cc/Zl/Zp and the filler list. Consent phrases occupy one line, so reject LF even though multiline bodies allow it.
  */
 object UiPhraseFilter {
@@ -83,7 +83,7 @@ object UiPhraseFilter {
         }
     }
 
-    /** = TeamInput.filterText(nfc(s)): NFC, then the filtered code points are dropped */
+    /** Normalize to NFC, then drop code points rejected by isFilteredCodePoint. */
     fun clean(s: String): String {
         val n = Normalizer.normalize(s, Normalizer.Form.NFC)
         val out = StringBuilder(n.length)

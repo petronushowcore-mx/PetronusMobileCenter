@@ -90,7 +90,7 @@ fun CoreProjectScreen(projectId: String) {
                     }
                     return try {
                         WebResourceResponse(mime, if (mime.startsWith("text/")) "UTF-8" else null,
-                            context.assets.open("projects/" + path))
+                            mcc.app.programs.ProgramStore.open(context, projectId, "projects/" + path))
                     } catch (_: java.io.IOException) { missingResource() }
                 }
             }

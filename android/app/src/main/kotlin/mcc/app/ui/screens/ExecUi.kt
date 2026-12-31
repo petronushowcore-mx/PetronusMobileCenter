@@ -1,7 +1,7 @@
 package mcc.app.ui.screens
 
 import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.ui.res.stringResource
+import mcc.app.programs.stringResource
 import mcc.app.R
 import android.content.ActivityNotFoundException
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -155,7 +155,7 @@ fun ExecSection(item: CaptureItem, nav: NavHostController) {
 
         // local write plan: steps + the user's decision
         e?.plan?.let { p ->
-            Text("Phone write plan", style = MaterialTheme.typography.titleSmall)
+            Text(mcc.app.programs.Language.text("Phone write plan"), style = MaterialTheme.typography.titleSmall)
             p.ops.forEach { op ->
                 Small("${op.n}. ${op.tool} " + op.args.entries.joinToString(", ") { "${it.key}=${it.value}" } +
                     (op.dependsOn.takeIf { it.isNotEmpty() }?.let { " (after ${it.joinToString(", ")})" } ?: ""), muted = false)
@@ -169,13 +169,13 @@ fun ExecSection(item: CaptureItem, nav: NavHostController) {
             }
         }
         e?.steps?.takeIf { it.isNotEmpty() }?.let { st ->
-            Text("Steps", style = MaterialTheme.typography.titleSmall)
+            Text(mcc.app.programs.Language.text("Steps"), style = MaterialTheme.typography.titleSmall)
             st.forEach { s -> Small("${s.n}. ${s.tool ?: s.kind ?: "-"}: " + when (s.ok) { true -> "done"; false -> "error " + (s.error ?: ""); null -> "waiting" }) }
         }
 
         // Show the handoff template, how it was chosen and controls to change it.
         if (e != null && (e.route == "agent" || e.template != null)) {
-            Text("Agent handoff", style = MaterialTheme.typography.titleSmall)
+            Text(mcc.app.programs.Language.text("Agent handoff"), style = MaterialTheme.typography.titleSmall)
             Small("template · " + templateTitle(e.template, templates) + if (e.templateByModel) " (model suggestion)" else if (e.template != null) " (rule-based)" else "",
                 muted = false)
             e.targetAgent?.let { Small("agent · $it") }
@@ -195,7 +195,7 @@ fun ExecSection(item: CaptureItem, nav: NavHostController) {
 
         // the acceptance record (who closed it and how)
         e?.confirmation?.let { c ->
-            Text("Approval record", style = MaterialTheme.typography.titleSmall)
+            Text(mcc.app.programs.Language.text("Approval record"), style = MaterialTheme.typography.titleSmall)
             Small("by " + (c.confirmedBy ?: "-") + ", mode · " + (c.modeRu ?: c.mode ?: "-") + (c.ts?.let { ", ${timeText(it)}" } ?: ""), muted = false)
             c.ledgerReceipt?.let { Small("Ledger receipt · $it") }
             c.witnessCheck?.let { Small("witness · $it") }
@@ -204,7 +204,7 @@ fun ExecSection(item: CaptureItem, nav: NavHostController) {
 
         // the bridge's acceptance record (MCC 3.1.8.1 task.acceptance), when present
         item.acceptance?.let { a ->
-            Text("Review proposal", style = MaterialTheme.typography.titleSmall)
+            Text(mcc.app.programs.Language.text("Review proposal"), style = MaterialTheme.typography.titleSmall)
             Small("decision · " + (a.decision ?: "-") + ", by " + (a.authority ?: "-") + (a.ts?.let { ", ${timeText(it)}" } ?: "") +
                 (a.acceptanceId?.let { ", id $it" } ?: ""), muted = false)
             a.reason?.let { Small("reason · $it") }
@@ -283,7 +283,7 @@ fun HandoffsScreen(nav: NavHostController) {
     LaunchedEffect(Unit) { app.exec.refreshOutbox(); if (tpl.value == null) app.exec.refreshTemplates() }
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Text("Agent handoffs", style = MaterialTheme.typography.headlineSmall, modifier = Modifier.weight(1f))
+            Text(mcc.app.programs.Language.text("Agent handoffs"), style = MaterialTheme.typography.headlineSmall, modifier = Modifier.weight(1f))
             IconButton(onClick = { app.exec.refreshOutboxByUser() }) { Icon(Icons.Filled.Refresh, "Refresh outbox") }
         }
         if (outbox.loading) LinearProgressIndicator(Modifier.fillMaxWidth())
@@ -336,7 +336,7 @@ fun ExecTrashScreen() {
     LaunchedEffect(Unit) { app.exec.refreshTrash() }
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Text("Execution trash", style = MaterialTheme.typography.headlineSmall, modifier = Modifier.weight(1f))
+            Text(mcc.app.programs.Language.text("Execution trash"), style = MaterialTheme.typography.headlineSmall, modifier = Modifier.weight(1f))
             IconButton(onClick = { app.exec.refreshTrashByUser() }) { Icon(Icons.Filled.Refresh, "Refresh trash") }
         }
         Small("Files replaced or removed by a write plan stay in execution trash for ${mcc.core.v080.TrashPeriod.label()} (configurable, default ${mcc.core.v080.TrashPeriod.DEFAULT}). Only trash-purge can delete them permanently at your request.")
@@ -529,7 +529,7 @@ fun LangPacksSection() {
             Button(onClick = { app.exec.setLangPacksByUser(mcc.core.vocab.LangCanon.ordered(ticked)) },
                 enabled = lp != null && ticked.isNotEmpty() && lp.packs.any { it.lang == "en" && it.ok } &&
                     (lp.otherPacksActive || ticked != lp.active.toSet()), modifier = Modifier.testTag("lang_packs_update")) {
-                Text("Update pack")
+                Text(mcc.app.programs.Language.text("Update pack"))
             }
             TextButton(onClick = { app.exec.refreshLangPacksByUser() }) { Text(stringResource(R.string.ui_96)) }
         }

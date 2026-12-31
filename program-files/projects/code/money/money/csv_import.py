@@ -139,6 +139,8 @@ def import_csv(
     precision = "instant" if re.search(r"%[HIcX]", config["date_format"].replace("%%", "")) else "day"
     imported = 0
     duplicates = 0
+    review_count = 0
+    review_lines = []
     with connection:
         connection.execute("INSERT OR IGNORE INTO meta(key, value) VALUES ('currency', ?)", (config["currency"],))
         currency = connection.execute("SELECT value FROM meta WHERE key = 'currency'").fetchone()[0]
@@ -189,6 +191,10 @@ def import_csv(
                             raise ValueError("This bank ID already belongs to another transaction")
                         _record_precision(connection, existing["id"], precision)
                         duplicates += 1
+                        if not bank_id:
+                            review_count += 1
+                            if len(review_lines) < 10:
+                                review_lines.append(line_number)
                         continue
                     category = ensure_category(connection, category)
                     inserted = connection.execute(
@@ -217,5 +223,6 @@ def import_csv(
         "imported": imported,
         "duplicates": duplicates,
         "total": imported + duplicates,
+        **({"review_count": review_count, "review_lines": review_lines} if review_count else {}),
         "source_id": config["source_id"],
     }

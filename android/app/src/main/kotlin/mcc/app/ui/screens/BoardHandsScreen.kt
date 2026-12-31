@@ -103,7 +103,7 @@ internal fun BoardHands(decisions: OurAgendaDecisions?, now: Instant, openAll: (
                         color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }
-            TextButton(onClick = openAll, modifier = Modifier.testTag("board-hands-all")) { Text("All") }
+            TextButton(onClick = openAll, modifier = Modifier.testTag("board-hands-all")) { Text(mcc.app.programs.Language.text("All")) }
         }
         hands.take(BOARD_HANDS_ROWS).forEach { hand ->
             BoardListRow(Icons.Filled.Terminal, handTitle(hand), handWhere(hand), BoardText.waited(hand.askedAt, now),
@@ -151,14 +151,14 @@ internal fun BoardHandsContent(state: OurAgendaState, answer: (HandRequest, Bool
         decisions?.handsError?.let { Text("Could not read requests · $it", Modifier.testTag("board-hands-error"),
             style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error) }
         when {
-            decisions == null -> Text("Waiting for the list from the computer.", Modifier.testTag("board-hands-no-list"),
+            decisions == null -> Text(mcc.app.programs.Language.text("Waiting for the list from the computer."), Modifier.testTag("board-hands-no-list"),
                 style = MaterialTheme.typography.bodyMedium, color = dim)
-            tab == "history" -> if (history.isEmpty()) Text("No closed requests yet.", style = MaterialTheme.typography.bodyMedium, color = dim)
+            tab == "history" -> if (history.isEmpty()) Text(mcc.app.programs.Language.text("No closed requests yet."), style = MaterialTheme.typography.bodyMedium, color = dim)
             else {
                 Text(handsDoneWords(history), Modifier.testTag("board-hands-done"), style = MaterialTheme.typography.labelLarge)
                 history.forEach { record -> key(record.hid) { HandRecordCard(record, zone) } }
             }
-            hands.isEmpty() -> Text("No chats are asking you to run anything right now.", style = MaterialTheme.typography.bodyMedium, color = dim)
+            hands.isEmpty() -> Text(mcc.app.programs.Language.text("No chats are asking you to run anything right now."), style = MaterialTheme.typography.bodyMedium, color = dim)
             else -> {
                 if (!can) BoardUnsupported()
                 hands.forEach { hand ->
@@ -188,7 +188,7 @@ internal fun HandCard(hand: HandRequest, request: OurAgendaRequest?, nowMs: Long
                 style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1)
         }
         if (hand.withheld) {
-            Text("Filter hid this request. Open the chat on the computer.", style = MaterialTheme.typography.bodySmall)
+            Text(mcc.app.programs.Language.text("Filter hid this request. Open the chat on the computer."), style = MaterialTheme.typography.bodySmall)
             return@Column
         }
         Text(handTitle(hand), style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Medium)
@@ -214,7 +214,7 @@ internal fun HandCard(hand: HandRequest, request: OurAgendaRequest?, nowMs: Long
         when {
             held -> Row(verticalAlignment = Alignment.CenterVertically) {
                 Text("$said will be sent in " + secondsLeft(request!!, nowMs) + " s", Modifier.weight(1f), style = MaterialTheme.typography.bodySmall)
-                TextButton(onClick = { cancel(request.eventId) }) { Text("Cancel") }
+                TextButton(onClick = { cancel(request.eventId) }) { Text(mcc.app.programs.Language.text("Cancel")) }
             }
             onItsWay -> Text("$said sent, awaiting the computer", style = MaterialTheme.typography.bodySmall)
             request?.state == "applied" -> Text("$said accepted. The chat will be notified.", style = MaterialTheme.typography.bodySmall)
@@ -225,11 +225,11 @@ internal fun HandCard(hand: HandRequest, request: OurAgendaRequest?, nowMs: Long
         }
         if (onItsWay || request?.state == "applied") return@Column
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-            Button(onClick = { answer(hand, true) }, enabled = can, modifier = Modifier.testTag("hand-done-" + hand.hid)) { Text("Done") }
-            OutlinedButton(onClick = { answer(hand, false) }, enabled = can, modifier = Modifier.testTag("hand-declined-" + hand.hid)) { Text("Decline") }
+            Button(onClick = { answer(hand, true) }, enabled = can, modifier = Modifier.testTag("hand-done-" + hand.hid)) { Text(mcc.app.programs.Language.text("Done")) }
+            OutlinedButton(onClick = { answer(hand, false) }, enabled = can, modifier = Modifier.testTag("hand-declined-" + hand.hid)) { Text(mcc.app.programs.Language.text("Decline")) }
             val anchor = hand.anchor
             if (openTask != null && anchor != null) TextButton(onClick = { openTask(anchor) },
-                modifier = Modifier.testTag("hand-task-" + hand.hid)) { Text("Go to task") }
+                modifier = Modifier.testTag("hand-task-" + hand.hid)) { Text(mcc.app.programs.Language.text("Go to task")) }
         }
     }
 }

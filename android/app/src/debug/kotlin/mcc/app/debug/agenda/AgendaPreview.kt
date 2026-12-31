@@ -26,14 +26,14 @@ import mcc.core.mcc.TaskStatus
 
 /** [raw] holds the exact status when available. [cite] explains the stage shown in the preview. */
 enum class ProposalStage(val raw: String?, val short: String, val ru: String, val cite: String) {
-    PUBLISHED_INBOX("published_inbox", "in inbox, awaiting approval", "proposal in the Agenda inbox awaiting user approval",
-        "A proposal in published_inbox is waiting for approval. Its task is not yet planned."),
-    APPROVED_WAITING_FOR_WRITER(null, "approved, waiting for writer", "user approval recorded, waiting for manual pickup",
-        "Your approval has been recorded. The task will appear in Agenda once the change is processed."),
-    INSERTED_EMITTED(null, "added, awaiting MCC result", "writer added the item to Agenda and issued acceptance, awaiting MCC result",
-        "Agenda has added the task. MCC is waiting for confirmation."),
-    APPLIED("applied", "applied", "applied · proposal.state accepted, status planned",
-        "MCC has applied the acceptance and marked the task as planned."),
+    PUBLISHED_INBOX("published_inbox", "awaiting approval", "Proposal received",
+        "The proposal is in the Agenda inbox and needs your approval."),
+    APPROVED_WAITING_FOR_WRITER(null, "approved, awaiting processing", "Approval recorded",
+        "The task is waiting to be added to Agenda."),
+    INSERTED_EMITTED(null, "awaiting confirmation from PMC", "Task added",
+        "Agenda sent a receipt for the new task. Confirmation from PMC is pending."),
+    APPLIED("applied", "applied", "Task planned",
+        "PMC has processed the receipt and marked the task as planned."),
 }
 
 /** Match a proposal to its reply by task ID, revision ID and digest. */
@@ -171,7 +171,7 @@ fun ProposalStagesBlock(p: ProposalView) {
         p.writerSid?.let { Muted("writer: $it (allowlisted)") }
         p.canonicalRef?.let { Muted("canonical_ref · $it (stable anchor)") }
         p.carrierRef?.let { Muted("approval · authority kind=user, carrier.ref=$it") }
-        Muted("This phone preview has no approval button. Approval is manual.")
+        Muted("This preview shows the current approval status.")
         Muted("This preview cannot confirm delivery to a phone.")
     }
 }
@@ -190,25 +190,24 @@ fun AgendaCardScreen(p: ProposalView, card: PreviewTaskCard) = Surface(Modifier.
     }
 }
 
-// Proposal before acceptance.
+// Proposal details.
 @Composable
 fun ProposalCardScreen(p: ProposalView) = Screen {
-    Banner("Agenda preview · proposal before acceptance · simulated data")
+    Banner("Agenda preview · proposal · simulated data")
     Text("Task proposal", style = MaterialTheme.typography.headlineSmall)
     Text(p.title, style = MaterialTheme.typography.titleLarge)
     Muted("${p.taskId} · ${p.revisionId}")
     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
         Chip(p.stage.raw?.let { "proposal · $it" } ?: "proposal stage · ${p.stage.short}", strong = true)
-        Chip("task pending · published_inbox differs from planned")
+        Chip(p.stage.ru)
     }
     if (p.stage == ProposalStage.PUBLISHED_INBOX) Muted("This proposal needs your approval before it can become a task.")
     else Muted("Proposal file · ${p.fileName}")
     HorizontalDivider()
     ProposalStagesBlock(p)
     HorizontalDivider()
-    H("Restrictions at this stage")
-    Muted("The writer must check your approval before accepting this proposal.")
-    Muted("Run the writer manually. No schedules, hooks or polling.")
+    H("Current status")
+    Muted(p.stage.cite)
     Muted("An agent forwarding a yes does not authorize an action.")
 }
 

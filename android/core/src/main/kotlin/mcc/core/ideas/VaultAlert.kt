@@ -21,7 +21,7 @@ object VaultAlert {
     /** Warn when the system has muted or disabled alerts. */
     fun degraded(r: Route, dndBlocks: Boolean, primaryBypassesDnd: Boolean) = r != Route.PRIMARY || (dndBlocks && !primaryBypassesDnd)
 
-    const val DEGRADED_TEXT = "Android has disabled or muted vault notifications. This screen shows failed password attempts. To enable alerts, open Settings - Notifications - PetronusOperationalCentre - Vault."
+    const val DEGRADED_TEXT = "Android has disabled or muted vault notifications. This screen shows failed password attempts. To enable alerts, open Settings - Notifications - Petronus Mobile Center - Vault."
     fun unseenText(n: Int) = "Failed password attempts while the vault was locked · $n."
 
     /** Treat a damaged unread count as one outstanding alert. */

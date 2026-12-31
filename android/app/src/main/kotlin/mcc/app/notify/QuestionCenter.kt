@@ -81,14 +81,14 @@ class QuestionCenter(private val ctx: Context, private val notifier: Notifier, p
         val secure = secure()
         val hideButtons = !secure && (layout == Layout.QUESTION || layout == Layout.PICKER)
         return notifier.questionPost(q, if (hideButtons) Layout.RESULT else layout, alert,
-            if (hideButtons) ctx.getString(R.string.q_insecure) else line, Instant.now(), zone(), silent, secure)
+            if (hideButtons) mcc.app.programs.Language.resource(ctx, R.string.q_insecure) else line, Instant.now(), zone(), silent, secure)
     }
 
     private fun secure(): Boolean = (ctx.applicationContext as? mcc.app.MccApp)?.keyguardSecure() == true
 
     /** Claim the action, show sending immediately and update the notification from the MCC reply. */
     fun answer(q: QuestionRecord, act: Act, until: Instant?, wording: Int = q.wording): Job {
-        store.get(q.questionId)?.takeIf { it.state == QState.SENDING }?.let { show(it, Layout.SENDING, ctx.getString(R.string.q_sending)) }
+        store.get(q.questionId)?.takeIf { it.state == QState.SENDING }?.let { show(it, Layout.SENDING, mcc.app.programs.Language.resource(ctx, R.string.q_sending)) }
         val wire = until?.truncatedTo(ChronoUnit.SECONDS)?.toString()
         return exec.answerQuestion(q.captureId, act, q.planSha, wire, wording, questionId = q.questionId.takeIf { q.bindsQuestionId },
             expectedTaskId = q.taskId) { r -> onReply(q.questionId, act, until, r) }.also { lastSend = it }
@@ -107,7 +107,7 @@ class QuestionCenter(private val ctx: Context, private val notifier: Notifier, p
         if (q.state.isFinal && rep?.ok != true && !executed) return
         if (rep == null) {
             val pending = store.unknown(qid) ?: return
-            show(pending, Layout.RESULT, ctx.getString(R.string.q_unknown))
+            show(pending, Layout.RESULT, mcc.app.programs.Language.resource(ctx, R.string.q_unknown))
             return
         }
         val before = if (q.state == QState.SENDING) q.prev ?: QState.OPEN else q.state
@@ -121,14 +121,14 @@ class QuestionCenter(private val ctx: Context, private val notifier: Notifier, p
                     ?.postponements?.maxByOrNull { it.n }?.takeIf { mcc.core.time.MccTime.parse(it.until) == until }?.n
                 postponed(q, if (confirmed) until?.toEpochMilli() else q.until, if (rep.ok) null else line, serverN)
             }
-            next == QState.YES -> result(store.settle(qid, next), if (rep.ok) ctx.getString(R.string.q_yes_done, ExecLabels.execStatus(rep.value?.status)) else ctx.getString(R.string.q_yes_partial))
-            next == QState.NO -> result(store.settle(qid, next), ctx.getString(R.string.q_no_done))
+            next == QState.YES -> result(store.settle(qid, next), if (rep.ok) mcc.app.programs.Language.resource(ctx, R.string.q_yes_done, ExecLabels.execStatus(rep.value?.status)) else mcc.app.programs.Language.resource(ctx, R.string.q_yes_partial))
+            next == QState.NO -> result(store.settle(qid, next), mcc.app.programs.Language.resource(ctx, R.string.q_no_done))
             // If files change, use the service response to decide whether there is a new plan to approve.
-            next == QState.STALE -> result(store.settle(qid, next), if (rep.reason == "plan_changed") line ?: ctx.getString(R.string.q_stale) else ctx.getString(R.string.q_stale))
-            next == QState.CLOSED -> result(store.settle(qid, next), if (rep.reason == "not_waiting") ctx.getString(R.string.q_already) else line ?: ctx.getString(R.string.q_already))
-            next == QState.EXPIRED -> result(store.settle(qid, next), ctx.getString(R.string.q_expired))
+            next == QState.STALE -> result(store.settle(qid, next), if (rep.reason == "plan_changed") line ?: mcc.app.programs.Language.resource(ctx, R.string.q_stale) else mcc.app.programs.Language.resource(ctx, R.string.q_stale))
+            next == QState.CLOSED -> result(store.settle(qid, next), if (rep.reason == "not_waiting") mcc.app.programs.Language.resource(ctx, R.string.q_already) else line ?: mcc.app.programs.Language.resource(ctx, R.string.q_already))
+            next == QState.EXPIRED -> result(store.settle(qid, next), mcc.app.programs.Language.resource(ctx, R.string.q_expired))
             else -> store.settle(qid, next, q.until)?.let { b ->
-                val why = line ?: ExecLabels.fail(ctx.getString(R.string.q_title), null, rep.rc)
+                val why = line ?: ExecLabels.fail(mcc.app.programs.Language.resource(ctx, R.string.q_title), null, rep.rc)
                 if (b.state == QState.OPEN) show(b, Layout.QUESTION, why) else result(b, why)
             }
         }
@@ -142,7 +142,7 @@ class QuestionCenter(private val ctx: Context, private val notifier: Notifier, p
         if (w != null && same && w.n > q.wording) {
             val r = store.reworded(q.questionId, w.n, w.text) ?: return
             if (show(r, Layout.QUESTION)) exec.markSeen(listOf("q:${r.questionId}#w${r.wording}"))
-        } else store.settle(q.questionId, QState.OPEN)?.let { show(it, Layout.QUESTION, ctx.getString(R.string.q_rephrase_wait)) }
+        } else store.settle(q.questionId, QState.OPEN)?.let { show(it, Layout.QUESTION, mcc.app.programs.Language.resource(ctx, R.string.q_rephrase_wait)) }
     }
 
     private fun postponed(q: QuestionRecord, untilMs: Long?, line: String?, serverN: Int?) {
@@ -151,7 +151,7 @@ class QuestionCenter(private val ctx: Context, private val notifier: Notifier, p
         if (expireIfDue(p, System.currentTimeMillis())) return
         val armed = arm(p.questionId, at)
         val time = QuestionRules.shortTime(Instant.ofEpochMilli(at), Instant.now(), zone())
-        show(p, Layout.RESULT, if (!armed) ctx.getString(R.string.q_alarm_failed, time) else line ?: ctx.getString(R.string.q_postponed, time))
+        show(p, Layout.RESULT, if (!armed) mcc.app.programs.Language.resource(ctx, R.string.q_alarm_failed, time) else line ?: mcc.app.programs.Language.resource(ctx, R.string.q_postponed, time))
     }
 
     private fun result(q: QuestionRecord?, line: String) {
@@ -169,7 +169,7 @@ class QuestionCenter(private val ctx: Context, private val notifier: Notifier, p
         if (expireIfDue(q, now) || !QuestionRules.postponeLeft(q.reminders)) return false
         if (now < at) { arm(qid, at); return false }
         val shown = q.copy(reminders = q.reminders + 1, state = QState.OPEN, until = null)
-        if (!render(shown, Layout.QUESTION, ctx.getString(R.string.q_reminder, shown.reminders, QuestionRules.MAX_REMINDERS), alert = true)) return false
+        if (!render(shown, Layout.QUESTION, mcc.app.programs.Language.resource(ctx, R.string.q_reminder, shown.reminders, QuestionRules.MAX_REMINDERS), alert = true)) return false
         return store.reminded(qid) != null
     }
 
@@ -182,7 +182,7 @@ class QuestionCenter(private val ctx: Context, private val notifier: Notifier, p
     /** a tap on a question that expired meanwhile */
     @Synchronized fun expire(q: QuestionRecord) {
         if (store.current(q.captureId) != q || q.state.isFinal) return
-        store.settle(q.questionId, QState.EXPIRED)?.let { cancelAlarm(it.questionId); show(it, Layout.RESULT, ctx.getString(R.string.q_expired)) }
+        store.settle(q.questionId, QState.EXPIRED)?.let { cancelAlarm(it.questionId); show(it, Layout.RESULT, mcc.app.programs.Language.resource(ctx, R.string.q_expired)) }
     }
 
     /** after a reboot or an update the alarms are gone: every postponed question is armed again (no service).

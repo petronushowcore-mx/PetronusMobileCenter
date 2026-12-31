@@ -156,7 +156,7 @@ internal fun WaitingRequest(waiting: OurAgendaRequest?, nowMs: Long, cancel: (St
         Text(requestWords(waiting) + " · " + (if (held) "sending in " + secondsLeft(waiting, nowMs) + " s"
             else boardRequestState(waiting.state, waiting.action)), Modifier.weight(1f), style = MaterialTheme.typography.bodySmall,
             maxLines = 3, overflow = TextOverflow.Ellipsis)
-        if (waiting.withdrawable) TextButton(onClick = { cancel(waiting.eventId) }, modifier = Modifier.testTag("$tag-cancel")) { Text("Cancel") }
+        if (waiting.withdrawable) TextButton(onClick = { cancel(waiting.eventId) }, modifier = Modifier.testTag("$tag-cancel")) { Text(mcc.app.programs.Language.text("Cancel")) }
     }
 }
 
@@ -175,7 +175,7 @@ internal fun MessageBox(can: Boolean, tag: String, label: String = "Message to a
         Text("" + signs(text) + " of $PLAN_TEXT_LIMIT", Modifier.weight(1f), style = MaterialTheme.typography.labelSmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant)
         Button(onClick = { send(OurAgendaRequests.strip(text)); text = "" }, enabled = can && text.isNotBlank(),
-            modifier = Modifier.testTag("$tag-send")) { Text("Send") }
+            modifier = Modifier.testTag("$tag-send")) { Text(mcc.app.programs.Language.text("Send")) }
     }
 }
 
@@ -236,7 +236,7 @@ internal fun StepForm(heading: String, start: StepDraft, confirm: String, withPl
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Button(onClick = { onDone(draft) }, enabled = can && draft.title.isNotBlank() && ready(draft),
                 modifier = Modifier.testTag("$tag-confirm")) { Text(confirm) }
-            OutlinedButton(onClick = onCancel, modifier = Modifier.testTag("$tag-cancel")) { Text("Cancel") }
+            OutlinedButton(onClick = onCancel, modifier = Modifier.testTag("$tag-cancel")) { Text(mcc.app.programs.Language.text("Cancel")) }
         }
     }
 }

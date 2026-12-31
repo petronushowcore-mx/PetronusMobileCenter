@@ -1,6 +1,6 @@
 package mcc.app.ui.screens
 
-import androidx.compose.ui.res.stringResource
+import mcc.app.programs.stringResource
 import mcc.app.R
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -79,7 +79,7 @@ fun StorageScreen() {
                 }
                 Text(info("ideas"), style = MaterialTheme.typography.bodySmall)
                 Text(info("task_events"), style = MaterialTheme.typography.bodySmall)
-                Text("Ideas, quadrants and task events are append-only and stay on this phone. Nothing is sent.",
+                Text(mcc.app.programs.Language.text("Ideas, quadrants and task events are append-only and stay on this phone. Nothing is sent."),
                     style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
@@ -100,22 +100,22 @@ fun ProfileScreen(nav: androidx.navigation.NavHostController? = null) {
             }
         }
         SectionCard("Permissions") {
-            Text("Only the user writes and confirms tasks (authority=user).", style = MaterialTheme.typography.bodyMedium)
-            Text("The app does not create its own keys, signatures, transport or completion records, or push automatically.",
+            Text(mcc.app.programs.Language.text("Only the user writes and confirms tasks (authority=user)."), style = MaterialTheme.typography.bodyMedium)
+            Text(mcc.app.programs.Language.text("The app does not create its own keys, signatures, transport or completion records, or push automatically."),
                 style = MaterialTheme.typography.bodySmall)
         }
-        SectionCard("PetronusOperationalCentre bridge") {
+        SectionCard("Petronus Mobile Center bridge") {
             val d = doctor.value
             Text(if (d == null) "no data (Settings → Check)" else "bridge · ${app.settings.bridgeCmds.size} commands",
                 style = MaterialTheme.typography.bodySmall)
             // Profile links directly to the phone check and mode tabs.
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                OutlinedButton(onClick = { nav?.let { openRoute(it, "settings#main") } }, enabled = nav != null) { Text("Phone check") }
-                OutlinedButton(onClick = { nav?.let { openRoute(it, "settings#modes") } }, enabled = nav != null) { Text("Modes") }
+                OutlinedButton(onClick = { nav?.let { openRoute(it, "settings#main") } }, enabled = nav != null) { Text(mcc.app.programs.Language.text("Phone check")) }
+                OutlinedButton(onClick = { nav?.let { openRoute(it, "settings#modes") } }, enabled = nav != null) { Text(mcc.app.programs.Language.text("Modes")) }
             }
         }
         SectionCard("About and licenses") {
-            Text("The file manager uses FileExplorer by SysAdminDoc (MIT). PetronusOperationalCentre changes are licensed under PolyForm Noncommercial 1.0.0.", style = MaterialTheme.typography.bodySmall)
+            Text(mcc.app.programs.Language.text("The file manager uses FileExplorer by SysAdminDoc (MIT). Petronus Mobile Center changes are licensed under PolyForm Noncommercial 1.0.0."), style = MaterialTheme.typography.bodySmall)
             OutlinedButton(onClick = { nav?.let { openRoute(it, "help#about") } }, enabled = nav != null) { Text(stringResource(R.string.ui_3)) }
         }
     }

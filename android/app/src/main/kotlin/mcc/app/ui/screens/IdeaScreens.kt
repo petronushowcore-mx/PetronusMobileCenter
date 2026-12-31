@@ -1,6 +1,6 @@
 package mcc.app.ui.screens
 
-import androidx.compose.ui.res.stringResource
+import mcc.app.programs.stringResource
 import mcc.app.R
 import androidx.compose.foundation.layout.*
 import mcc.app.ui.theme.Tokens
@@ -104,7 +104,7 @@ fun IdeasScreen(nav: NavHostController) {
     Box(Modifier.fillMaxSize()) {
         Column(Modifier.fillMaxSize()) {
             ListHeader("Ideas")
-            Text("Ideas stay on this phone. Choose Start work to turn one into a task.",
+            Text(mcc.app.programs.Language.text("Ideas stay on this phone. Choose Start work to turn one into a task."),
                 Modifier.padding(horizontal = 16.dp), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             FilterBar(f.activeCount, f.summary(types), panel.open, onToggle = { panel = panel.toggle() },
                 onReset = { panel = panel.reset() }, trailing = "${shown.size} · ${f.sort.ru}")
@@ -127,7 +127,7 @@ fun IdeasScreen(nav: NavHostController) {
                             e.detail?.let { Text(RuText.clean(it), style = MaterialTheme.typography.bodySmall) }
                             e.retainedText?.let { original ->
                                 mcc.app.ui.SensitiveSelection { Text(original) }
-                                Text("Text not saved. Copy it before leaving this screen.")
+                                Text(mcc.app.programs.Language.text("Text not saved. Copy it before leaving this screen."))
                             }
                             TextButton(onClick = { app.capture.dismissResult() }) { Text(stringResource(R.string.ui_5)) }
                         }
@@ -158,7 +158,7 @@ fun IdeasScreen(nav: NavHostController) {
         androidx.compose.material3.AlertDialog(onDismissRequest = { refuse = null },
             title = { HelpTitle("Dictation unavailable", "ideas.voice") }, text = { Text(r.reason) },
             confirmButton = {
-                if (r.canDownload) TextButton(onClick = { app.capture.downloadEnglish(); refuse = null }) { Text("Download English speech pack") }
+                if (r.canDownload) TextButton(onClick = { app.capture.downloadEnglish(); refuse = null }) { Text(mcc.app.programs.Language.text("Download English speech pack")) }
                 else TextButton(onClick = { refuse = null }) { Text(stringResource(R.string.ui_5)) }
             },
             dismissButton = if (r.canDownload) ({ TextButton(onClick = { refuse = null }) { Text(stringResource(R.string.ui_5)) } }) else null)
@@ -229,13 +229,13 @@ fun IdeaClassifyChips(item: CaptureItem, local: mcc.core.ideas.IdeaLocal, types:
         if (!item.classified) InfoChip("no model analysis")
     }
     Row(verticalAlignment = Alignment.CenterVertically) {
-        Text("horizon", style = MaterialTheme.typography.labelLarge)
+        Text(mcc.app.programs.Language.text("horizon"), style = MaterialTheme.typography.labelLarge)
         horizonHelp?.invoke()
     }
     FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
         IdeaHorizon.entries.forEach { h -> ToneFilterChip(local.horizon == h, { onHorizon(h) }, h.ru, Tokens.horizon(h.code)) }
     }
-    Text("type", style = MaterialTheme.typography.labelLarge)
+    Text(mcc.app.programs.Language.text("type"), style = MaterialTheme.typography.labelLarge)
     FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
         types.forEach { t -> ToneFilterChip(local.type == t.code, { onType(t.code) }, t.ru, Tokens.ideaType(t.code)) }
         AssistChip(onClick = onNewType, label = { Text(stringResource(R.string.ui_160)) }, shape = MaterialTheme.shapes.small)
@@ -299,8 +299,8 @@ fun IdeaDetailScreen(id: String, nav: NavHostController) {
             // Decrypt on demand in memory without temporary files. Report the result of each action.
             val vaultText = remember(tick, id) { app.ideaAudio.rawText(id) }
             Row {
-                TextButton(onClick = { app.capture.messages.tryEmit(mcc.app.vault.IdeaPlayer.play(app.ideaAudio, id, app.vault)) }) { Text("Listen") }
-                TextButton(onClick = { mcc.app.vault.IdeaPlayer.stop(); app.capture.messages.tryEmit("Stopped") }) { Text("Stop") }
+                TextButton(onClick = { app.capture.messages.tryEmit(mcc.app.vault.IdeaPlayer.play(app.ideaAudio, id, app.vault)) }) { Text(mcc.app.programs.Language.text("Listen")) }
+                TextButton(onClick = { mcc.app.vault.IdeaPlayer.stop(); app.capture.messages.tryEmit("Stopped") }) { Text(mcc.app.programs.Language.text("Stop")) }
             }
             vaultText?.let { mcc.app.ui.SensitiveSelection { Text(it, style = MaterialTheme.typography.bodyMedium) } }
             if (isLocalIdea && local.source == IdeaStore.SOURCE_VOICE &&
@@ -316,7 +316,7 @@ fun IdeaDetailScreen(id: String, nav: NavHostController) {
             Row(Modifier.fillMaxWidth().clickable { analysisOpen = !analysisOpen }.testTag("idea_analysis_toggle"),
                 verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f)) {
-                    Text("Analysis", style = MaterialTheme.typography.titleSmall)
+                    Text(mcc.app.programs.Language.text("Analysis"), style = MaterialTheme.typography.titleSmall)
                     if (!analysisOpen) Text(analysisLine(item, local, types), style = MaterialTheme.typography.bodySmall,
                         maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis, modifier = Modifier.testTag("idea_analysis_line"))
                 }
@@ -392,7 +392,7 @@ private fun IdeaVoiceLink(ideaId: String) {
                 }
             }
         },
-    ) { Text("To profile") }
+    ) { Text(mcc.app.programs.Language.text("To profile")) }
     result?.let { status ->
         val message = when (status) {
             Status.APPLIED, Status.UNCHANGED -> "Link saved"

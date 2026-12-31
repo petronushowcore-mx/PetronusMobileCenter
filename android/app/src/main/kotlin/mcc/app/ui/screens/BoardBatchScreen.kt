@@ -85,7 +85,7 @@ internal fun BoardBatchContent(state: OurAgendaState, move: (OurAgendaItem, Stri
     Column(Modifier.fillMaxSize().testTag("board-batch-screen").verticalScroll(rememberScrollState())
         .padding(horizontal = 12.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         if (next == null) {
-            Text("No more tasks to sort.", style = MaterialTheme.typography.titleMedium)
+            Text(mcc.app.programs.Language.text("No more tasks to sort."), style = MaterialTheme.typography.titleMedium)
             if (skipped.isNotEmpty()) Text("Sorted ${done.size} of ${skipped.size}", Modifier.testTag("board-batch-result"),
                 style = MaterialTheme.typography.bodyMedium)
         } else {
@@ -103,7 +103,7 @@ internal fun BoardBatchContent(state: OurAgendaState, move: (OurAgendaItem, Stri
                         overflow = TextOverflow.Ellipsis)
                     OutlinedButton(onClick = { next.anchor?.let(openEdit) }, enabled = state.supports(OurAgendaRequests.EDIT),
                         modifier = Modifier.testTag("board-batch-edit"), contentPadding = PaddingValues(horizontal = 10.dp)) {
-                        Icon(Icons.Filled.Edit, null, Modifier.size(16.dp)); Spacer(Modifier.width(4.dp)); Text("Edit")
+                        Icon(Icons.Filled.Edit, null, Modifier.size(16.dp)); Spacer(Modifier.width(4.dp)); Text(mcc.app.programs.Language.text("Edit"))
                     }
                 }
                 listOfNotNull(BoardView.products(next).takeIf { it.isNotEmpty() }?.joinToString(" · "), BoardView.chat(next)?.let { "chat “$it”" },
@@ -115,24 +115,24 @@ internal fun BoardBatchContent(state: OurAgendaState, move: (OurAgendaItem, Stri
                 }
                 if (!state.supports(OurAgendaRequests.EDIT)) BoardUnsupported()
             }
-            Text("Move to", style = MaterialTheme.typography.labelLarge)
+            Text(mcc.app.programs.Language.text("Move to"), style = MaterialTheme.typography.labelLarge)
             QuadrantButtons(null) { to -> decided(next); move(next, to) }
-            Text("Or", style = MaterialTheme.typography.labelLarge)
+            Text(mcc.app.programs.Language.text("Or"), style = MaterialTheme.typography.labelLarge)
             BoardPanel(Modifier.testTag("board-batch-pause"), inner = true) {
                 val can = state.supports(OurAgendaRequests.PAUSE)
                 val pad = PaddingValues(horizontal = 6.dp)
                 BoardMeta(Icons.Filled.Pause, "Pause for")
                 Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     OutlinedButton(onClick = { decided(next); pause(next, until(1)) }, enabled = can, contentPadding = pad,
-                        modifier = Modifier.weight(1f).testTag("board-batch-pause-day")) { Text("One day", maxLines = 1) }
+                        modifier = Modifier.weight(1f).testTag("board-batch-pause-day")) { Text(mcc.app.programs.Language.text("One day"), maxLines = 1) }
                     OutlinedButton(onClick = { decided(next); pause(next, until(7)) }, enabled = can, contentPadding = pad,
-                        modifier = Modifier.weight(1f).testTag("board-batch-pause-week")) { Text("One week", maxLines = 1) }
+                        modifier = Modifier.weight(1f).testTag("board-batch-pause-week")) { Text(mcc.app.programs.Language.text("One week"), maxLines = 1) }
                     OutlinedButton(onClick = { pickPauseEnd(ctx, clock(), openHelp) { end -> decided(next); pause(next, end) } },
                         enabled = can, contentPadding = pad, modifier = Modifier.weight(1.2f).testTag("board-batch-pause-date")) {
-                        Text("Until…", maxLines = 1)
+                        Text(mcc.app.programs.Language.text("Until…"), maxLines = 1)
                     }
                 }
-                Text("The task will return to Unsorted when the pause ends.", style = MaterialTheme.typography.bodySmall,
+                Text(mcc.app.programs.Language.text("The task will return to Unsorted when the pause ends."), style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant)
                 if (!can) BoardUnsupported()
             }
@@ -140,10 +140,10 @@ internal fun BoardBatchContent(state: OurAgendaState, move: (OurAgendaItem, Stri
                 OutlinedButton(onClick = { decided(next); delete(next) }, enabled = state.supports(OurAgendaRequests.DELETE),
                     modifier = Modifier.weight(1f).testTag("board-batch-delete"),
                     colors = ButtonDefaults.outlinedButtonColors(contentColor = MaterialTheme.colorScheme.error)) {
-                    Icon(Icons.Filled.Delete, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp)); Text("Delete")
+                    Icon(Icons.Filled.Delete, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp)); Text(mcc.app.programs.Language.text("Delete"))
                 }
                 OutlinedButton(onClick = { next.anchor?.let { skipped.add(it) } }, modifier = Modifier.weight(1f).testTag("board-batch-leave")) {
-                    Icon(Icons.Filled.SkipNext, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp)); Text("Keep")
+                    Icon(Icons.Filled.SkipNext, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp)); Text(mcc.app.programs.Language.text("Keep"))
                 }
             }
             if (!state.supports(OurAgendaRequests.DELETE)) BoardUnsupported()
@@ -156,12 +156,12 @@ internal fun BoardBatchContent(state: OurAgendaState, move: (OurAgendaItem, Stri
                 Text((if (held.action == "delete") "Deleted “$name”" else requestWords(held, snap)) + " · sending in " +
                     secondsLeft(held, nowMs) + " s", Modifier.weight(1f), style = MaterialTheme.typography.bodySmall, maxLines = 2,
                     overflow = TextOverflow.Ellipsis)
-                TextButton(onClick = { cancel(held.eventId); skipped.remove(held.anchor); done.remove(held.anchor) }) { Text("Restore") }
+                TextButton(onClick = { cancel(held.eventId); skipped.remove(held.anchor); done.remove(held.anchor) }) { Text(mcc.app.programs.Language.text("Restore")) }
             }
             BoardBar(((held.holdUntil ?: 0L) - nowMs) / OurAgendaRepository.HOLD_MS.toFloat())
         }
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
-            TextButton(onClick = close, modifier = Modifier.testTag("board-batch-close")) { Text("Close") }
+            TextButton(onClick = close, modifier = Modifier.testTag("board-batch-close")) { Text(mcc.app.programs.Language.text("Close")) }
         }
     }
 }

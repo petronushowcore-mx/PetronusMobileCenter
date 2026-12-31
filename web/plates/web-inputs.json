@@ -10,11 +10,11 @@
     "plate/src/App.css": "787a8c6892f7dc3c26f8ae63cb63ac74bef6e2161efaa8eeafdcbb18eb4236c6",
     "plate/src/App.tsx": "0724f60767d6170a61238c03349dd87160b13c6e55a2bc100d2a74b29d75e01a",
     "plate/src/components/AddFoodModal.tsx": "2b3f7acde49fa2cbf5e23d1239c9d0941ce725c177413bb7eaa074c48bd59a0b",
-    "plate/src/components/AnalysisView.tsx": "5ed4e998afba0350ae285733be9425bc27d33febb92cd4a15bd5380c5e391478",
+    "plate/src/components/AnalysisView.tsx": "852ef1265a9a0e189cfd3d8af1c7c56151e43ffd2f358fa631786ceb57f58286",
     "plate/src/components/AppErrorBoundary.tsx": "24caf4bce4869a5e47c22e7dc7c2e8e104624823f9995893f1b81b5eef3db1a5",
     "plate/src/components/DiaryView.tsx": "668cea105b91a2dc9f3eee7bd5e84a0e0e375a4e43c3a9c0e261e65873e168a9",
     "plate/src/components/GoalsModal.tsx": "c2277bd2ef5c46f57c4ff1a1ad23c79ff8eb31ae286ecd2eed21920577f94121",
-    "plate/src/components/GuideView.tsx": "2cff4f995c9c1f3aed6bb8d98998686a54a5b263b7deb74d2a62992b80eb1f4b",
+    "plate/src/components/GuideView.tsx": "28e7146cc27e5f12b1910c5f6c5985baccebf2fe96d9406bcf8cabca03967bca",
     "plate/src/components/Modal.tsx": "4a783f0763267fbb518b888ded8eae5b166ba73183ee408739caea1d01e56724",
     "plate/src/components/RecoveryScreen.tsx": "e70369548ea1282e97e65266640f2050314007b66f50ad395c0400c47a8badbb",
     "plate/src/components/ui/accordion.tsx": "1e00288c7eee72380002164ea3ff7589df5d92f2f1b8c7aa5077596ef680acdb",
@@ -116,11 +116,11 @@
     "core/src/App.css": "1f28a31b5b2c81770893ade69dd4a637a353308b1fc0ed9717f2830bf26a724b",
     "core/src/App.tsx": "8ceb62e9d051f8b6be8122ebaafbb14cd360e4b51bcf725bd15ed2a36fb63c3c",
     "core/src/components/AddFoodModal.tsx": "2b937184bfd325e2e4bd6b37daf95a7374242b9aee12d325c357a2f6fdb59e78",
-    "core/src/components/AnalysisView.tsx": "ab42e8cceb3c5c11e8a38d9d665d864b3ecca985222bdcc68a3fae5f3d020fdf",
+    "core/src/components/AnalysisView.tsx": "827663e9628d8f54e6c2027ff1604c0508dee8b030f5d958928b465dbb18b88d",
     "core/src/components/AppErrorBoundary.tsx": "24caf4bce4869a5e47c22e7dc7c2e8e104624823f9995893f1b81b5eef3db1a5",
     "core/src/components/DiaryView.tsx": "668cea105b91a2dc9f3eee7bd5e84a0e0e375a4e43c3a9c0e261e65873e168a9",
     "core/src/components/GoalsModal.tsx": "c2277bd2ef5c46f57c4ff1a1ad23c79ff8eb31ae286ecd2eed21920577f94121",
-    "core/src/components/GuideView.tsx": "2cff4f995c9c1f3aed6bb8d98998686a54a5b263b7deb74d2a62992b80eb1f4b",
+    "core/src/components/GuideView.tsx": "28e7146cc27e5f12b1910c5f6c5985baccebf2fe96d9406bcf8cabca03967bca",
     "core/src/components/LabelFoodForm.tsx": "d92ec40886867e53de55a06e7c20adf771db7d1299773d8dbaca72ddc545e6ce",
     "core/src/components/Modal.tsx": "4a783f0763267fbb518b888ded8eae5b166ba73183ee408739caea1d01e56724",
     "core/src/components/RecoveryScreen.tsx": "e70369548ea1282e97e65266640f2050314007b66f50ad395c0400c47a8badbb",
@@ -258,6 +258,10 @@
   },
   "dist": {
     "plate": {
+      "index.html": [
+        "87f40050519ccfaea4865c7e6adfb263c0a47ecdc6148e795e4031221f5f25a8",
+        643
+      ],
       "assets/foodClassifier.worker-C8R6j2BI.js": [
         "8b743f79d41ed49aad262cf75c28f1fc00095aa1309ce4a72080b869b0e48242",
         524998
@@ -266,9 +270,9 @@
         "7aae566da3686d143d09995eb170f265fb74d570a5c1d5ba4c48ef6dacdd6d0d",
         124138
       ],
-      "assets/index-hi5hMYYC.js": [
-        "31bbb72716a90e4a4abe5146d6ec35aa017071d2fe76fd1b65736412e8059929",
-        373127
+      "assets/index-CJ9zFeH8.js": [
+        "cf9e65a426fbfc3f0c7f2b4398a7eadf3a6415960474abe2026c329564eef39d",
+        373452
       ],
       "assets/manrope-cyrillic-wght-normal-Dvxsihut.woff2": [
         "c268b459a9329e59fecf39a17618efd44c71735532048d60b12aab76a8c14914",
@@ -321,13 +325,13 @@
       "assets/unbounded-vietnamese-wght-normal-rat7GD3o.woff2": [
         "aa6b9cba3768a781df88a462a85ca40c6644662bb7d59ab4375ad1ff64f51251",
         13884
-      ],
-      "index.html": [
-        "b7d1917ae2158e49e23e4b1f04539673e7f969a4ce67777af1149a6c4f34ecbf",
-        643
       ]
     },
     "core": {
+      "index.html": [
+        "fb84cf6efb3d242c66bbee7a9c572c05692eb5590d300be0f98c986a71d216c5",
+        643
+      ],
       "assets/foodClassifier.worker-C8R6j2BI.js": [
         "8b743f79d41ed49aad262cf75c28f1fc00095aa1309ce4a72080b869b0e48242",
         524998
@@ -340,9 +344,9 @@
         "6026e102482115343c20b9b3bbdbe0aaed0decccaf39882e977a37fd423883d6",
         126209
       ],
-      "assets/index-CXKXK8wT.js": [
-        "e1ab3f33a45b49542648e241742e8e32aba54f3c9e2e40a353a5cdbfa18ee997",
-        395554
+      "assets/index-DIjuw1XS.js": [
+        "c25cfbd4107ee0b4f53bd94bed3f77d77b588eb128f96b68bab3aa01cc47cead",
+        395880
       ],
       "assets/manrope-cyrillic-wght-normal-Dvxsihut.woff2": [
         "c268b459a9329e59fecf39a17618efd44c71735532048d60b12aab76a8c14914",
@@ -396,9 +400,13 @@
         "aa6b9cba3768a781df88a462a85ca40c6644662bb7d59ab4375ad1ff64f51251",
         13884
       ],
-      "index.html": [
-        "f299e7770871f45b062711cfb2e43a7afa07143e6f315b6c378312bdebbb722b",
-        643
+      "ocr/worker.min.js": [
+        "576b7df7e3393e137e51849357c9adb53fe7ac1bb69bfa06cf3d61520f182c6d",
+        111307
+      ],
+      "ocr/worker.min.js.LICENSE.txt": [
+        "45f54171aeaa1d10c0c1a66f374b7bba1f02472b1487fbe892eec04f840002ac",
+        466
       ],
       "ocr/core/LICENSE": [
         "c6596eb7be8581c18be736c846fb9173b69eccf6ef94c5135893ec56bd92ba08",
@@ -431,18 +439,14 @@
       "ocr/tessdata/eng.traineddata.gz": [
         "45b4cb346724ac1774f1c36f42f182b887bcdb28ebe63e6fff90ac41f3fcff91",
         2952873
-      ],
-      "ocr/worker.min.js": [
-        "576b7df7e3393e137e51849357c9adb53fe7ac1bb69bfa06cf3d61520f182c6d",
-        111307
-      ],
-      "ocr/worker.min.js.LICENSE.txt": [
-        "45f54171aeaa1d10c0c1a66f374b7bba1f02472b1487fbe892eec04f840002ac",
-        466
       ]
     }
   },
   "assets": {
+    "plate.html": [
+      "87f40050519ccfaea4865c7e6adfb263c0a47ecdc6148e795e4031221f5f25a8",
+      643
+    ],
     "assets/foodClassifier.worker-C8R6j2BI.js": [
       "8b743f79d41ed49aad262cf75c28f1fc00095aa1309ce4a72080b869b0e48242",
       524998
@@ -451,9 +455,9 @@
       "7aae566da3686d143d09995eb170f265fb74d570a5c1d5ba4c48ef6dacdd6d0d",
       124138
     ],
-    "assets/index-hi5hMYYC.js": [
-      "31bbb72716a90e4a4abe5146d6ec35aa017071d2fe76fd1b65736412e8059929",
-      373127
+    "assets/index-CJ9zFeH8.js": [
+      "cf9e65a426fbfc3f0c7f2b4398a7eadf3a6415960474abe2026c329564eef39d",
+      373452
     ],
     "assets/manrope-cyrillic-wght-normal-Dvxsihut.woff2": [
       "c268b459a9329e59fecf39a17618efd44c71735532048d60b12aab76a8c14914",
@@ -507,8 +511,8 @@
       "aa6b9cba3768a781df88a462a85ca40c6644662bb7d59ab4375ad1ff64f51251",
       13884
     ],
-    "plate.html": [
-      "b7d1917ae2158e49e23e4b1f04539673e7f969a4ce67777af1149a6c4f34ecbf",
+    "core.html": [
+      "fb84cf6efb3d242c66bbee7a9c572c05692eb5590d300be0f98c986a71d216c5",
       643
     ],
     "assets/index-C6xHUsg2.js": [
@@ -519,13 +523,17 @@
       "6026e102482115343c20b9b3bbdbe0aaed0decccaf39882e977a37fd423883d6",
       126209
     ],
-    "assets/index-CXKXK8wT.js": [
-      "e1ab3f33a45b49542648e241742e8e32aba54f3c9e2e40a353a5cdbfa18ee997",
-      395554
+    "assets/index-DIjuw1XS.js": [
+      "c25cfbd4107ee0b4f53bd94bed3f77d77b588eb128f96b68bab3aa01cc47cead",
+      395880
     ],
-    "core.html": [
-      "f299e7770871f45b062711cfb2e43a7afa07143e6f315b6c378312bdebbb722b",
-      643
+    "ocr/worker.min.js": [
+      "576b7df7e3393e137e51849357c9adb53fe7ac1bb69bfa06cf3d61520f182c6d",
+      111307
+    ],
+    "ocr/worker.min.js.LICENSE.txt": [
+      "45f54171aeaa1d10c0c1a66f374b7bba1f02472b1487fbe892eec04f840002ac",
+      466
     ],
     "ocr/core/LICENSE": [
       "c6596eb7be8581c18be736c846fb9173b69eccf6ef94c5135893ec56bd92ba08",
@@ -558,14 +566,6 @@
     "ocr/tessdata/eng.traineddata.gz.bin": [
       "45b4cb346724ac1774f1c36f42f182b887bcdb28ebe63e6fff90ac41f3fcff91",
       2952873
-    ],
-    "ocr/worker.min.js": [
-      "576b7df7e3393e137e51849357c9adb53fe7ac1bb69bfa06cf3d61520f182c6d",
-      111307
-    ],
-    "ocr/worker.min.js.LICENSE.txt": [
-      "45f54171aeaa1d10c0c1a66f374b7bba1f02472b1487fbe892eec04f840002ac",
-      466
     ]
   }
 }

@@ -113,9 +113,9 @@ export default function AnalysisView({
         <div>
           <span className="overline">NEW ANALYSIS</span>
           <h1>What’s on your plate?</h1>
-          <p>Take a photo to get a suggested list of ingredients and a nutrition estimate.</p>
+          <p>{inMcc ? 'Add foods and their weights to estimate nutrition in PMC. You can attach a photo to your diary.' : 'Take a photo to get a suggested list of ingredients and a nutrition estimate.'}</p>
         </div>
-        <div className="privacy-note"><ShieldCheck size={18} /><span>On-device analysis<br /><strong>{inMcc ? 'Enter dishes manually in MCC' : 'The first model download requires a connection'}</strong></span></div>
+        <div className="privacy-note"><ShieldCheck size={18} /><span>{inMcc ? 'Manual entry' : 'On-device analysis'}<br /><strong>{inMcc ? 'Your photo is optional' : 'The first model download requires a connection'}</strong></span></div>
       </section>
 
       <div className="analysis-grid">
@@ -127,13 +127,14 @@ export default function AnalysisView({
               onDragLeave={() => setDragging(false)}
               onDrop={(event) => { event.preventDefault(); setDragging(false); acceptFile(event.dataTransfer.files[0]) }}
             >
+              {inMcc && !dishId && <button className="button button-primary" onClick={onOpenAdd}><Plus size={17} /> Add food without a photo</button>}
               <div className="plate-illustration" aria-hidden="true">
                 <div className="plate-ring"><Utensils size={42} strokeWidth={1.3} /></div>
                 <span className="plate-dot dot-one" /><span className="plate-dot dot-two" /><span className="plate-dot dot-three" />
               </div>
-              <h2>Upload a food photo</h2>
+              <h2>{inMcc ? 'Attach a photo' : 'Upload a food photo'}</h2>
               <p>Take the photo from above in good light. Try to fit the whole plate in the frame.</p>
-              <button className="button button-primary" onClick={() => inputRef.current?.click()}><Camera size={19} /> Choose photo</button>
+              <button className={inMcc ? "button button-outline" : "button button-primary"} onClick={() => inputRef.current?.click()}><Camera size={19} /> Choose photo</button>
               <span className="upload-caption">JPG, PNG or WebP · your photo stays on this device. {inMcc ? 'Add ingredients manually. Photo identification requires the standalone browser edition.' : 'The first analysis downloads the model separately.'}</span>
               {!items.length && <button className="sample-link" onClick={onSample}>View the Caesar salad example <ArrowRight size={16} /></button>}
             </div>
@@ -247,7 +248,7 @@ export default function AnalysisView({
               <div className="empty-feature"><span>01</span><div><strong>Dish and possible matches</strong><p>You can confirm a match when confidence is low.</p></div></div>
               <div className="empty-feature"><span>02</span><div><strong>Weight, calories and macros</strong><p>Values update after each change.</p></div></div>
               <div className="empty-feature"><span>03</span><div><strong>Diary and daily targets</strong><p>Log meals and track your daily balance.</p></div></div>
-              <button className="manual-entry-button" onClick={onOpenAdd}><Plus size={17} /> Add food without a photo</button>
+              {(!inMcc || photo) && <button className="manual-entry-button" onClick={onOpenAdd}><Plus size={17} /> Add food without a photo</button>}
             </div>
           )}
         </section>

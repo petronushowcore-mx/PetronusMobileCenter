@@ -49,7 +49,7 @@ sealed class RunOutcome {
     data object TimedOut : RunOutcome()
 }
 
-/** Abstraction over "run this in Termux". Android: RUN_COMMAND intent. Tests: FakeTermuxRunner. */
+/** Launches a command in Termux using the Android RUN_COMMAND intent. */
 interface TermuxRunner {
     suspend fun run(command: TermuxCommand): RunOutcome
 }

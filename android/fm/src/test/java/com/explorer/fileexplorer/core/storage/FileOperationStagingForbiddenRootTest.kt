@@ -1,5 +1,5 @@
 /*
- * PetronusOperationalCentre tests under PolyForm Noncommercial 1.0.0.
+ * Petronus Mobile Center tests under PolyForm Noncommercial 1.0.0.
  * Recovery must reject a journal entry targeting a forbidden root and retain the journal.
  */
 package com.explorer.fileexplorer.core.storage

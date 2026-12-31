@@ -27,7 +27,7 @@ fun MccBottomBar(tabs: List<AppModule>, selectedId: String?, onPick: (AppModule)
                 onClick = { onPick(m) },
                 icon = { Icon(tone.icon, contentDescription = null, modifier = Modifier.size(24.dp)) },
                 // Use the registry’s Home title in both bars.
-                label = { Text(m.title, maxLines = 1, softWrap = false) },
+                label = { Text(mcc.app.programs.Language.text(m.title), maxLines = 1, softWrap = false) },
                 colors = NavigationBarItemDefaults.colors(
                     selectedIconColor = tone.color, unselectedIconColor = tone.color.copy(alpha = 0.62f),
                     selectedTextColor = Tokens.SteelBright, unselectedTextColor = Tokens.TextDim,

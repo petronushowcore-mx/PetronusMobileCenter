@@ -1,6 +1,6 @@
 package mcc.app.ui.screens
 
-import androidx.compose.ui.res.stringResource
+import mcc.app.programs.stringResource
 import mcc.app.R
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -32,7 +32,7 @@ fun CaptureResultScreen(nav: NavHostController) {
     val app = LocalApp.current
     val last by app.capture.last.collectAsState()
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        Text("Last recording", style = MaterialTheme.typography.headlineSmall)
+        Text(mcc.app.programs.Language.text("Last recording"), style = MaterialTheme.typography.headlineSmall)
         val o = last
         if (o == null) Text(stringResource(R.string.ui_145)) else CaptureResultContent(o, onClose = { nav.popBackStack() },
             onOpenVault = { push(nav, vaultRouteFor(o)) })
@@ -40,10 +40,10 @@ fun CaptureResultScreen(nav: NavHostController) {
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
             val id = o?.item?.id
             if (id != null && !mcc.core.mcc.CaptureGate.locked(o)) {
-                androidx.compose.material3.OutlinedButton(onClick = { push(nav, mcc.app.ui.features.Screens.card(id)) }) { Text("Open card") }
-                androidx.compose.material3.OutlinedButton(onClick = { push(nav, mcc.app.ui.features.Screens.task(id)) }) { Text("Open task") }
+                androidx.compose.material3.OutlinedButton(onClick = { push(nav, mcc.app.ui.features.Screens.card(id)) }) { Text(mcc.app.programs.Language.text("Open card")) }
+                androidx.compose.material3.OutlinedButton(onClick = { push(nav, mcc.app.ui.features.Screens.task(id)) }) { Text(mcc.app.programs.Language.text("Open task")) }
             }
-            androidx.compose.material3.OutlinedButton(onClick = { mcc.app.goTo(nav, "agenda") }) { Text("Agenda") }
+            androidx.compose.material3.OutlinedButton(onClick = { mcc.app.goTo(nav, "agenda") }) { Text(mcc.app.programs.Language.text("Agenda")) }
             HelpDot("result.open")
         }
     }
@@ -57,7 +57,7 @@ fun CaptureResultContent(o: CaptureOutcome, onClose: () -> Unit, onOpenVault: ((
     if (mcc.core.mcc.CaptureGate.locked(o)) {
         SectionCard("Saved to vault") {
             Text(mcc.core.mcc.CaptureGate.LOCKED_TEXT, Modifier.testTag("result_locked"), style = MaterialTheme.typography.bodyMedium)
-            if (onOpenVault != null) androidx.compose.material3.OutlinedButton(onClick = onOpenVault, modifier = Modifier.testTag("result_open_vault")) { Text("Open in vault") }
+            if (onOpenVault != null) androidx.compose.material3.OutlinedButton(onClick = onOpenVault, modifier = Modifier.testTag("result_open_vault")) { Text(mcc.app.programs.Language.text("Open in vault")) }
             TextButton(onClick = onClose) { Text(stringResource(R.string.ui_5)) }
         }
         return
@@ -73,7 +73,7 @@ fun CaptureResultContent(o: CaptureOutcome, onClose: () -> Unit, onOpenVault: ((
         o.item?.let { item ->
             ItemHeader(item)
             ItemActions(item)
-        } ?: Text("Recording missing from the MCC queue. Refresh Tasks and check again.", style = MaterialTheme.typography.bodySmall)
+        } ?: Text(mcc.app.programs.Language.text("Recording missing from the MCC queue. Refresh Tasks and check again."), style = MaterialTheme.typography.bodySmall)
         TextButton(onClick = onClose) { Text(stringResource(R.string.ui_5)) }
     }
 }

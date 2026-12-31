@@ -112,13 +112,13 @@ fun UiYesPanel(taskId: String?, applied: Boolean) {
         }
         YesLine("“yes” · " + svc.status(taskId, applied).ru, muted = false)
         val open = asked.any { it.taskId == taskId }
-        if (p != null && !applied && !open) OutlinedButton(onClick = { svc.ask(p) }, Modifier.testTag("uiyes_ask_$taskId")) { Text("Accept?") }
+        if (p != null && !applied && !open) OutlinedButton(onClick = { svc.ask(p) }, Modifier.testTag("uiyes_ask_$taskId")) { Text(mcc.app.programs.Language.text("Accept?")) }
         if (p != null && open) {
             Text("Accept ${p.title}?", style = MaterialTheme.typography.bodyMedium)
             FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                Button(onClick = { scope.launch { svc.button(p, current) } }, Modifier.testTag("uiyes_yes_$taskId"), enabled = !busy) { Text("Yes") }
-                OutlinedButton(onClick = { scope.launch { svc.button(p, current, yes = false) } }, Modifier.testTag("uiyes_no_$taskId"), enabled = !busy) { Text("No") }
-                TextButton(onClick = { svc.close(taskId) }) { Text("Close question") }
+                Button(onClick = { scope.launch { svc.button(p, current) } }, Modifier.testTag("uiyes_yes_$taskId"), enabled = !busy) { Text(mcc.app.programs.Language.text("Yes")) }
+                OutlinedButton(onClick = { scope.launch { svc.button(p, current, yes = false) } }, Modifier.testTag("uiyes_no_$taskId"), enabled = !busy) { Text(mcc.app.programs.Language.text("No")) }
+                TextButton(onClick = { svc.close(taskId) }) { Text(mcc.app.programs.Language.text("Close question")) }
             }
             // Keyboard and voice replies must both match a complete short consent phrase.
             confirm?.let { k ->
@@ -126,14 +126,14 @@ fun UiYesPanel(taskId: String?, applied: Boolean) {
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     Button(onClick = { confirm = null; scope.launch { svc.button(p, current, yes = yes) } }, Modifier.testTag("uiyes_confirm_$taskId"),
                         enabled = !busy) { Text(if (yes) "Confirm “yes”?" else "Confirm “no”?") }
-                    TextButton(onClick = { confirm = null }) { Text("Wrong one") }
+                    TextButton(onClick = { confirm = null }) { Text(mcc.app.programs.Language.text("Wrong one")) }
                 }
             }
             OutlinedTextField(text, { text = it.take(200) }, Modifier.fillMaxWidth().testTag("uiyes_chat_$taskId"), singleLine = true, enabled = !busy,
                 label = { FieldLabel("Reply in MCC chat with yes or no") })
             FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 TextButton(onClick = { val t = text; text = ""; scope.launch { svc.chat(t, UiYes.Input.KEYBOARD, null, current, explicitId = null) } },
-                    enabled = text.isNotBlank() && !busy) { Text("Reply") }
+                    enabled = text.isNotBlank() && !busy) { Text(mcc.app.programs.Language.text("Reply")) }
                 // Listen for a single phrase only after a tap.
                 TextButton(onClick = {
                     if (mic.press()) {
@@ -154,7 +154,7 @@ fun UiYesPanel(taskId: String?, applied: Boolean) {
         }
         val l = local[taskId]
         if (l != null && mcc.core.accept.UiYesStatus.canRevoke(svc.status(taskId, applied)) && l.record.action == UiYes.Action.APPROVE)
-            TextButton(onClick = { scope.launch { svc.revoke(taskId, applied) } }, Modifier.testTag("uiyes_revoke_$taskId"), enabled = !busy) { Text("Withdraw “yes”") }
+            TextButton(onClick = { scope.launch { svc.revoke(taskId, applied) } }, Modifier.testTag("uiyes_revoke_$taskId"), enabled = !busy) { Text(mcc.app.programs.Language.text("Withdraw “yes”")) }
         // Check the app key’s short code in Termux and confirm manually there.
         pairing?.takeIf { it.state == "pending" }?.let { YesLine("“Yes” pairing code · ${it.code}. Check and confirm in Termux", muted = false) }
         msg?.let { YesLine(it, muted = false) }

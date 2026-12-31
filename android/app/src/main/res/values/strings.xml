@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">PetronusOperationalCentre</string>
-    <string name="app_role">Operations centre</string>
-    <string name="app_formal_name" translatable="false">PetronusOperationalCentre (POC)</string>
-    <string name="widget_label">PetronusOperationalCentre · Record</string>
-    <string name="widget_description">Tap to start recording in PetronusOperationalCentre</string>
-    <string name="widget_record">Record in PetronusOperationalCentre</string>
+    <string name="app_name">PMC</string>
+    <string name="app_role">Petronus Mobile Center</string>
+    <string name="app_formal_name" translatable="false">Petronus Mobile Center (PMC)</string>
+    <string name="widget_label">PMC · Record</string>
+    <string name="widget_description">Tap to start recording in Petronus Mobile Center</string>
+    <string name="widget_record">Record in Petronus Mobile Center</string>
     <string name="ch_recording">Recording</string>
-    <string name="ch_service">PetronusOperationalCentre service</string>
+    <string name="ch_service">Petronus Mobile Center service</string>
     <string name="notification_recording">Recording in %1$s</string>
     <string name="notification_capture_failed">%1$s · Recording not processed</string>
     <string name="notification_vault_title">%1$s · Vault</string>
@@ -188,10 +188,10 @@
     <!-- Trash retention and local idea storage -->
     <string name="trash_pending_keep">Keep</string>
     <string name="idea_not_saved">Idea not saved.</string>
-    <string name="idea_saved_local">Idea encrypted and saved in the PetronusOperationalCentre vault.</string>
+    <string name="idea_saved_local">Idea encrypted and saved in the Petronus Mobile Center vault.</string>
     <string name="idea_no_termux">Idea not saved. MCC stores ideas in Termux, which is missing from this phone. Install Termux and MCC in Settings under Install bridge, then enter the idea again.</string>
     <!-- push buttons: the plan question answered from the notification -->
-    <string name="q_title">PetronusOperationalCentre question</string>
+    <string name="q_title">Petronus Mobile Center question</string>
     <string name="q_yes">Yes</string>
     <string name="q_no">No</string>
     <string name="q_postpone">Postpone</string>

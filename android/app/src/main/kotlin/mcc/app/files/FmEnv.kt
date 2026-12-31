@@ -16,7 +16,7 @@ import java.io.File
 
 /**
  * file manager: the Android side (places, permissions, opening files, APK install, SAF trees).
- * File operations use mcc.fm.FileOps, based on FileExplorer (MIT) with PetronusOperationalCentre changes under PolyForm Noncommercial 1.0.0.
+ * File operations use mcc.fm.FileOps, based on FileExplorer (MIT) with Petronus Mobile Center changes under PolyForm Noncommercial 1.0.0.
  * Nothing here starts a service or runs in the background.
  */
 object FmEnv {

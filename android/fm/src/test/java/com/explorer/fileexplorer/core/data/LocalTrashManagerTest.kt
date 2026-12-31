@@ -2,7 +2,7 @@
  * Ported from FileExplorer by SysAdminDoc, https://github.com/SysAdminDoc/FileExplorer (commit 6492cdc).
  * MIT License. Copyright (c) 2025 SysAdminDoc. Full license text: fm/LICENSE-FileExplorer-MIT.txt
  * (also shown in the app: About / Licences).
- * Any changes by PetronusOperationalCentre are licensed under PolyForm Noncommercial 1.0.0.
+ * Any changes by Petronus Mobile Center are licensed under PolyForm Noncommercial 1.0.0.
  * Changes for MCC remove tests of obsolete deletion methods and add recovery and path checks for 0.8.1.
  */
 package com.explorer.fileexplorer.core.data

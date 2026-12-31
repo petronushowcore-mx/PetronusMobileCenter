@@ -1,4 +1,4 @@
-# Fonts and recognition in PetronusOperationalCentre 55
+# Fonts and recognition in Petronus Mobile Center 55
 
 The [asset inventory](assets.json) lists 84 Android files. Each entry records its path relative to `app/src/main/assets/`, size, SHA-256, package version and path within the package. Each asset matches the corresponding package file. These notices cover the listed components.
 
@@ -29,7 +29,7 @@ The English OCR data, including its dictionaries, is distributed under [Apache 2
 
 ## Food recognition
 
-The classifier worker uses [Transformers.js 4.3.2](recognition/Transformers.js-LICENSE.txt) and two ONNX Runtime components. The Transformers.js Apache 2.0 licence is included. The [Android worker `foodClassifier.worker-C8R6j2BI.js`](../../android/app/src/main/assets/plate-projects/assets/foodClassifier.worker-C8R6j2BI.js) contains both ONNX Runtime versions in the table.
+The classifier worker uses [Transformers.js 4.3.2](recognition/Transformers.js-LICENSE.txt) and two ONNX Runtime components. The Transformers.js Apache 2.0 licence is included. The [Android worker `foodClassifier.worker-C8R6j2BI.js`](../../program-files/plate-projects/assets/foodClassifier.worker-C8R6j2BI.js) contains both ONNX Runtime versions in the table.
 
 | Component | Version | Source revision | Original notice |
 |---|---|---|---|

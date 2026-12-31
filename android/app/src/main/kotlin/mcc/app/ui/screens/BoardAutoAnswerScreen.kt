@@ -92,7 +92,7 @@ internal fun BoardAutoAnswerContent(state: OurAgendaState, draftFor: Pair<String
     Column(Modifier.fillMaxSize().testTag("board-autoanswer-screen").verticalScroll(rememberScrollState())
         .padding(horizontal = 12.dp, vertical = 4.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         if (state.loading) LinearProgressIndicator(Modifier.fillMaxWidth())
-        if (!supported) Text("The computer does not support automatic replies yet. You cannot enable them or set rules.",
+        if (!supported) Text(mcc.app.programs.Language.text("The computer does not support automatic replies yet. You cannot enable them or set rules."),
             Modifier.testTag("board-autoanswer-off"), style = MaterialTheme.typography.bodyMedium)
         auto?.note?.let { Text(it, Modifier.testTag("board-autoanswer-note"), style = MaterialTheme.typography.bodySmall) }
         BoardPanel {
@@ -104,7 +104,7 @@ internal fun BoardAutoAnswerContent(state: OurAgendaState, draftFor: Pair<String
         BoardTitledPanel("Rules", Modifier.testTag("board-autoanswer-rules"), help = "our_agenda.autoanswer") {
             if (waiting != null) BoardPill("waiting for computer", Tokens.Amber, Modifier.testTag("board-autoanswer-waiting"))
             else if (changed) BoardPill("not saved", Tokens.Amber, Modifier.testTag("board-autoanswer-unsaved"))
-            if (rules.isEmpty()) Text("No rules yet.", style = MaterialTheme.typography.bodySmall, color = dim)
+            if (rules.isEmpty()) Text(mcc.app.programs.Language.text("No rules yet."), style = MaterialTheme.typography.bodySmall, color = dim)
             rules.forEachIndexed { index, rule ->
                 key(rule.id) {
                     BoardPanel(Modifier.testTag("board-autoanswer-rule-" + rule.id), inner = true) {
@@ -139,12 +139,12 @@ internal fun BoardAutoAnswerContent(state: OurAgendaState, draftFor: Pair<String
             }
             OutlinedButton(onClick = { newAutoRule(rules, kinds)?.let { rules.add(it) } },
                 enabled = can && kinds.isNotEmpty() && rules.size < AutoAnswerRule.LIMIT, modifier = Modifier.testTag("board-autoanswer-add")) {
-                Icon(Icons.Filled.Add, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp)); Text("Rule")
+                Icon(Icons.Filled.Add, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp)); Text(mcc.app.programs.Language.text("Rule"))
             }
         }
         BoardTitledPanel("Always ask me", Modifier.testTag("board-autoanswer-never"),
             subtitle = "These questions always require your answer, regardless of the rules") {
-            if (auto?.never.isNullOrEmpty()) Text("The computer has not sent the fixed list.", style = MaterialTheme.typography.bodySmall, color = dim)
+            if (auto?.never.isNullOrEmpty()) Text(mcc.app.programs.Language.text("The computer has not sent the fixed list."), style = MaterialTheme.typography.bodySmall, color = dim)
             // the computer writes the words of its list in small letters: a line of the list starts with a capital one
             auto?.never?.forEach { fixed ->
                 BoardCheck(fixed.label.replaceFirstChar { it.titlecase() }, true, "board-autoanswer-never-" + fixed.id, enabled = false) {}
@@ -168,7 +168,7 @@ internal fun BoardAutoAnswerContent(state: OurAgendaState, draftFor: Pair<String
         BoardListRow(Icons.Filled.History, "Automatic reply log", today.ifEmpty { "Answers and the rules used" }, null,
             Modifier.testTag("board-autoanswer-log"), subLines = 2) { openLog() }
         Button(onClick = { save(on, rules.toList()) }, enabled = can && changed && waiting == null,
-            modifier = Modifier.fillMaxWidth().testTag("board-autoanswer-save")) { Text("Save") }
+            modifier = Modifier.fillMaxWidth().testTag("board-autoanswer-save")) { Text(mcc.app.programs.Language.text("Save")) }
         if (supported && !state.supports(OurAgendaRequests.RULES)) BoardUnsupported()
     }
 }

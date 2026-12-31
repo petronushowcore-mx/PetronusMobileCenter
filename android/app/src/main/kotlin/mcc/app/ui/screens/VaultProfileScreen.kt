@@ -190,22 +190,22 @@ internal fun VaultProfileScreen(
         Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp).testTag("vault_profile"),
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
-        TextButton(onClick = onBack) { Text("Back to vault") }
-        Text("Profile", style = MaterialTheme.typography.headlineSmall)
+        TextButton(onClick = onBack) { Text(mcc.app.programs.Language.text("Back to vault")) }
+        Text(mcc.app.programs.Language.text("Profile"), style = MaterialTheme.typography.headlineSmall)
         pairingControls()
         onImportPlate?.let { action ->
-            TextButton(onClick = action) { Text("Import Digital Plate journal") }
+            TextButton(onClick = action) { Text(mcc.app.programs.Language.text("Import Digital Plate journal")) }
         }
-        if (voiceResult?.isFailure == true) Text("Could not read voice thought links")
+        if (voiceResult?.isFailure == true) Text(mcc.app.programs.Language.text("Could not read voice thought links"))
         if (voiceEntries.isNotEmpty() && playVoice != null) {
             VaultProfileVoiceLinks(session, epoch, voiceEntries, playVoice)
         }
         val current = result
         val entries = current?.getOrNull().orEmpty()
         when {
-            current == null || (loadVoice != null && voiceResult == null && entries.isEmpty()) -> Text("Loading…")
-            current.isFailure -> Text("Could not read profile")
-            entries.isEmpty() && voiceEntries.isEmpty() && voiceResult?.isFailure != true -> Text("No incoming data yet")
+            current == null || (loadVoice != null && voiceResult == null && entries.isEmpty()) -> Text(mcc.app.programs.Language.text("Loading…"))
+            current.isFailure -> Text(mcc.app.programs.Language.text("Could not read profile"))
+            entries.isEmpty() && voiceEntries.isEmpty() && voiceResult?.isFailure != true -> Text(mcc.app.programs.Language.text("No incoming data yet"))
             else -> entries.forEach { row ->
                 Surface(
                     Modifier.fillMaxWidth().testTag("vault_profile_observation"),
@@ -232,7 +232,7 @@ private fun VaultProfileVoiceLinks(
     play: (String, Long) -> String,
 ) {
     var playback by remember(session, epoch) { mutableStateOf<Pair<String, String>?>(null) }
-    Text("Voice thoughts", style = MaterialTheme.typography.titleMedium)
+    Text(mcc.app.programs.Language.text("Voice thoughts"), style = MaterialTheme.typography.titleMedium)
     entries.forEach { entry ->
         Surface(
             Modifier.fillMaxWidth(),
@@ -250,14 +250,14 @@ private fun VaultProfileVoiceLinks(
                             if (session.isOpen && session.accessEpoch.value == epoch) playback = entry.ideaId to message
                         }
                     },
-                ) { Text("Listen to original") }
+                ) { Text(mcc.app.programs.Language.text("Listen to original")) }
                 playback?.takeIf { it.first == entry.ideaId }?.let { (_, message) ->
                     TextButton(onClick = {
                         if (session.isOpen && session.accessEpoch.value == epoch) {
                             IdeaPlayer.stop()
                             playback = entry.ideaId to "Stopped"
                         }
-                    }) { Text("Stop") }
+                    }) { Text(mcc.app.programs.Language.text("Stop")) }
                     Text(message, Modifier.testTag("profile_voice_play_result"), style = MaterialTheme.typography.bodySmall)
                 }
             }

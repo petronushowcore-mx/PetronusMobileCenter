@@ -1,4 +1,4 @@
-// This module includes parts of FileExplorer and separate PetronusOperationalCentre code.
+// This module includes parts of FileExplorer and separate Petronus Mobile Center code.
 // SysAdminDoc/FileExplorer @6492cdc, MIT License, Copyright (c) 2025 SysAdminDoc - see LICENSE-FileExplorer-MIT.txt and NOTICE.
 // See NOTICE for the original files and the terms covering changes and project-specific tests.
 plugins {

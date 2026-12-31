@@ -1,6 +1,6 @@
 package mcc.app.ui.screens
 
-import androidx.compose.ui.res.stringResource
+import mcc.app.programs.stringResource
 import mcc.app.R
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
@@ -47,15 +47,15 @@ fun CardScreen(id: String, nav: androidx.navigation.NavHostController? = null) {
     var showBuckets by rememberSaveable { mutableStateOf(false) }
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Text("Meaning card", style = MaterialTheme.typography.headlineSmall, modifier = Modifier.weight(1f))
+            Text(mcc.app.programs.Language.text("Meaning card"), style = MaterialTheme.typography.headlineSmall, modifier = Modifier.weight(1f))
             IconButton(onClick = { app.exec.loadCard(id, byUser = true) }) { Icon(Icons.Filled.Refresh, "Refresh card") }
         }
         L("What MCC understood from the recording. MCC keeps the original text and asks about anything unclear.")
         // Offer Back, recording queue and Agenda navigation from a card.
         if (nav != null) Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            OutlinedButton(onClick = { if (!nav.popBackStack()) openRoute(nav, "voice") }) { Text("Back") }
-            OutlinedButton(onClick = { mcc.app.goTo(nav, "voice") }) { Text("Recording queue") }
-            OutlinedButton(onClick = { mcc.app.goTo(nav, "agenda") }) { Text("Agenda") }
+            OutlinedButton(onClick = { if (!nav.popBackStack()) openRoute(nav, "voice") }) { Text(mcc.app.programs.Language.text("Back")) }
+            OutlinedButton(onClick = { mcc.app.goTo(nav, "voice") }) { Text(mcc.app.programs.Language.text("Recording queue")) }
+            OutlinedButton(onClick = { mcc.app.goTo(nav, "agenda") }) { Text(mcc.app.programs.Language.text("Agenda")) }
         }
         OpLine("card:$id")
         if (reply == null) L("Tap Refresh card to load the card from MCC.")

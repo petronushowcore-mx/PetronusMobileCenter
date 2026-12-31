@@ -1,7 +1,7 @@
 package mcc.app.ui.screens
 
 import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.ui.res.stringResource
+import mcc.app.programs.stringResource
 import mcc.app.R
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.clickable
@@ -95,7 +95,7 @@ fun VocabScreen() {
     Box(Modifier.fillMaxSize()) {
         Column(Modifier.fillMaxSize()) {
             Row(Modifier.fillMaxWidth().padding(start = 16.dp, end = 8.dp, top = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-                Text("Dictionary", style = MaterialTheme.typography.headlineSmall, modifier = Modifier.weight(1f))
+                Text(mcc.app.programs.Language.text("Dictionary"), style = MaterialTheme.typography.headlineSmall, modifier = Modifier.weight(1f))
                 IconButton(onClick = { app.repo.refreshVocabByUser() }) { Icon(Icons.Filled.Refresh, "Refresh") }
             }
             OutlinedTextField(q, { q = it.take(60) }, Modifier.fillMaxWidth().padding(horizontal = 16.dp), singleLine = true,
@@ -194,13 +194,13 @@ private fun TermDialog(title: String, init: VocabTerm, onDelete: (() -> Unit)?, 
                     isError = problem != null, modifier = Modifier.fillMaxWidth())
                 problem?.let { ErrorText(it) }
                 OutlinedTextField(aliases, { aliases = it }, label = { mcc.app.ui.screens.FieldLabel(stringResource(R.string.ui_136)) }, modifier = Modifier.fillMaxWidth())
-                Text("A leading “~” marks a recognition error. MCC saves new variants with “~” through the app.",
+                Text(mcc.app.programs.Language.text("A leading “~” marks a recognition error. MCC saves new variants with “~” through the app."),
                     style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                Text("section", style = MaterialTheme.typography.labelLarge)
+                Text(mcc.app.programs.Language.text("section"), style = MaterialTheme.typography.labelLarge)
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     VocabRules.SECTIONS.forEach { s -> ToneFilterChip(section == s, { section = s }, VocabRules.SECTION_RU.getValue(s), mcc.app.ui.theme.Tokens.vocab(s)) }
                 }
-                if (onDelete != null) TextButton(onClick = onDelete) { Text("Move to trash", color = MaterialTheme.colorScheme.error) }
+                if (onDelete != null) TextButton(onClick = onDelete) { Text(mcc.app.programs.Language.text("Move to trash"), color = MaterialTheme.colorScheme.error) }
             }
         },
         confirmButton = {

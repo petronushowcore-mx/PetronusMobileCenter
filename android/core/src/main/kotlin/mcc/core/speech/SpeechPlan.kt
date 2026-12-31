@@ -95,7 +95,7 @@ object SpeechPlan {
     fun level(rmsDb: Float): Float = ((rmsDb + 2f) / 12f).coerceIn(0f, 1f)
 
     /** Bias recognition toward these fixed terms. Users add individual agent names to their vocabulary. */
-    val BASE_BIAS = listOf("PetronusOperationalCentre", "Coura", "idea", "task", "Tax Code")
+    val BASE_BIAS = listOf("Petronus Mobile Center", "Coura", "idea", "task", "Tax Code")
     const val BIAS_MAX = 50
 
     /** API 33+ EXTRA_BIASING_STRINGS: fixed words first, then the user's vocabulary (terms and aliases) */

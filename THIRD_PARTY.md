@@ -16,7 +16,7 @@ Our [licence](LICENSE) restricts use to noncommercial purposes. The tables below
 | Recognition engines, data and fonts | [OCR assets](notices/ocr/README.md), [ONNX Runtime and language data](notices/onnx-tessdata/README.md) |
 | English OCR data in `4.0.0_best_int` | [Apache 2.0](notices/onnx-tessdata/tessdata/LICENSE). The npm package metadata declares MIT. |
 | Typing and Digital Plate | [Dependency licences](web/modules/licenses/README.md), [Typing credits](web/modules/typing/CREDITS.md), [Digital Plate credits](web/modules/digital-plate/CREDITS.md) |
-| Typing styles and components | [Android notices](android/app/src/main/assets/typing/DEPENDENCY-LICENSES.md), [Tailwind CSS 3.4.19](notices/typing/tailwindcss-3.4.19-MIT.txt), [tailwindcss-animate 1.0.7](notices/typing/tailwindcss-animate-1.0.7-MIT.txt), [sources and checksums](notices/typing/sources.json) |
+| Typing styles and components | [Android notices](program-files/typing/DEPENDENCY-LICENSES.md), [Tailwind CSS 3.4.19](notices/typing/tailwindcss-3.4.19-MIT.txt), [tailwindcss-animate 1.0.7](notices/typing/tailwindcss-animate-1.0.7-MIT.txt), [sources and checksums](notices/typing/sources.json) |
 
 ## Supplementary notices
 

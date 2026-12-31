@@ -1,8 +1,14 @@
-# PetronusOperationalCentre user guide
+# Petronus Mobile Center user guide
+
+## Programs and language
+
+Tap **+** in the menu and select a program. The download includes only missing files. Keep the app open while it downloads. After installation, open the program from the menu, even offline. To free space, return home and use **+** to remove a program. This keeps your records and the files required by other programs. Add it again whenever you need it.
+
+English is the default. Choose **Settings → Language** to download an optional language pack. You can switch back to English without a connection. Changing the language leaves stored records and command formats unchanged.
 
 MCC splits this file into pages under ~/mcc/wiki and writes wiki-index.json when a connected help service first needs it. A new source digest triggers a rebuild and moves old pages to ~/mcc/trash/wiki-<time>/. Page markers and second-level headings identify topics. Use the ASCII hyphen in headings.
 
-<!-- page: about.md | PetronusOperationalCentre -->
+<!-- page: about.md | Petronus Mobile Center -->
 Capture tasks and ideas on your phone, sort tasks by priority, hand work to configured agents and review their replies. The Android app also contains self-contained projects. For example, open Sport to log a workout without a desktop connection. The app service and startup depend on the startup switch.
 
 This edition accepts English input. It includes local resources and adapters. Command examples describe a compatible, separately installed MCC environment in Termux. Desktop exchange, cloud services and model files require additional configuration. Some commands may be unavailable in your environment.
@@ -62,7 +68,7 @@ The external mcc-smoke.sh script checks files, tests and MCP exchange. mcc-statu
 With local weights and the appropriate Termux runtime installed, use `bash ~/mcc/mcc-model.sh fast --bg` or `bash ~/mcc/mcc-model.sh medium --bg` on port 8080. The optional help model uses port 8081 and MCC_LIGHT_GGUF. Models are not downloaded automatically. Protect loopback access because other apps can connect to local ports. A compatible llama-server uses the private key file ~/mcc/state/llama-api-key with mode 600. Check support for --api-key-file before enabling the service. An older server may warn and continue without this protection.
 
 <!-- page: commands-exec.md | mcc-exec.sh command reference -->
-PetronusOperationalCentre 0.8.38 includes the Android adapters. The commands below describe a separately installed Termux service. The source kit does not include the Termux service, its shell commands or remote agents.
+Petronus Mobile Center 0.8.38 includes the Android adapters. The commands below describe a separately installed Termux service. The source kit does not include the Termux service, its shell commands or remote agents.
 
 Use `bash ~/mcc/mcc-exec.sh <command> [id] [options] --mode=exec [--json]`. The examples below use short forms. Include `--mode=exec` when running them manually. With `--json` the service returns one JSON line, as expected by the app. Exit code 0 means success, 1 means the service declined the request and 2 means the call was invalid. The bridge accepts `yes`, `no` and `cancel` in English.
 

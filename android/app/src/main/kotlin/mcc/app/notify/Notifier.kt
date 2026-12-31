@@ -30,14 +30,14 @@ class Notifier(private val ctx: Context) {
 
     fun createChannels() {
         nm.createNotificationChannels(listOf(
-            NotificationChannel(CH_REC, ctx.getString(R.string.ch_recording), NotificationManager.IMPORTANCE_LOW),
-            NotificationChannel(CH_SAVED, ctx.getString(R.string.ch_saved), NotificationManager.IMPORTANCE_DEFAULT),
-            NotificationChannel(CH_ANSWER, ctx.getString(R.string.ch_answer), NotificationManager.IMPORTANCE_HIGH),
-            NotificationChannel(CH_EXEC, ctx.getString(R.string.ch_exec), NotificationManager.IMPORTANCE_HIGH),
+            NotificationChannel(CH_REC, mcc.app.programs.Language.resource(ctx, R.string.ch_recording), NotificationManager.IMPORTANCE_LOW),
+            NotificationChannel(CH_SAVED, mcc.app.programs.Language.resource(ctx, R.string.ch_saved), NotificationManager.IMPORTANCE_DEFAULT),
+            NotificationChannel(CH_ANSWER, mcc.app.programs.Language.resource(ctx, R.string.ch_answer), NotificationManager.IMPORTANCE_HIGH),
+            NotificationChannel(CH_EXEC, mcc.app.programs.Language.resource(ctx, R.string.ch_exec), NotificationManager.IMPORTANCE_HIGH),
             // Use a dedicated vault channel controlled by Android and keep private content off the lock screen.
-            vaultChannel(CH_VAULT, ctx.getString(R.string.ch_vault)),
+            vaultChannel(CH_VAULT, mcc.app.programs.Language.resource(ctx, R.string.ch_vault)),
             // Fallback channel when the primary channel is disabled or muted.
-            vaultChannel(CH_VAULT_2, ctx.getString(R.string.ch_vault_2)),
+            vaultChannel(CH_VAULT_2, mcc.app.programs.Language.resource(ctx, R.string.ch_vault_2)),
             // Create the service channel before the service first starts.
             mcc.app.service.MccService.serviceChannel(ctx),
         ))
@@ -52,7 +52,7 @@ class Notifier(private val ctx: Context) {
             PendingIntent.FLAG_IMMUTABLE)
         return Notification.Builder(ctx, CH_REC)
             .setSmallIcon(R.drawable.ic_notify)
-            .setContentTitle(ctx.getString(R.string.notification_recording, ctx.getString(R.string.app_name)))
+            .setContentTitle(mcc.app.programs.Language.resource(ctx, R.string.notification_recording, mcc.app.programs.Language.resource(ctx, R.string.app_name)))
             .setContentText("Tap Stop when finished")
             .setOngoing(true)
             .setContentIntent(openApp(MainActivity.ACTION_SHOW, 10))
@@ -87,7 +87,7 @@ class Notifier(private val ctx: Context) {
         if (!canPost()) return
         nm.notify(ID_FAILED, Notification.Builder(ctx, CH_ANSWER)   // Use a separate ID to preserve the saved notification.
             .setSmallIcon(R.drawable.ic_notify)
-            .setContentTitle(ctx.getString(R.string.notification_capture_failed, ctx.getString(R.string.app_name)))
+            .setContentTitle(mcc.app.programs.Language.resource(ctx, R.string.notification_capture_failed, mcc.app.programs.Language.resource(ctx, R.string.app_name)))
             .setContentText(RuText.clean(message)).setAutoCancel(true)
             .setVisibility(Notification.VISIBILITY_SECRET)          // Keep error text off the lock screen.
             .setContentIntent(openApp(MainActivity.ACTION_SHOW, 14)).build())
@@ -117,7 +117,7 @@ class Notifier(private val ctx: Context) {
         runCatching { nm.notify(ID_VAULT_FAIL, Notification.Builder(ctx, ch)
             .setCategory(Notification.CATEGORY_ALARM).setVisibility(Notification.VISIBILITY_PUBLIC)
             .setSmallIcon(R.drawable.ic_notify)
-            .setContentTitle(ctx.getString(R.string.notification_vault_title, ctx.getString(R.string.app_name)))
+            .setContentTitle(mcc.app.programs.Language.resource(ctx, R.string.notification_vault_title, mcc.app.programs.Language.resource(ctx, R.string.app_name)))
             .setContentText(mcc.core.ideas.VaultAttempts.NOTICE).setStyle(Notification.BigTextStyle().bigText(mcc.core.ideas.VaultAttempts.NOTICE))
             .setAutoCancel(true).setContentIntent(openApp(MainActivity.ACTION_SHOW, 15)).build()) }.isSuccess && route != mcc.core.ideas.VaultAlert.Route.IN_APP_ONLY
     }
@@ -158,9 +158,9 @@ class Notifier(private val ctx: Context) {
     fun questionPost(q: QuestionRecord, layout: QuestionCenter.Layout, alert: Boolean, line: String?, now: Instant, zone: ZoneId,
                      silent: Boolean = false, secure: Boolean = ctx.getSystemService(android.app.KeyguardManager::class.java).isDeviceSecure): Boolean {
         if (!canPost() || !nm.areNotificationsEnabled() || !chOn(CH_EXEC)) return false
-        val title = RuText.clean(q.title.ifBlank { ctx.getString(R.string.q_title) })
+        val title = RuText.clean(q.title.ifBlank { mcc.app.programs.Language.resource(ctx, R.string.q_title) })
         val picker = layout == QuestionCenter.Layout.PICKER
-        val text = RuText.clean(line ?: if (picker) ctx.getString(R.string.q_picker) else q.brief.ifBlank { q.question })
+        val text = RuText.clean(line ?: if (picker) mcc.app.programs.Language.resource(ctx, R.string.q_picker) else q.brief.ifBlank { q.question })
         val buttons = questionButtons(q, layout, now, zone)
         val b = Notification.Builder(ctx, CH_EXEC)
             .setSmallIcon(R.drawable.ic_notify).setContentTitle(title).setContentText(text)
@@ -186,20 +186,20 @@ class Notifier(private val ctx: Context) {
         QuestionCenter.Layout.QUESTION -> {
             val yes = answerIntent(q, QuestionRules.Act.YES, null, null)
             val no = answerIntent(q, QuestionRules.Act.NO, null, null)
-            QButtons(listOf(QButton(R.id.q_b1, ctx.getString(R.string.q_yes), yes), QButton(R.id.q_b2, ctx.getString(R.string.q_no), no)),
-                listOfNotNull(QButton(R.id.q_yes, ctx.getString(R.string.q_yes), yes), QButton(R.id.q_no, ctx.getString(R.string.q_no), no),
+            QButtons(listOf(QButton(R.id.q_b1, mcc.app.programs.Language.resource(ctx, R.string.q_yes), yes), QButton(R.id.q_b2, mcc.app.programs.Language.resource(ctx, R.string.q_no), no)),
+                listOfNotNull(QButton(R.id.q_yes, mcc.app.programs.Language.resource(ctx, R.string.q_yes), yes), QButton(R.id.q_no, mcc.app.programs.Language.resource(ctx, R.string.q_no), no),
                     // Postpone opens options without unlocking or submitting an answer. Hide them after the last reminder.
-                    QButton(R.id.q_postpone, ctx.getString(R.string.q_postpone), receiverIntent(q, mcc.app.QuestionReceiver.ACTION_PICKER, "postpone"))
+                    QButton(R.id.q_postpone, mcc.app.programs.Language.resource(ctx, R.string.q_postpone), receiverIntent(q, mcc.app.QuestionReceiver.ACTION_PICKER, "postpone"))
                         .takeIf { QuestionRules.postponeLeft(q.reminders) },
                     // Offer another wording only while MCC can provide one.
-                    QButton(R.id.q_rephrase, ctx.getString(R.string.q_rephrase), answerIntent(q, QuestionRules.Act.REPHRASE, null, null))
+                    QButton(R.id.q_rephrase, mcc.app.programs.Language.resource(ctx, R.string.q_rephrase), answerIntent(q, QuestionRules.Act.REPHRASE, null, null))
                         .takeIf { q.wording < q.wordingsMax }))
         }
         QuestionCenter.Layout.PICKER -> {
             // Keep Back available after the final reminder and hide all postponement options.
             val opts = if (QuestionRules.postponeLeft(q.reminders)) QuestionRules.options(now, zone, Instant.ofEpochMilli(q.expiresAt)) else emptyList()
             val big = opts.map { (o, at) -> option(q, o, at, now, zone) } +
-                QButton(R.id.q_back, ctx.getString(R.string.q_back), receiverIntent(q, mcc.app.QuestionReceiver.ACTION_BACK, "back"))
+                QButton(R.id.q_back, mcc.app.programs.Language.resource(ctx, R.string.q_back), receiverIntent(q, mcc.app.QuestionReceiver.ACTION_BACK, "back"))
             val small = big.filter { it.viewId == R.id.q_opt_hour || it.viewId == R.id.q_opt_tomorrow }
                 .map { it.copy(viewId = if (it.viewId == R.id.q_opt_hour) R.id.q_b1 else R.id.q_b2) }
             QButtons(small, big)
@@ -208,15 +208,15 @@ class Notifier(private val ctx: Context) {
     }
 
     private fun option(q: QuestionRecord, o: QuestionRules.Option, at: Instant?, now: Instant, zone: ZoneId): QButton = when (o) {
-        QuestionRules.Option.HOUR -> QButton(R.id.q_opt_hour, ctx.getString(R.string.q_hour, at?.let { QuestionRules.hhmm(it, zone) } ?: ""),
+        QuestionRules.Option.HOUR -> QButton(R.id.q_opt_hour, mcc.app.programs.Language.resource(ctx, R.string.q_hour, at?.let { QuestionRules.hhmm(it, zone) } ?: ""),
             answerIntent(q, QuestionRules.Act.POSTPONE, at, "hour"))
         QuestionRules.Option.EVENING -> QButton(R.id.q_opt_evening, ctx.getString(
             if (at != null && at.atZone(zone).toLocalDate() == now.atZone(zone).toLocalDate()) R.string.q_today_at else R.string.q_tomorrow_at,
             QuestionRules.hourLabel(QuestionRules.EVENING_HOUR)), answerIntent(q, QuestionRules.Act.POSTPONE, at, "evening"))
-        QuestionRules.Option.TOMORROW -> QButton(R.id.q_opt_tomorrow, ctx.getString(R.string.q_tomorrow_at, QuestionRules.hourLabel(QuestionRules.TOMORROW_HOUR)),
+        QuestionRules.Option.TOMORROW -> QButton(R.id.q_opt_tomorrow, mcc.app.programs.Language.resource(ctx, R.string.q_tomorrow_at, QuestionRules.hourLabel(QuestionRules.TOMORROW_HOUR)),
             answerIntent(q, QuestionRules.Act.POSTPONE, at, "tomorrow"))
-        QuestionRules.Option.DAY -> QButton(R.id.q_opt_day, ctx.getString(R.string.q_day), answerIntent(q, QuestionRules.Act.POSTPONE, at, "day"))
-        QuestionRules.Option.CUSTOM -> QButton(R.id.q_opt_custom, ctx.getString(R.string.q_custom), timeIntent(q))
+        QuestionRules.Option.DAY -> QButton(R.id.q_opt_day, mcc.app.programs.Language.resource(ctx, R.string.q_day), answerIntent(q, QuestionRules.Act.POSTPONE, at, "day"))
+        QuestionRules.Option.CUSTOM -> QButton(R.id.q_opt_custom, mcc.app.programs.Language.resource(ctx, R.string.q_custom), timeIntent(q))
     }
 
     private fun smallView(title: String, text: String, buttons: List<QButton>) = RemoteViews(ctx.packageName, R.layout.notif_question_small).apply {
@@ -232,13 +232,13 @@ class Notifier(private val ctx: Context) {
     private fun bigView(q: QuestionRecord, picker: Boolean, title: String, line: String?, buttons: List<QButton>, now: Instant, zone: ZoneId) =
         RemoteViews(ctx.packageName, if (picker) R.layout.notif_question_picker else R.layout.notif_question_big).apply {
             setTextViewText(R.id.q_title, title)
-            (line ?: if (picker) ctx.getString(R.string.q_picker) else null)?.let { setTextViewText(R.id.q_line, RuText.clean(it)); setViewVisibility(R.id.q_line, View.VISIBLE) }
+            (line ?: if (picker) mcc.app.programs.Language.resource(ctx, R.string.q_picker) else null)?.let { setTextViewText(R.id.q_line, RuText.clean(it)); setViewVisibility(R.id.q_line, View.VISIBLE) }
             if (!picker) {
                 setTextViewText(R.id.q_question, RuText.clean(q.question))
                 if (q.summary.isNotBlank()) { setTextViewText(R.id.q_summary, RuText.clean(q.summary)); setViewVisibility(R.id.q_summary, View.VISIBLE) }
                 setTextViewText(R.id.q_text, RuText.clean(q.text))
-                setTextViewText(R.id.q_meta, ctx.getString(R.string.q_wording, q.wording, q.wordingsMax) + " · " +
-                    ctx.getString(R.string.q_until, QuestionRules.shortTime(Instant.ofEpochMilli(q.expiresAt), now, zone)))
+                setTextViewText(R.id.q_meta, mcc.app.programs.Language.resource(ctx, R.string.q_wording, q.wording, q.wordingsMax) + " · " +
+                    mcc.app.programs.Language.resource(ctx, R.string.q_until, QuestionRules.shortTime(Instant.ofEpochMilli(q.expiresAt), now, zone)))
             }
             draw(buttons)
         }

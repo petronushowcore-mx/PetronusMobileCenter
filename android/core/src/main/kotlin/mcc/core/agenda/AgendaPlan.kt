@@ -251,7 +251,7 @@ data class AgendaParts(val pulse: AgendaPulse? = null, val plan: AgendaPlan? = n
             return AgendaParts(part(PULSE, ::pulse), part(PLAN, ::plan), part(THREAD, ::thread), errors)
         }
 
-        /** the verdict on one part alone, as the sample gives it: null when it holds, else the refusal code */
+        /** Returns null for a valid part or the refusal code for that part. */
         fun check(part: String, value: JsonElement): String? = try {
             when (part) {
                 PULSE -> pulse(value); PLAN -> plan(value); THREAD -> thread(value)

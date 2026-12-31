@@ -73,7 +73,7 @@ internal fun BoardAutomationContent(state: OurAgendaState, dispatchMarked: (List
         .padding(horizontal = 12.dp, vertical = 4.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         if (state.loading) LinearProgressIndicator(Modifier.fillMaxWidth())
         if (snap == null) {
-            Text("No shared Agenda snapshot yet.", style = MaterialTheme.typography.bodyMedium)
+            Text(mcc.app.programs.Language.text("No shared Agenda snapshot yet."), style = MaterialTheme.typography.bodyMedium)
             return@Column
         }
         val a = snap.automation
@@ -103,9 +103,9 @@ internal fun BoardAutomationContent(state: OurAgendaState, dispatchMarked: (List
                 }
                 Row {
                     TextButton(onClick = { marked.clear(); marked.addAll(anchors) }, enabled = marked.size < anchors.size,
-                        modifier = Modifier.testTag("board-auto-all")) { Text("Select all") }
+                        modifier = Modifier.testTag("board-auto-all")) { Text(mcc.app.programs.Language.text("Select all")) }
                     TextButton(onClick = { marked.clear() }, enabled = marked.isNotEmpty(),
-                        modifier = Modifier.testTag("board-auto-none")) { Text("Clear all") }
+                        modifier = Modifier.testTag("board-auto-none")) { Text(mcc.app.programs.Language.text("Clear all")) }
                 }
                 Button(onClick = { dispatchMarked(anchors.filter { it in marked }) }, enabled = !busy && marked.isNotEmpty() && a.markerCount != null,
                     modifier = Modifier.testTag("board-dispatch")) {
@@ -115,18 +115,18 @@ internal fun BoardAutomationContent(state: OurAgendaState, dispatchMarked: (List
             } else {
                 Text(BoardText.automation(a.markerCount, a.autoOpen), style = MaterialTheme.typography.bodySmall)
                 Button(onClick = dispatch, enabled = !busy && BoardText.dispatchable(a.markerCount, a.autoOpen),
-                    modifier = Modifier.testTag("board-dispatch")) { Text("Assign") }
+                    modifier = Modifier.testTag("board-dispatch")) { Text(mcc.app.programs.Language.text("Assign")) }
             }
             // the state of the last request to dispatch stands by the button it holds back
             request?.let { Text(boardRequestState(it.state, it.action) + (it.detail?.let { t -> " · $t" } ?: ""),
                 Modifier.testTag("board-dispatch-state"), style = MaterialTheme.typography.bodySmall) }
-            Text("Assignment is disabled when no tasks are available or a request is pending.", style = MaterialTheme.typography.bodySmall, color = dim)
+            Text(mcc.app.programs.Language.text("Assignment is disabled when no tasks are available or a request is pending."), style = MaterialTheme.typography.bodySmall, color = dim)
         }
         BoardPanel(urgent = true) {
             BoardMeta(Icons.Filled.Tune, "Set it up once", tone = Tokens.Amber)
             Text("Choose how automation works for you and your tasks. After you " +
                 "tap Save settings, these choices apply until you change them.", style = MaterialTheme.typography.bodySmall)
-            Text("Models can make mistakes. You are responsible for automated actions under these settings.",
+            Text(mcc.app.programs.Language.text("Models can make mistakes. You are responsible for automated actions under these settings."),
                 style = MaterialTheme.typography.bodySmall, color = dim)
         }
         // the set as the computer holds it; a computer that never saved one gives the board's own mode and chat
@@ -161,7 +161,7 @@ internal fun BoardAutomationContent(state: OurAgendaState, dispatchMarked: (List
             }
             BoardStepper(settingTitle("Maximum tasks per cycle", a, "limit"), draft.limit, AutomationSettings.LIMIT_MIN..AutomationSettings.LIMIT_TOP,
                 "board-auto-limit") { draft = draft.copy(limit = it) }
-            Text("A higher limit is faster but makes mistakes easier to miss.", style = MaterialTheme.typography.bodySmall, color = dim)
+            Text(mcc.app.programs.Language.text("A higher limit is faster but makes mistakes easier to miss."), style = MaterialTheme.typography.bodySmall, color = dim)
         }
         BoardTitledPanel("Last dispatch request") {
             Text(a.lastDispatch ?: "No requests yet.", style = MaterialTheme.typography.bodySmall, color = dim)
@@ -169,12 +169,12 @@ internal fun BoardAutomationContent(state: OurAgendaState, dispatchMarked: (List
         val saving = state.requests.lastOrNull { it.action == "settings" && it.state in pendingBoardStates }
         // Require a destination for execution chat mode before saving.
         val chatMissing = draft.mode == "exec_chat" && draft.execChat.isNullOrBlank()
-        if (chatMissing) Text("Select an execution chat.", Modifier.testTag("board-auto-chat-missing"), style = MaterialTheme.typography.bodySmall,
+        if (chatMissing) Text(mcc.app.programs.Language.text("Select an execution chat."), Modifier.testTag("board-auto-chat-missing"), style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.error)
-        if (saving != null) Text("Settings sent. Waiting for the computer.", Modifier.testTag("board-auto-saving"), style = MaterialTheme.typography.bodySmall)
+        if (saving != null) Text(mcc.app.programs.Language.text("Settings sent. Waiting for the computer."), Modifier.testTag("board-auto-saving"), style = MaterialTheme.typography.bodySmall)
         Button(onClick = { save(draft) }, modifier = Modifier.fillMaxWidth().testTag("board-auto-save"),
             enabled = state.supports(OurAgendaRequests.SETTINGS) && draft != a.settings && saving == null && !chatMissing) {
-            Icon(Icons.Filled.Save, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp)); Text("Save settings")
+            Icon(Icons.Filled.Save, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp)); Text(mcc.app.programs.Language.text("Save settings"))
         }
         if (!state.supports(OurAgendaRequests.SETTINGS)) BoardUnsupported()
     }

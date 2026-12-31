@@ -1,6 +1,6 @@
 package mcc.app.ui.screens
 
-import androidx.compose.ui.res.stringResource
+import mcc.app.programs.stringResource
 import mcc.app.R
 import android.Manifest
 import android.content.pm.PackageManager
@@ -118,7 +118,7 @@ fun HomeScreen(nav: NavHostController) {
         // window stays open: its stop and its progress are there.
         val busy = recording || processing
         SectionCard(modifier = Modifier.testTag("thought_capture")) {
-            Text("Thought", style = MaterialTheme.typography.titleMedium)
+            Text(mcc.app.programs.Language.text("Thought"), style = MaterialTheme.typography.titleMedium)
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 Button(onClick = {
                     if (app.checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) {
@@ -129,7 +129,7 @@ fun HomeScreen(nav: NavHostController) {
                 }, modifier = Modifier.weight(1f).testTag("thought_voice"), enabled = !busy) {
                     Icon(Icons.Filled.Mic, null)
                     Spacer(Modifier.size(6.dp))
-                    Text("Voice")
+                    Text(mcc.app.programs.Language.text("Voice"))
                 }
                 OutlinedButton(onClick = {
                     textMode = mcc.core.mcc.RecordMode.IDEA
@@ -138,7 +138,7 @@ fun HomeScreen(nav: NavHostController) {
                 }, modifier = Modifier.weight(1f).testTag("thought_text"), enabled = !busy) {
                     Icon(Icons.Filled.Keyboard, null)
                     Spacer(Modifier.size(6.dp))
-                    Text("Text")
+                    Text(mcc.app.programs.Language.text("Text"))
                 }
             }
         }
@@ -147,7 +147,7 @@ fun HomeScreen(nav: NavHostController) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             Button(onClick = { newTask = !newTask }, enabled = !busy, modifier = Modifier.weight(1f).testTag("new_task")) {
                 Icon(Icons.Filled.Add, null); Spacer(Modifier.size(8.dp))
-                Text("New task", style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
+                Text(mcc.app.programs.Language.text("New task"), style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
                 Icon(if (windowOpen) Icons.Filled.ExpandLess else Icons.Filled.ExpandMore,
                     contentDescription = if (windowOpen) "Collapse new task dialog" else "Open new task dialog")
             }
@@ -225,7 +225,7 @@ fun HomeScreen(nav: NavHostController) {
                 s.detail?.let { Text(RuText.clean(it), style = MaterialTheme.typography.bodySmall) }
                 s.retainedText?.let { original ->
                     mcc.app.ui.SensitiveSelection { Text(original) }   // the copy is marked sensitive
-                    Text("Text not saved. Copy it before leaving this screen.")
+                    Text(mcc.app.programs.Language.text("Text not saved. Copy it before leaving this screen."))
                 }
                 TextButton(onClick = { app.capture.dismissResult() }) { Text(stringResource(R.string.ui_5)) }
             }
@@ -236,7 +236,7 @@ fun HomeScreen(nav: NavHostController) {
                 if (mcc.core.mcc.CaptureGate.locked(o)) SectionCard() {
                     HelpTitle("Last recording", "result")
                     Text(mcc.core.mcc.CaptureGate.LOCKED_TEXT, Modifier.testTag("home_last_locked"))
-                    TextButton(onClick = { mcc.app.ui.screens.push(nav, vaultRouteFor(o)) }) { Text("Open in vault") }
+                    TextButton(onClick = { mcc.app.ui.screens.push(nav, vaultRouteFor(o)) }) { Text(mcc.app.programs.Language.text("Open in vault")) }
                 } else o.item?.let { item ->
                     SectionCard() {
                         HelpTitle("Last recording", "result")

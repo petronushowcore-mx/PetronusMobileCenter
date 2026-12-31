@@ -1,6 +1,6 @@
 package mcc.app.ui.screens
 
-import androidx.compose.ui.res.stringResource
+import mcc.app.programs.stringResource
 import mcc.app.R
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.snap
@@ -139,7 +139,7 @@ fun SwipeToDelete(onAsk: () -> Unit, content: @Composable () -> Unit) {
         Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.errorContainer, MaterialTheme.shapes.medium).padding(horizontal = 20.dp),
             contentAlignment = Alignment.CenterEnd) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Text("Delete", color = MaterialTheme.colorScheme.onErrorContainer)
+                Text(mcc.app.programs.Language.text("Delete"), color = MaterialTheme.colorScheme.onErrorContainer)
                 Spacer(Modifier.width(8.dp))
                 Icon(Icons.Filled.Delete, null, tint = MaterialTheme.colorScheme.onErrorContainer, modifier = Modifier.size(22.dp))
             }

@@ -1,7 +1,7 @@
 {
   "schema": "tesseract-wasm-notices-v1",
-  "project": "PetronusOperationalCentre",
-  "assetDirectory": "android/app/src/main/assets/plate-projects/ocr/core/",
+  "project": "Petronus Mobile Center",
+  "assetDirectory": "program-files/plate-projects/ocr/core/",
   "package": {
     "name": "tesseract.js-core",
     "version": "7.0.0",

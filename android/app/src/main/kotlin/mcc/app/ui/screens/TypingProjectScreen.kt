@@ -55,7 +55,7 @@ internal object TypingAssets {
         val path = path(uri)
         if (method == "GET" && path != null) {
             val stream = try {
-                view.context.assets.open(path)
+                mcc.app.programs.ProgramStore.open(view.context, "klavish", path)
             } catch (_: IOException) {
                 null
             }

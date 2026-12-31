@@ -160,19 +160,19 @@ internal fun BoardStepContent(anchor: String?, stepId: String?, state: OurAgenda
             }
         }
         if (step.withheld) {
-            Text("Filter hid this step. View its criteria and progress on the computer.", Modifier.testTag("board-step-hidden"), style = MaterialTheme.typography.bodySmall)
+            Text(mcc.app.programs.Language.text("Filter hid this step. View its criteria and progress on the computer."), Modifier.testTag("board-step-hidden"), style = MaterialTheme.typography.bodySmall)
             return@Column
         }
         WaitingRequest(waiting, nowMs, plan.cancel, "board-step-request")
 
         // ---- what waits for the user -----------------------------------------------------------------------------------
         if (step.status == AgendaStep.WAITING_USER) BoardPanel(Modifier.testTag("board-step-asks"), urgent = true) {
-            Text("Waiting for you", style = MaterialTheme.typography.titleSmall, color = Tokens.SteelBlue)
+            Text(mcc.app.programs.Language.text("Waiting for you"), style = MaterialTheme.typography.titleSmall, color = Tokens.SteelBlue)
             Text(step.question ?: "The assignee awaits your decision.", Modifier.testTag("board-step-question"), style = MaterialTheme.typography.bodyMedium)
             MessageBox(canWrite, "board-step-answer", label = "Your reply to the assignee") { text -> plan.message(row, step.id, "none", text) }
         }
         if (step.status in OurAgendaRequests.VERDICT_SEEN) BoardPanel(Modifier.testTag("board-step-handed"), urgent = true) {
-            Text("Submitted for review", style = MaterialTheme.typography.titleSmall, color = Tokens.SteelBlue)
+            Text(mcc.app.programs.Language.text("Submitted for review"), style = MaterialTheme.typography.titleSmall, color = Tokens.SteelBlue)
             Text(listOfNotNull(PlanText.verdict(step.verdict)?.let { "Assignee says “$it”" },
                 if (step.evidence) "evidence attached" else "no evidence").joinToString(" · "),
                 Modifier.testTag("board-step-claim"), style = MaterialTheme.typography.bodySmall)
@@ -180,7 +180,7 @@ internal fun BoardStepContent(anchor: String?, stepId: String?, state: OurAgenda
             val canRework = free && !applied && state.canReviewStepV2(step)
             if (reworkFor == null || reworkFor != submissionKey || step.status != AgendaStep.SUBMITTED) {
                 OutlinedButton(onClick = { reworkFor = submissionKey }, enabled = canRework,
-                    modifier = Modifier.testTag("board-step-rework")) { Text("Return for revision") }
+                    modifier = Modifier.testTag("board-step-rework")) { Text(mcc.app.programs.Language.text("Return for revision")) }
             } else {
                 var note by rememberSaveable(step.id, submissionKey) { mutableStateOf("") }
                 val reason = OurAgendaRequests.strip(note)
@@ -191,8 +191,8 @@ internal fun BoardStepContent(anchor: String?, stepId: String?, state: OurAgenda
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     Button(onClick = { reworkFor = null; plan.verdict(row, step, false, reason) },
                         enabled = canRework && reason.isNotBlank(),
-                        modifier = Modifier.testTag("board-step-rework-send")) { Text("Return for revision") }
-                    TextButton(onClick = { reworkFor = null }) { Text("Cancel") }
+                        modifier = Modifier.testTag("board-step-rework-send")) { Text(mcc.app.programs.Language.text("Return for revision")) }
+                    TextButton(onClick = { reworkFor = null }) { Text(mcc.app.programs.Language.text("Cancel")) }
                 }
             }
             reviewRequest?.takeUnless { it.dismissed }?.let { request ->
@@ -208,7 +208,7 @@ internal fun BoardStepContent(anchor: String?, stepId: String?, state: OurAgenda
             if (!state.supports(OurAgendaRequests.STEP_VERDICT_V2)) {
                 BoardUnsupported()
             } else if (step.status != AgendaStep.SUBMITTED || submission == null) {
-                Text("No step submission with a criteria revision.", Modifier.testTag("board-step-verdict-unbound"),
+                Text(mcc.app.programs.Language.text("No step submission with a criteria revision."), Modifier.testTag("board-step-verdict-unbound"),
                     style = MaterialTheme.typography.bodySmall)
             }
         }
@@ -217,7 +217,7 @@ internal fun BoardStepContent(anchor: String?, stepId: String?, state: OurAgenda
         BoardTitledPanel("Specification", Modifier.testTag("board-step-passport")) {
             val passport = step.passport
             val texts = passport?.texts.orEmpty()
-            if (texts.isEmpty() && passport?.words == null) Text("No criteria recorded for this step.", Modifier.testTag("board-step-no-passport"),
+            if (texts.isEmpty() && passport?.words == null) Text(mcc.app.programs.Language.text("No criteria recorded for this step."), Modifier.testTag("board-step-no-passport"),
                 style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             texts.forEach { (key, value) ->
                 BoardPanel(Modifier.testTag("board-step-field-$key"), inner = true) {
@@ -227,7 +227,7 @@ internal fun BoardStepContent(anchor: String?, stepId: String?, state: OurAgenda
             }
             passport?.words?.let { words ->
                 BoardPanel(Modifier.testTag("board-step-field-words"), inner = true) {
-                    Text("In your words", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text(mcc.app.programs.Language.text("In your words"), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     Text(words, style = MaterialTheme.typography.bodyMedium)
                 }
             }
@@ -307,7 +307,7 @@ internal fun BoardStepContent(anchor: String?, stepId: String?, state: OurAgenda
                     Text(words.second, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
                 if (!state.supports(OurAgendaRequests.STEP_CANCEL)) BoardUnsupported()
-                TextButton(onClick = { form = "" }) { Text("Keep step") }
+                TextButton(onClick = { form = "" }) { Text(mcc.app.programs.Language.text("Keep step")) }
             }
             else -> {
                 BoardTitledPanel("Message assignee", Modifier.testTag("board-step-write")) {
@@ -316,11 +316,11 @@ internal fun BoardStepContent(anchor: String?, stepId: String?, state: OurAgenda
                 }
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     if (step.level < 8) OutlinedButton(onClick = { form = "child" }, enabled = state.supports(OurAgendaRequests.STEP_CREATE) && free && alive,
-                        modifier = Modifier.testTag("board-step-add")) { Text("+ Substep") }
+                        modifier = Modifier.testTag("board-step-add")) { Text(mcc.app.programs.Language.text("+ Substep")) }
                     OutlinedButton(onClick = { form = "edit" }, enabled = state.supports(OurAgendaRequests.STEP_EDIT) && free && alive && step.passportSha256 != null,
-                        modifier = Modifier.testTag("board-step-edit")) { Text("Edit") }
+                        modifier = Modifier.testTag("board-step-edit")) { Text(mcc.app.programs.Language.text("Edit")) }
                     if (alive) OutlinedButton(onClick = { form = "cancel" }, enabled = state.supports(OurAgendaRequests.STEP_CANCEL) && free,
-                        modifier = Modifier.testTag("board-step-cancel")) { Text("Withdraw", color = if (free) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant) }
+                        modifier = Modifier.testTag("board-step-cancel")) { Text(mcc.app.programs.Language.text("Withdraw"), color = if (free) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant) }
                 }
             }
         }

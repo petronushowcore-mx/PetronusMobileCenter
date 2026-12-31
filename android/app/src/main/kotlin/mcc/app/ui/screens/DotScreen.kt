@@ -61,21 +61,21 @@ private fun DotIntro(onStart: () -> Unit, onClose: () -> Unit) {
         Text(DotText.INTRO, style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth())
         Text(DotText.SUB, style = MaterialTheme.typography.bodySmall, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth())
         HorizontalDivider()
-        Text("Color", style = MaterialTheme.typography.titleSmall)
+        Text(mcc.app.programs.Language.text("Color"), style = MaterialTheme.typography.titleSmall)
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            FilterChip(white, { white = true; s.dotWhiteOnBlack = true }, { Text("White on black") }, Modifier.testTag("dot_white"))
-            FilterChip(!white, { white = false; s.dotWhiteOnBlack = false }, { Text("Black on white") }, Modifier.testTag("dot_black"))
+            FilterChip(white, { white = true; s.dotWhiteOnBlack = true }, { Text(mcc.app.programs.Language.text("White on black")) }, Modifier.testTag("dot_white"))
+            FilterChip(!white, { white = false; s.dotWhiteOnBlack = false }, { Text(mcc.app.programs.Language.text("Black on white")) }, Modifier.testTag("dot_black"))
         }
         Text("Dot size · ${size.toInt()} dp", style = MaterialTheme.typography.titleSmall)
         Slider(size, { size = DotLook.clampSize(it) }, valueRange = DotLook.MIN_DP..DotLook.MAX_DP,
             onValueChangeFinished = { s.dotSizeDp = size })
-        Text("Timer", style = MaterialTheme.typography.titleSmall)
+        Text(mcc.app.programs.Language.text("Timer"), style = MaterialTheme.typography.titleSmall)
         FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             DotTimer.PRESETS_MIN.forEach { m -> FilterChip(min == m, { min = m; s.dotMinutes = m }, { Text(DotTimer.label(m)) }) }
         }
-        Button(onClick = onStart, modifier = Modifier.fillMaxWidth().testTag("dot_start")) { Text("Start") }
+        Button(onClick = onStart, modifier = Modifier.fillMaxWidth().testTag("dot_start")) { Text(mcc.app.programs.Language.text("Start")) }
         // Full-screen mode needs its own exit.
-        OutlinedButton(onClick = onClose, modifier = Modifier.fillMaxWidth().testTag("dot_close")) { Text("Close") }
+        OutlinedButton(onClick = onClose, modifier = Modifier.fillMaxWidth().testTag("dot_close")) { Text(mcc.app.programs.Language.text("Close")) }
     }
 }
 
@@ -123,8 +123,8 @@ private fun DotSession(whiteOnBlack: Boolean, startSize: Float, minutes: Int, on
                     val t = SystemClock.elapsedRealtime()
                     if (paused) timer.start(t) else timer.pause(t); paused = !paused; panel.touch(t)
                 }) { Text(if (paused) "Next" else "Pause") }
-                OutlinedButton(colors = c, onClick = onBack) { Text("Back") }
-                OutlinedButton(colors = c, onClick = { onRecord(act) }, modifier = Modifier.testTag("dot_record")) { Text("Start recording") }
+                OutlinedButton(colors = c, onClick = onBack) { Text(mcc.app.programs.Language.text("Back")) }
+                OutlinedButton(colors = c, onClick = { onRecord(act) }, modifier = Modifier.testTag("dot_record")) { Text(mcc.app.programs.Language.text("Start recording")) }
             }
         }
     }

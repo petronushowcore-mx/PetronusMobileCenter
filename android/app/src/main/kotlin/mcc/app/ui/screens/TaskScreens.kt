@@ -1,6 +1,6 @@
 package mcc.app.ui.screens
 
-import androidx.compose.ui.res.stringResource
+import mcc.app.programs.stringResource
 import mcc.app.R
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.clickable
@@ -134,8 +134,8 @@ fun TasksScreen(nav: NavHostController) {
                     Box(Modifier.weight(1f)) { DeleteNoAskHint() }
                     TextButton(onClick = { openRoute(nav, "trash#tasks") }) { Text(stringResource(R.string.ui_126)) }
                 }
-                if (cards.isEmpty() && !items.loading) Text("No tasks.", style = MaterialTheme.typography.bodyMedium)
-                if (cards.isNotEmpty() && shown.isEmpty()) Text("No matches for this filter.", style = MaterialTheme.typography.bodyMedium)
+                if (cards.isEmpty() && !items.loading) Text(mcc.app.programs.Language.text("No tasks."), style = MaterialTheme.typography.bodyMedium)
+                if (cards.isNotEmpty() && shown.isEmpty()) Text(mcc.app.programs.Language.text("No matches for this filter."), style = MaterialTheme.typography.bodyMedium)
                 mcc.core.exec.Pipeline.blocks(shown).forEach { (block, list0) ->
                     // Agenda cards keep the MCC rank (drag, “Up” / “Down”); records MCC does not know yet follow, fixed
                     val ag0 = list0.filter { it.fromAgenda }
@@ -156,7 +156,7 @@ fun TasksScreen(nav: NavHostController) {
                     if (rest.isNotEmpty()) BlockStrips(rest, dragOn = false, now = now, stuckMinutes = stuckMinutes, expanded = expanded,
                         onMove = { _, _ -> }, onOpen = open, onCard = { mcc.app.ui.screens.push(nav, Screens.card(it.captureId)) }, onHistory = {}, brief = true, onDelete = onDel)
                 }
-                if (cards.any { !it.fromAgenda }) Text("Tasks missing from MCC Agenda keep their order at the end of the group. Tap Refresh when Termux is available.",
+                if (cards.any { !it.fromAgenda }) Text(mcc.app.programs.Language.text("Tasks missing from MCC Agenda keep their order at the end of the group. Tap Refresh when Termux is available."),
                     style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 Text(Wording.TASKS_FOOTER, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
@@ -246,7 +246,7 @@ fun StatusSheet(item: CaptureItem, local: TaskLocalState?, onDismiss: () -> Unit
     ModalBottomSheet(onDismissRequest = onDismiss, sheetState = sheet) {
         Column(Modifier.padding(horizontal = 20.dp).padding(bottom = 24.dp).navigationBarsPadding().verticalScroll(rss()),
             verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            Text("Task status", style = MaterialTheme.typography.titleLarge)
+            Text(mcc.app.programs.Language.text("Task status"), style = MaterialTheme.typography.titleLarge)
             Text("Current · ${from?.ru ?: "unspecified"}. You make the change (authority=user). The event stays on this phone.",
                 style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             StatusRules.SETTABLE.forEach { s ->
@@ -348,11 +348,11 @@ fun TaskDetailScreen(id: String, nav: NavHostController) {
         val events = remember(tick, id) { localTask(app, item)?.events.orEmpty() }
         val zone = LocalZone.current
         SectionCard("History on phone") {
-            if (events.isEmpty()) Text("No events yet. Tap a status or assignee to record one.", style = MaterialTheme.typography.bodySmall)
+            if (events.isEmpty()) Text(mcc.app.programs.Language.text("No events yet. Tap a status or assignee to record one."), style = MaterialTheme.typography.bodySmall)
             events.takeLast(20).asReversed().forEach { e ->
                 Text(RuText.clean(TaskChips.historyLine(e) { mcc.core.time.MccTime.display(it, zone) }), style = MaterialTheme.typography.bodySmall)
             }
-            Text("Events are append-only (writer=user) and stay in local app files.",
+            Text(mcc.app.programs.Language.text("Events are append-only (writer=user) and stay in local app files."),
                 style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.outline)
         }
         Text(Wording.TASKS_FOOTER, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)

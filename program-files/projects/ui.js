@@ -5,11 +5,24 @@ const byId = name => document.getElementById(name);
 const elements = new Map();
 let model, selected, running, download, worker;
 
+function text(key) {
+  const ui = model?.uiText;
+  return ui && Object.hasOwn(ui, key) && typeof ui[key] === "string" && ui[key].trim() ? ui[key] : key;
+}
+function showLanguage() {
+  document.documentElement.lang = model.uiLanguage || "en";
+  for (const selector of ["#menu .caption", "#back", "#run", "#outputPanel h2", "#save"]) {
+    const node = document.querySelector(selector);
+    node.textContent = text(node.textContent);
+  }
+  byId("menu").hidden = false;
+}
+
 function message(text, isError = false) {
   byId("status").textContent = text;
   byId("status").classList.toggle("error", isError);
 }
-window.exportStatus = text => message(text);
+window.exportStatus = value => message(text(value));
 const keyLabels = {title:"Name", id:"ID", status:"Status", due_at:"Due", name:"Name", amount:"Amount",
   category:"Category", count:"Count", records:"Records", output:"File", date:"Date", type:"Type", description:"Description"};
 function resultView(value, depth = 0) {
@@ -20,7 +33,7 @@ function resultView(value, depth = 0) {
   }
   const box = document.createElement("div");
   const entries = Object.entries(value);
-  if (!entries.length) { box.textContent = Array.isArray(value) ? "Empty list" : "No records"; return box; }
+  if (!entries.length) { box.textContent = Array.isArray(value) ? text("Empty list") : text("No records"); return box; }
   for (const [k,v] of entries.slice(0,100)) {
     const row = document.createElement("div");
     row.className = "record";
@@ -28,7 +41,7 @@ function resultView(value, depth = 0) {
     if (nested) {
       const details = document.createElement("details");
       const summary = document.createElement("summary");
-      summary.textContent = Array.isArray(value) ? (v.title || v.name || "Record " + (Number(k)+1)) : (keyLabels[k] || k);
+      summary.textContent = Array.isArray(value) ? (v.title || v.name || text("Record {n}").replace("{n}", String(Number(k)+1))) : (Object.hasOwn(keyLabels,k) ? text(keyLabels[k]) : k);
       details.append(summary);
       details.open = depth === 0 && entries.length === 1;
       const expand = () => { if (details.open && details.children.length === 1) details.append(resultView(v, depth+1)); };
@@ -37,17 +50,32 @@ function resultView(value, depth = 0) {
     } else {
       const label = document.createElement("div");
       label.className = "key";
-      label.textContent = Array.isArray(value) ? "#" + (Number(k)+1) : (keyLabels[k] || k);
+      label.textContent = Array.isArray(value) ? "#" + (Number(k)+1) : (Object.hasOwn(keyLabels,k) ? text(keyLabels[k]) : k);
       row.append(label,resultView(v,depth+1));
     }
     box.append(row);
   }
   if (entries.length > 100) {
     const rest = document.createElement("p");
-    rest.textContent = "Showing 100 of " + entries.length;
+    rest.textContent = text("Showing 100 of {n}").replace("{n}", String(entries.length));
     box.append(rest);
   }
   return box;
+}
+
+function bankReceipt(project, action, result) {
+  if (project !== "money" || action?.argv?.[0] !== "import" || !result) return null;
+  const {imported, duplicates, total, review_count: review = 0, review_lines: lines = []} = result;
+  if (![imported, duplicates, total, review].every(n => Number.isSafeInteger(n) && n >= 0)
+      || imported + duplicates !== total || review > duplicates || !Array.isArray(lines)
+      || lines.length !== Math.min(review, 10)
+      || !lines.every((n, i) => Number.isSafeInteger(n) && n > (i ? lines[i - 1] : 1))) return null;
+  const hint = key => action.fields?.find(f => f.id === key)?.hint;
+  const totals = hint("csv"), issue = hint("config");
+  if (!totals || (review && !issue)) return null;
+  const notes = [totals.replace("{added}", String(imported)).replace("{matched}", String(duplicates - review))];
+  if (review) notes.push(issue.replace("{pending}", String(review)).replace("{lines}", lines.join(", ")));
+  return notes;
 }
 
 function renderAction(index) {
@@ -60,7 +88,7 @@ function renderAction(index) {
   const group = byId("fields"); group.replaceChildren();
   for (const field of action.fields) {
     const label = document.createElement("label");
-    label.append(document.createTextNode(field.label + (field.optional ? " (optional)" : "")));
+    label.append(document.createTextNode(field.label + (field.optional ? text(" (optional)") : "")));
     const input = document.createElement(field.type === "select" ? "select" : field.type === "textarea" ? "textarea" : "input");
     if (field.type === "select") {
       for (const option of field.options) {
@@ -92,24 +120,34 @@ byId("operation").onsubmit = event => {
   for (const [name,input] of elements) fields[name] = input.type === "file" ? input.files[0] : input.value;
   byId("run").disabled = byId("back").disabled = true;
   byId("outputPanel").hidden = true;
-  download = null; running = true; message("Running on this device…");
+  download = null; running = true; message(text("Running on this device…"));
   function finish() { running = false; byId("run").disabled = byId("back").disabled = false; worker?.terminate(); worker = null; }
   try {
     worker = new Worker("worker.js");
     worker.onmessage = ({data}) => {
       finish();
-      if (!data.ok) { message(data.error, true); return; }
-      message(data.diagnostic || "Done");
+      if (!data.ok) { message(text(data.error), true); return; }
+      message(data.diagnostic || text("Done"));
       const box = byId("output"); box.replaceChildren();
       if (data.output.trim()) {
-        try { box.append(resultView(JSON.parse(data.output))); }
+        try {
+          const value = JSON.parse(data.output);
+          const notes = bankReceipt(id, model.actions[selected], value);
+          if (notes) {
+            for (const note of notes) {
+              const line = document.createElement("p");
+              line.textContent = note;
+              box.append(line);
+            }
+          } else box.append(resultView(value));
+        }
         catch { const pre = document.createElement("pre"); pre.textContent = data.output; box.append(pre); }
       }
       download = data.download;
       byId("save").hidden = !download;
       byId("outputPanel").hidden = !box.childNodes.length && !download;
     };
-    worker.onerror = event => {finish(); message(event.message || "Could not start the local module",true);};
+    worker.onerror = event => {finish(); message(event.message || text("Could not start the local module"),true);};
     worker.postMessage({id, index: selected, fields});
   } catch (e) { finish(); message(e.message, true); }
 };
@@ -133,6 +171,7 @@ byId("save").onclick = () => {
   if (!Object.hasOwn(catalog, id)) throw Error("Project unavailable in this build");
   model = catalog[id];
   document.title = model.title;
+  showLanguage();
   model.actions.forEach((action, index) => {
     const button = document.createElement("button");
     button.type = "button"; button.className = "action"; button.textContent = action.title;

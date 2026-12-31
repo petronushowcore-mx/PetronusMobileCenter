@@ -1,7 +1,7 @@
 package mcc.app.ui.screens
 
 import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.ui.res.stringResource
+import mcc.app.programs.stringResource
 import mcc.app.R
 import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -80,7 +80,7 @@ import java.util.Date
 import java.util.Locale
 
 /**
- * Two panels share mcc.fm.FileOps, based on FileExplorer (MIT). PetronusOperationalCentre changes use PolyForm Noncommercial 1.0.0.
+ * Two panels share mcc.fm.FileOps, based on FileExplorer (MIT). Petronus Mobile Center changes use PolyForm Noncommercial 1.0.0.
  * Delete sends files to Trash for the configured retention period. The active panel is the source for copy and move,
  * and the other panel is the destination. Wide screens place the panels side by side.
  */
@@ -228,7 +228,7 @@ fun FilesScreen() {
         }
         if (!allFiles) Surface(Modifier.fillMaxWidth().padding(horizontal = 8.dp), tonalElevation = 2.dp, shape = MaterialTheme.shapes.medium) {
             Column(Modifier.padding(10.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                Text("All files access required", style = MaterialTheme.typography.titleSmall)
+                Text(mcc.app.programs.Language.text("All files access required"), style = MaterialTheme.typography.titleSmall)
                 Text("Without it, $appName sees only some files on the phone. Enable access in system settings for $appName " +
                     "or use the system picker (SAF) to open one folder.", style = MaterialTheme.typography.bodySmall)
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -383,9 +383,9 @@ private fun PanelView(p: Panel, active: Boolean, showHidden: Boolean, tick: Int,
             HorizontalDivider()
             when {
                 listing == null && p.loc is Loc.Local && !File((p.loc as Loc.Local).path).canRead() ->
-                    Text("Cannot access this folder. Enable All files access or open it through SAF.", Modifier.padding(8.dp), style = MaterialTheme.typography.bodySmall)
-                listing == null -> Text("Reading…", Modifier.padding(8.dp), style = MaterialTheme.typography.bodySmall)
-                listing!!.isEmpty() -> Text("Empty", Modifier.padding(8.dp), style = MaterialTheme.typography.bodySmall)
+                    Text(mcc.app.programs.Language.text("Cannot access this folder. Enable All files access or open it through SAF."), Modifier.padding(8.dp), style = MaterialTheme.typography.bodySmall)
+                listing == null -> Text(mcc.app.programs.Language.text("Reading…"), Modifier.padding(8.dp), style = MaterialTheme.typography.bodySmall)
+                listing!!.isEmpty() -> Text(mcc.app.programs.Language.text("Empty"), Modifier.padding(8.dp), style = MaterialTheme.typography.bodySmall)
                 else -> LazyColumn(Modifier.fillMaxSize()) {
                     items(listing!!, key = { it.key }) { e ->
                         val checked = e.key in p.sel

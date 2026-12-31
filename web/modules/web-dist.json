@@ -19,12 +19,12 @@
         "sha256": "26998c349540e342ed8f8686e969ebbd9f759103cc55cb20a54063517b8a89ea"
       },
       "package-lock.json": {
-        "bytes": 374375,
-        "sha256": "c704968f43666bd378fe17ef049fc24d6c48c14a9b50be99aaa8d762739ef617"
+        "bytes": 372908,
+        "sha256": "c75b37b4ca9a4369e8547319f459f88ab6a360c419f05287796f61428cb9531e"
       },
       "package.json": {
-        "bytes": 2903,
-        "sha256": "c37e124174d7619da55edd1fc9f3c10c541b29a553e4e9cd5f6f20d719bff639"
+        "bytes": 2868,
+        "sha256": "9f300e49ce9e591858d8326c80c524e4f5999742d767a0c4c0f90ac17d00bd7f"
       },
       "postcss.config.js": {
         "bytes": 80,

@@ -178,12 +178,12 @@ internal fun AgendaLaneFull(id: String, cards: List<AgendaCard>, onOpen: (Agenda
     val idle = remember { BoardDrag() }
     Column(modifier.testTag("board-lane-full-$id"), verticalArrangement = Arrangement.spacedBy(4.dp)) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-            TextButton(onClick = onBack, modifier = Modifier.testTag("board-lane-back")) { Text("← Back") }
+            TextButton(onClick = onBack, modifier = Modifier.testTag("board-lane-back")) { Text(mcc.app.programs.Language.text("← Back")) }
             LaneHeader(id, cards.size, Modifier.weight(1f))
         }
         Surface(Modifier.fillMaxWidth().weight(1f), color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f),
             shape = RoundedCornerShape(10.dp), border = BorderStroke(1.dp, laneAccent(id).copy(alpha = 0.42f))) {
-            if (cards.isEmpty()) Text("Nothing here.", Modifier.padding(12.dp), style = MaterialTheme.typography.bodySmall)
+            if (cards.isEmpty()) Text(mcc.app.programs.Language.text("Nothing here."), Modifier.padding(12.dp), style = MaterialTheme.typography.bodySmall)
             else LazyColumn(Modifier.fillMaxSize().padding(horizontal = 6.dp, vertical = 4.dp), verticalArrangement = Arrangement.spacedBy(3.dp)) {
                 grouped.forEach { (group, rows) ->
                     // Ungrouped lists have no collapsible heading.
@@ -232,8 +232,8 @@ private fun BoardRow(card: AgendaCard, drag: BoardDrag, onOpen: (AgendaCard) -> 
                 if (!card.item.withheld) ManagementPreview(card.item)
                 card.pending?.let { Text(it, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary) }
                 if (card.item.clarify && !card.item.withheld) Row {
-                    TextButton(onClick = { onClassify(card.item, "user") }, enabled = card.canClassify) { Text("Manual") }
-                    TextButton(onClick = { onClassify(card.item, "auto") }, enabled = card.canClassify) { Text("Automatic") }
+                    TextButton(onClick = { onClassify(card.item, "user") }, enabled = card.canClassify) { Text(mcc.app.programs.Language.text("Manual")) }
+                    TextButton(onClick = { onClassify(card.item, "auto") }, enabled = card.canClassify) { Text(mcc.app.programs.Language.text("Automatic")) }
                 }
                 // the board says of this task that it waits for the user's own choice
                 if (card.item.waitsForMe == true && !card.item.withheld) BoardPill("Waiting for your choice",

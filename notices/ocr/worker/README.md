@@ -1,6 +1,6 @@
 # OCR worker for Digital Plate Core
 
-The Android [OCR worker](../../../android/app/src/main/assets/plate-projects/ocr/worker.min.js) matches `dist/worker.min.js` in the [Tesseract.js 7.0.0 distribution](https://registry.npmjs.org/tesseract.js/-/tesseract.js-7.0.0.tgz). The [accompanying banner](../ocr/worker.min.js.LICENSE.txt) credits four libraries. This directory also covers the other components identified by the worker's source map.
+The Android [OCR worker](../../../program-files/plate-projects/ocr/worker.min.js) matches `dist/worker.min.js` in the [Tesseract.js 7.0.0 distribution](https://registry.npmjs.org/tesseract.js/-/tesseract.js-7.0.0.tgz). The [accompanying banner](../ocr/worker.min.js.LICENSE.txt) credits four libraries. This directory also covers the other components identified by the worker's source map.
 
 | Component | Version | Licence |
 |---|---|---|

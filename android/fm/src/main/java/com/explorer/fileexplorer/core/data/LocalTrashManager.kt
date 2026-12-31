@@ -2,7 +2,7 @@
  * Ported from FileExplorer by SysAdminDoc, https://github.com/SysAdminDoc/FileExplorer (commit 6492cdc).
  * MIT License. Copyright (c) 2025 SysAdminDoc. Full license text: fm/LICENSE-FileExplorer-MIT.txt
  * (also shown in the app: About / Licences).
- * Any changes by PetronusOperationalCentre are licensed under PolyForm Noncommercial 1.0.0.
+ * Any changes by Petronus Mobile Center are licensed under PolyForm Noncommercial 1.0.0.
  * Changes for MCC: trash folder renamed to .MCC-Trash, kept for the user period (default DEFAULT_TTL_DAYS from trash_period.json); permanentlyDelete and emptyTrash removed;
  * purgeExpired returned in 0.8.4 (each trash category uses its own retention period); Hilt annotations removed.
  * 0.8.1: info record written before the payload moves; trashed/original paths from the info

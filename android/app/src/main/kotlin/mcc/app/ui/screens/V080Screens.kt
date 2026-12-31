@@ -1,7 +1,7 @@
 @file:OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
 package mcc.app.ui.screens
 
-import androidx.compose.ui.res.stringResource
+import mcc.app.programs.stringResource
 import mcc.app.R
 import android.app.ActivityManager
 import android.content.Context
@@ -123,7 +123,7 @@ fun HelpDialog(nav: NavHostController? = null) {
     // Open the wiki section named in the help card.
     val sec = e?.let { app.exec.localWiki?.byTitle(it.wiki) }
     val openBtn: (@Composable () -> Unit)? = if (nav != null && sec != null) {
-        { TextButton(onClick = { app.v080.closeHelp(); openWiki(nav, app, sec.id) }, modifier = Modifier.testTag("help.open")) { Text("Open") } }
+        { TextButton(onClick = { app.v080.closeHelp(); openWiki(nav, app, sec.id) }, modifier = Modifier.testTag("help.open")) { Text(mcc.app.programs.Language.text("Open")) } }
     } else null
     AlertDialog(
         onDismissRequest = { app.v080.closeHelp() },
@@ -195,8 +195,12 @@ private fun hubTab(hub: String): androidx.compose.runtime.MutableState<String> {
 private fun Tabs(tabs: List<Pair<String, String>>, selected: String, onPick: (String) -> Unit) {
     val app = LocalApp.current
     FlowRow(Modifier.padding(horizontal = 12.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-        tabs.forEach { (k, t) -> ToneFilterChip(selected == k, {
-            if (selected == k) app.exec.messages.tryEmit("Tab “$t” is already open") else onPick(k) }, t) }
+        tabs.forEach { (k, title) ->
+            val t = mcc.app.programs.Language.text(title)
+            ToneFilterChip(selected == k, {
+                if (selected == k) app.exec.messages.tryEmit("Tab “$t” is already open") else onPick(k)
+            }, t)
+        }
     }
 }
 
@@ -356,7 +360,7 @@ fun RememberAutostartRow() {
         app.exec.messages.tryEmit(if (v) "Auto-start saved. The service keeps everything running and restarts after reboot" else "Auto-start off. Service stopped")
     }, verticalAlignment = Alignment.CenterVertically) {
         Checkbox(on, onCheckedChange = null)
-        Text("Remember auto-start", style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f))
+        Text(mcc.app.programs.Language.text("Remember auto-start"), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f))
         HelpDot("voice.autostart")
     }
 }
@@ -521,7 +525,7 @@ private fun ModesPanel() {
                         app.v080.call("trashdays", "MCC trash retention · ${mcc.core.v080.TrashPeriod.label(n)}…",
                             { Exec3111("trash-days", n.toString(), byUser = true) }) { o -> "MCC trash · " + (o["trash_days"].o()?.s("days") ?: n.toString()) + " days" }
                     }
-                }) { Text("Save") }
+                }) { Text(mcc.app.programs.Language.text("Save")) }
                 OutlinedButton(onClick = {
                     val refuse = mcc.core.v080.TrashPeriod.storageCoversKinds(mcc.core.v080.TrashPeriod.DEFAULT, trashOwn(app))
                     if (refuse != null) app.exec.messages.tryEmit(refuse)
@@ -535,7 +539,7 @@ private fun ModesPanel() {
                 }) {
                     // “Default” on the button, the period in small letters under it
                     Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                        Text("Default")
+                        Text(mcc.app.programs.Language.text("Default"))
                         Text(mcc.core.v080.TrashPeriod.label(mcc.core.v080.TrashPeriod.DEFAULT), style = MaterialTheme.typography.labelSmall)
                     }
                 }
@@ -595,12 +599,12 @@ private fun ModesPanel() {
                             if (k in mcc.core.v080.TrashKinds.MCC) app.v080.call("trashkind", ru + ": " + mcc.core.v080.TrashPeriod.label(n) + "...",
                                 { if (k == "mcc") Exec3111("trash-days", n.toString(), byUser = true) else Exec3111("trash-kinds", n.toString(), mapOf("kind" to k), byUser = true) }) { ru + ": " + n + " days" }
                         }
-                    }) { Text("Save retention") }
+                    }) { Text(mcc.app.programs.Language.text("Save retention")) }
                     OutlinedButton(onClick = {
                         if (k in mcc.core.v080.TrashKinds.MCC) app.v080.call("trashkind", ru + " · cleaning…",
                             { Exec3111("trash-clean", null, mapOf("kind" to k), byUser = true) }) { o -> ru + ": " + mcc.core.v080.TrashKinds.cleanedRu(o) }
                         else app.v080.purgeAppTrash(k, app.ideas)
-                    }) { Text("Clear expired items") }
+                    }) { Text(mcc.app.programs.Language.text("Clear expired items")) }
                 }
             }
             ActionStatusLine("trashkind")
@@ -619,7 +623,7 @@ private fun ModesPanel() {
                     "“${LedgerReceipt.Verification.FAILED.ru}”.")
                 OutlinedButton(onClick = { app.settings.ledgerFpr = ""; saved = ""
                     app.exec.messages.tryEmit("Ledger fingerprint removed. Receipts show “signature unverified” again.") },
-                    modifier = Modifier.testTag("ledger_fpr_remove")) { Text("Remove fingerprint") }
+                    modifier = Modifier.testTag("ledger_fpr_remove")) { Text(mcc.app.programs.Language.text("Remove fingerprint")) }
             }
         }
     }
@@ -643,7 +647,7 @@ private fun ErrorsPanel() {
         // Collect sanitized logs for the last hour. Require logs_upload for transmission.
         SectionCard("Logs") {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                OutlinedButton(onClick = { app.v080.sendLogs() }) { Text("Send logs") }
+                OutlinedButton(onClick = { app.v080.sendLogs() }) { Text(mcc.app.programs.Language.text("Send logs")) }
                 HelpDot("settings.logs")
             }
             // Configure GitHub and its upload switch under Connectors.
@@ -969,13 +973,13 @@ fun ConnectorsScreen() = Column(Modifier.fillMaxSize()) {
                 GitHubLogsSetup(app)
             }
         }
-        OutlinedButton(onClick = { adding = true }, modifier = Modifier.testTag("connectors_add")) { Text("Add connector") }
+        OutlinedButton(onClick = { adding = true }, modifier = Modifier.testTag("connectors_add")) { Text(mcc.app.programs.Language.text("Add connector")) }
     }
     if (adding) AlertDialog(onDismissRequest = { adding = false },
         title = { HelpTitle("Add connector", "connectors") },
         text = { Column { T("Connectors supported by this MCC version", muted = false)
             CONNECTORS.forEach { (id, name) -> TextButton(onClick = { tab = id; adding = false }) { Text(name) } } } },
-        confirmButton = { TextButton(onClick = { adding = false }) { Text("Close") } })
+        confirmButton = { TextButton(onClick = { adding = false }) { Text(mcc.app.programs.Language.text("Close")) } })
 }
 
 /** Keep the repository and protected token on the phone. Never echo the token. */
@@ -996,18 +1000,18 @@ fun GitHubLogsSetup(app: mcc.app.MccApp) {
         OutlinedButton(onClick = {
             gh.repo = repo; if (tok.isNotBlank()) { gh.saveToken(tok); tok = ""; saved = true }
             app.v080.emit(if (mcc.core.logs.GitHubLogs.ownerRepo(repo) == null && repo.isNotBlank()) "Enter owner/repo" else "GitHub log settings saved on phone")
-        }) { Text("Connect your GitHub") }
+        }) { Text(mcc.app.programs.Language.text("Connect your GitHub")) }
         HelpDot("settings.github")
     }
     Row(verticalAlignment = Alignment.CenterVertically) {
         Switch(checked = on, onCheckedChange = { if (it) ask = true else { on = false; gh.uploadOn = false } })
-        Text("Send logs to my GitHub")
+        Text(mcc.app.programs.Language.text("Send logs to my GitHub"))
     }
     if (ask) AlertDialog(onDismissRequest = { ask = false },
         title = { HelpTitle("Send logs to cloud", "settings.github") },
         text = { Text("You take responsibility for cloud uploads. The archive goes to branch ${mcc.core.logs.GitHubLogs.BRANCH} in your GitHub repository. Secrets are removed, but transcripts and error text remain. MCC cannot check who has access or retract uploads. MCC in Termux does not send these logs.") },
-        confirmButton = { TextButton(onClick = { on = true; gh.uploadOn = true; ask = false }) { Text("Enable") } },
-        dismissButton = { TextButton(onClick = { ask = false }) { Text("Cancel") } })
+        confirmButton = { TextButton(onClick = { on = true; gh.uploadOn = true; ask = false }) { Text(mcc.app.programs.Language.text("Enable")) } },
+        dismissButton = { TextButton(onClick = { ask = false }) { Text(mcc.app.programs.Language.text("Cancel")) } })
 }
 
 

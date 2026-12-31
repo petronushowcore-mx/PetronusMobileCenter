@@ -177,7 +177,7 @@ internal fun QuadrantButtons(current: String?, move: (String) -> Unit) {
             }
         }
     }
-    if (current != null) TextButton(onClick = { move("none") }) { Text("Move to Unsorted") }
+    if (current != null) TextButton(onClick = { move("none") }) { Text(mcc.app.programs.Language.text("Move to Unsorted")) }
 }
 
 /**
@@ -198,17 +198,17 @@ internal fun BoardDecisions(decisions: OurAgendaDecisions?, requests: List<OurAg
         Row(Modifier.fillMaxWidth().testTag("board-decisions").background(boardFill(), rowShape)
             .border(1.dp, MaterialTheme.colorScheme.outlineVariant, rowShape).padding(start = 12.dp, end = 4.dp),
             verticalAlignment = Alignment.CenterVertically) {
-            Text("No decisions pending", Modifier.weight(1f), style = MaterialTheme.typography.labelLarge,
+            Text(mcc.app.programs.Language.text("No decisions pending"), Modifier.weight(1f), style = MaterialTheme.typography.labelLarge,
                 color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
-            TextButton(onClick = openAll, modifier = Modifier.testTag("board-decisions-all")) { Text("All") }
+            TextButton(onClick = openAll, modifier = Modifier.testTag("board-decisions-all")) { Text(mcc.app.programs.Language.text("All")) }
         }
         return
     }
     val groups = DecisionGroups(items, requests, now)
     BoardPanel(Modifier.testTag("board-decisions"), urgent = groups.waiting.isNotEmpty()) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Text("Chat questions", Modifier.weight(1f), style = MaterialTheme.typography.titleMedium)
-            TextButton(onClick = openAll, modifier = Modifier.testTag("board-decisions-all")) { Text("All") }
+            Text(mcc.app.programs.Language.text("Chat questions"), Modifier.weight(1f), style = MaterialTheme.typography.titleMedium)
+            TextButton(onClick = openAll, modifier = Modifier.testTag("board-decisions-all")) { Text(mcc.app.programs.Language.text("All")) }
         }
         DecisionOverview(groups, nowMs, now, answer, cancel, tasks = tasks, openTask = openTask,
             focusQid = focusQid, focusHandled = focusHandled)
@@ -237,7 +237,7 @@ internal fun BoardActions(filterCount: Int, filtersOpen: Boolean, unsorted: Int,
             Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
                 Button(onClick = onCreate, modifier = tall.testTag("board-create"), contentPadding = pad) {
                     if (icons) { Icon(Icons.Filled.Add, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp)) }
-                    Text("Task", style = words, maxLines = 2, overflow = TextOverflow.Ellipsis, textAlign = TextAlign.Center)
+                    Text(mcc.app.programs.Language.text("Task"), style = words, maxLines = 2, overflow = TextOverflow.Ellipsis, textAlign = TextAlign.Center)
                 }
                 HelpDot("our_agenda.create")
             }
@@ -276,7 +276,7 @@ internal fun BoardViewPanel(draft: BoardLook, items: List<OurAgendaItem>, now: I
         OutlinedTextField(filter.search, { text -> onChange { it.copy(filter = it.filter.copy(search = text)) } }, singleLine = true,
             label = { FieldLabel("Find a task") }, leadingIcon = { Icon(Icons.Filled.Search, null) },
             shape = RoundedCornerShape(22.dp), modifier = Modifier.fillMaxWidth().testTag("board-view-search"))
-        Text("Group cards in quadrants", style = MaterialTheme.typography.labelMedium,
+        Text(mcc.app.programs.Language.text("Group cards in quadrants"), style = MaterialTheme.typography.labelMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant)
         BoardSegments(BoardGrouping.entries.map { it.code to it.label }, draft.grouping.code, "board-view-group") { code ->
             onChange { it.copy(grouping = BoardGrouping.parse(code)) }
@@ -296,7 +296,7 @@ internal fun BoardViewPanel(draft: BoardLook, items: List<OurAgendaItem>, now: I
         }
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End),
             verticalAlignment = Alignment.CenterVertically) {
-            TextButton(onClick = onReset, enabled = filter.activeCount > 0, modifier = Modifier.testTag("board-view-reset")) { Text("Reset") }
+            TextButton(onClick = onReset, enabled = filter.activeCount > 0, modifier = Modifier.testTag("board-view-reset")) { Text(mcc.app.programs.Language.text("Reset")) }
             Button(onClick = onShow, modifier = Modifier.testTag("board-view-show")) { Text("Show · $shown") }
         }
     }

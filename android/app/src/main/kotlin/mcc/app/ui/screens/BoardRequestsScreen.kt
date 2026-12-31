@@ -240,7 +240,7 @@ internal fun BoardRequestsContent(state: OurAgendaState, refresh: () -> Unit, mo
                         decide = { send -> if (row != null) { send(row); dismiss(r.eventId) }; changing = null }, move = move, classify = classify)
                     // only a request that has not left the phone is taken back
                     else if (r.withdrawable) Row {
-                        TextButton(onClick = { cancel(r.eventId) }, modifier = Modifier.testTag("board-request-withdraw")) { Text("Withdraw") }
+                        TextButton(onClick = { cancel(r.eventId) }, modifier = Modifier.testTag("board-request-withdraw")) { Text(mcc.app.programs.Language.text("Withdraw")) }
                     }
                 }
             }
@@ -273,13 +273,13 @@ private fun NoticeActions(r: OurAgendaRequest, row: OurAgendaItem?, acts: List<N
     }
     if (changing && row != null) BoardPanel(Modifier.testTag("board-notice-choice-" + r.eventId), inner = true) {
         if (r.action == "classify") {
-            Text("Task owner", style = MaterialTheme.typography.labelLarge)
+            Text(mcc.app.programs.Language.text("Task owner"), style = MaterialTheme.typography.labelLarge)
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                OutlinedButton(onClick = { decide { classify(it, "user") } }, modifier = Modifier.testTag("board-notice-kind-user-" + r.eventId)) { Text("Manual") }
-                OutlinedButton(onClick = { decide { classify(it, "auto") } }, modifier = Modifier.testTag("board-notice-kind-auto-" + r.eventId)) { Text("Automatic") }
+                OutlinedButton(onClick = { decide { classify(it, "user") } }, modifier = Modifier.testTag("board-notice-kind-user-" + r.eventId)) { Text(mcc.app.programs.Language.text("Manual")) }
+                OutlinedButton(onClick = { decide { classify(it, "auto") } }, modifier = Modifier.testTag("board-notice-kind-auto-" + r.eventId)) { Text(mcc.app.programs.Language.text("Automatic")) }
             }
         } else {
-            Text("Move to", style = MaterialTheme.typography.labelLarge)
+            Text(mcc.app.programs.Language.text("Move to"), style = MaterialTheme.typography.labelLarge)
             QuadrantButtons(row.quadrant) { to -> decide { move(it, to) } }
         }
     }

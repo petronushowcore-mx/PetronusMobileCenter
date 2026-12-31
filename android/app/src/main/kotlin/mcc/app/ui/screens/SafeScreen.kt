@@ -71,7 +71,7 @@ fun SafeScreen(nav: NavHostController) {
         OpenSafeScreen(nav, showSelectedProfile = selected != null, paired = paired, pairingControls = {
             notice?.let { Text(it) }
             if (selected != null) {
-                Text("Pairing file selected")
+                Text(mcc.app.programs.Language.text("Pairing file selected"))
                 TextButton(enabled = !saving, onClick = {
                     saving = true
                     scope.launch {
@@ -89,8 +89,8 @@ fun SafeScreen(nav: NavHostController) {
                             notice = if (installed) "Profile connected" else "Profile disconnected"
                         }
                     }
-                }) { Text("Connect profile") }
-                TextButton(enabled = !saving, onClick = { selection = null }) { Text("Cancel") }
+                }) { Text(mcc.app.programs.Language.text("Connect profile")) }
+                TextButton(enabled = !saving, onClick = { selection = null }) { Text(mcc.app.programs.Language.text("Cancel")) }
             } else if (!paired && pairing.firstProfileAvailable()) {
                 TextButton(onClick = {
                     val owner = pairing.pairingOwner(epoch)
@@ -99,7 +99,7 @@ fun SafeScreen(nav: NavHostController) {
                         notice = null
                         picker.launch(arrayOf("application/json", "text/plain", "application/octet-stream"))
                     }
-                }) { Text("Choose pairing file") }
+                }) { Text(mcc.app.programs.Language.text("Choose pairing file")) }
             }
         })
     }
@@ -138,7 +138,7 @@ private fun OpenSafeScreen(
     }
     Column(Modifier.fillMaxSize().padding(16.dp).testTag("safe_screen"), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         HelpTitle("Vault", "safe")
-        Text("Vault open. Browse vault categories here. Leaving locks the vault.",
+        Text(mcc.app.programs.Language.text("Vault open. Browse vault categories here. Leaving locks the vault."),
             style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         SAFE_DIRECTIONS.forEach { d ->
             Surface(

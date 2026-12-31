@@ -1,6 +1,6 @@
 package mcc.app.ui.screens
 
-import androidx.compose.ui.res.stringResource
+import mcc.app.programs.stringResource
 import mcc.app.R
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -63,9 +63,9 @@ fun AboutScreen() {
         Text(stringResource(R.string.app_formal_name), style = MaterialTheme.typography.bodySmall)
         SectionCard("Licenses") {
             Text(Licenses.FILEEXPLORER_LINE, style = MaterialTheme.typography.bodyMedium)
-            Text("PetronusOperationalCentre changes are licensed under PolyForm Noncommercial 1.0.0. " +
+            Text("Petronus Mobile Center changes are licensed under PolyForm Noncommercial 1.0.0. " +
                 "FileExplorer provides file operations (copy, move and undo history), Trash, batch renaming, file type models and icons. " +
-                "PetronusOperationalCentre uses .MCC-Trash with adjustable retention (default ${mcc.core.v080.TrashPeriod.label(mcc.core.v080.TrashPeriod.DEFAULT)}). Remove expired items from Settings → Trash cleanup → Clear expired items. This version does not require Hilt. The Files screen and Termux integration via SAF are specific to PetronusOperationalCentre.",
+                "Petronus Mobile Center uses .MCC-Trash with adjustable retention (default ${mcc.core.v080.TrashPeriod.label(mcc.core.v080.TrashPeriod.DEFAULT)}). Remove expired items from Settings → Trash cleanup → Clear expired items. This version does not require Hilt. The Files screen and Termux integration via SAF are specific to Petronus Mobile Center.",
                 style = MaterialTheme.typography.bodySmall)
             OutlinedButton(onClick = {
                 val ok = runCatching { ctx.startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(Licenses.FILEEXPLORER_URL))

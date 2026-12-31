@@ -1,4 +1,4 @@
-# Plate and Plate Core for PetronusOperationalCentre
+# Plate and Plate Core for Petronus Mobile Center
 
 The [Plate](plate/) and [Plate Core](core/) pages use React and Vite. Both builds share dependencies. Follow these instructions to reproduce Android’s `assets/plate-projects/` directory. The [manifest](web-inputs.json) records SHA-256 digests for source files, fonts, both `dist` directories and the merged assets. See the [third-party components](THIRD_PARTY.md) for OCR libraries, fonts and ONNX Runtime.
 

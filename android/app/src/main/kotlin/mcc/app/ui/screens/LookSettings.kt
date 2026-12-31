@@ -114,14 +114,14 @@ fun LookPanel(themes: List<ThemeSpec>, themeId: String, mode: ThemeMode, live: B
     val dim = MaterialTheme.colorScheme.onSurfaceVariant
     SectionCard(modifier = Modifier.testTag("look_card")) {
         HelpTitle("Appearance", "settings.look")
-        Text("Light or dark", style = MaterialTheme.typography.labelMedium, color = dim)
+        Text(mcc.app.programs.Language.text("Light or dark"), style = MaterialTheme.typography.labelMedium, color = dim)
         ModeSegments(mode, onMode)
-        Text("Theme", style = MaterialTheme.typography.labelMedium, color = dim)
+        Text(mcc.app.programs.Language.text("Theme"), style = MaterialTheme.typography.labelMedium, color = dim)
         themes.forEach { t -> ThemeRow(t, t.id == themeId, own(t.id), { onTheme(t) }, { onDelete(t) }) }
         OutlinedButton(onClick = onNew, modifier = Modifier.testTag("look_new")) {
-            Icon(Icons.Filled.Add, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp)); Text("Custom theme")
+            Icon(Icons.Filled.Add, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp)); Text(mcc.app.programs.Language.text("Custom theme"))
         }
-        Text("Ask an agent to create a theme file, then open it here.",
+        Text(mcc.app.programs.Language.text("Ask an agent to create a theme file, then open it here."),
             style = MaterialTheme.typography.bodySmall, color = dim)
         note?.let { n ->
             Text(n.text, Modifier.testTag("look_note"), style = MaterialTheme.typography.bodySmall,
@@ -171,7 +171,7 @@ private fun ThemeRow(t: ThemeSpec, selected: Boolean, own: Boolean, onPick: () -
                     if (t.description.isNotEmpty()) Text(t.description, style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 2, overflow = TextOverflow.Ellipsis)
                 }
-                if (selected) Text("Selected", Modifier.padding(start = 8.dp), style = MaterialTheme.typography.labelMedium, color = Tokens.Sage)
+                if (selected) Text(mcc.app.programs.Language.text("Selected"), Modifier.padding(start = 8.dp), style = MaterialTheme.typography.labelMedium, color = Tokens.Sage)
             }
             if (own) IconButton(onClick = onDelete, modifier = Modifier.testTag("look_delete_" + t.id)) {
                 Icon(Icons.Filled.DeleteOutline, "Delete theme “${t.name}”")
@@ -198,7 +198,7 @@ fun AgendaFreshPanel(minutes: Int, onChange: (Int) -> Unit) {
     SectionCard(modifier = Modifier.testTag("agenda_fresh_card")) {
         HelpTitle("Agenda", "settings.agenda_fresh")
         Stepper("Request age threshold, min", minutes, Settings.REQUEST_FRESH_MIN..Settings.REQUEST_FRESH_MAX, "agenda_fresh", onChange)
-        Text("For older requests, Agenda checks the task seal before applying changes.",
+        Text(mcc.app.programs.Language.text("For older requests, Agenda checks the task seal before applying changes."),
             style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }

@@ -25,7 +25,7 @@ class QuestionReceiver : BroadcastReceiver() {
         // Show the question again if less than a minute remains or all reminders have been used.
         // with the reason, nothing else changes (the question ends at its door or by its alarm, not here)
         if (intent.action == ACTION_PICKER && (!QuestionRules.postponeLeft(q.reminders) || QuestionRules.options(now, zone, expires).isEmpty())) {
-            app.questions.show(q, Layout.QUESTION, ctx.getString(R.string.q_no_postpone, QuestionRules.shortTime(expires, now, zone))); return
+            app.questions.show(q, Layout.QUESTION, mcc.app.programs.Language.resource(ctx, R.string.q_no_postpone, QuestionRules.shortTime(expires, now, zone))); return
         }
         when (intent.action) {
             ACTION_PICKER -> app.questions.show(q, Layout.PICKER)

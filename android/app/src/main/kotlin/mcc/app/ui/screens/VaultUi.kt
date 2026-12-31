@@ -75,23 +75,23 @@ fun VaultGateScreen(content: @Composable () -> Unit) {
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Icon(Icons.Filled.Lock, null, tint = MaterialTheme.colorScheme.primary)
-            Text(" Vault", style = MaterialTheme.typography.headlineSmall)
+            Text(mcc.app.programs.Language.text(" Vault"), style = MaterialTheme.typography.headlineSmall)
         }
         if (state == VaultGate.State.RESET_ONLY) { VaultResetOnly { state = app.vaultState() }; return@Column }
         if (!enrolled) {
-            Text("Create a vault password. The vault keeps your ideas on this phone.")
+            Text(mcc.app.programs.Language.text("Create a vault password. The vault keeps your ideas on this phone."))
             SectionCard {
-                Text("Important", style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.error)
+                Text(mcc.app.programs.Language.text("Important"), style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.error)
                 Text(VaultGate.WARNING, Modifier.testTag("vault_warning"), color = MaterialTheme.colorScheme.error)
             }
             VaultPasswordField(pw, "Use at least 4 characters with no upper limit. A four-digit PIN works.", Modifier.fillMaxWidth().testTag("vault_pw"))
             VaultPasswordField(pw2, "Repeat password", Modifier.fillMaxWidth().testTag("vault_pw2"))
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Checkbox(wrote, { wrote = it }, Modifier.testTag("vault_wrote"))
-                Text("I saved my password and understand that it cannot be recovered")
+                Text(mcc.app.programs.Language.text("I saved my password and understand that it cannot be recovered"))
             }
         } else {
-            Text("Enter your vault password. The vault locks when you leave Ideas or lock your phone.")
+            Text(mcc.app.programs.Language.text("Enter your vault password. The vault locks when you leave Ideas or lock your phone."))
             VaultPasswordField(pw, "Vault password", Modifier.fillMaxWidth().testTag("vault_pw"))
         }
         // Show alerts in the app even when Android notifications are muted.
@@ -136,7 +136,7 @@ private fun VaultResetOnly(onDone: () -> Unit) {
     Text(VaultGate.RESET_TEXT, Modifier.testTag("vault_reset_text"), color = MaterialTheme.colorScheme.error)
     Row(verticalAlignment = Alignment.CenterVertically) {
         Checkbox(sure, { sure = it }, Modifier.testTag("vault_reset_sure"))
-        Text("I understand that all ideas in this vault will be permanently deleted")
+        Text(mcc.app.programs.Language.text("I understand that all ideas in this vault will be permanently deleted"))
     }
-    Button(enabled = sure, modifier = Modifier.fillMaxWidth().testTag("vault_reset"), onClick = { app.vaultReset(); onDone() }) { Text("Reset") }
+    Button(enabled = sure, modifier = Modifier.fillMaxWidth().testTag("vault_reset"), onClick = { app.vaultReset(); onDone() }) { Text(mcc.app.programs.Language.text("Reset")) }
 }

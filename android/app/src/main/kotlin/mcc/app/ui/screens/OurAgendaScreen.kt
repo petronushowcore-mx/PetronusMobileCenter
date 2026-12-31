@@ -186,7 +186,7 @@ internal fun OurAgendaContent(state: OurAgendaState, refresh: () -> Unit, move: 
                         color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }
-            TextButton(onClick = execution, modifier = Modifier.testTag("board-execution")) { Text("Execution") }
+            TextButton(onClick = execution, modifier = Modifier.testTag("board-execution")) { Text(mcc.app.programs.Language.text("Execution")) }
             IconButton(onClick = refresh, enabled = !state.loading) { Icon(Icons.Filled.Refresh, "Refresh shared Agenda") }
         }
         if (state.loading) LinearProgressIndicator(Modifier.fillMaxWidth())
@@ -202,7 +202,7 @@ internal fun OurAgendaContent(state: OurAgendaState, refresh: () -> Unit, move: 
                 maxLines = if (snap == null) 6 else 2, overflow = TextOverflow.Ellipsis)
         }
         if (requestSyncPermission != null) TextButton(onClick = requestSyncPermission, modifier = Modifier.testTag("board-sync-permission")) {
-            Text("Allow Termux sync")
+            Text(mcc.app.programs.Language.text("Allow Termux sync"))
         }
         // the chats' choice questions stand first: they are what holds the work right now.
         // the first one is a whole card, the others are rows; “All” and the rows lead to the screen of the decisions
@@ -220,9 +220,9 @@ internal fun OurAgendaContent(state: OurAgendaState, refresh: () -> Unit, move: 
             }
         }
         if (snap == null) {
-            if (!state.loading) Text("No shared Agenda snapshot yet.", Modifier.padding(vertical = 8.dp))
+            if (!state.loading) Text(mcc.app.programs.Language.text("No shared Agenda snapshot yet."), Modifier.padding(vertical = 8.dp))
         } else {
-            if (snap.policyError != null) Text("Policy hints unmeasured", style = MaterialTheme.typography.labelSmall)
+            if (snap.policyError != null) Text(mcc.app.programs.Language.text("Policy hints unmeasured"), style = MaterialTheme.typography.labelSmall)
             BoardActions(look.filter.activeCount, panel.open, cards.count { it.lane() == "none" },
                 cards.any { it.canMove && it.item.quadrant == null },
                 onFilters = { panel = panel.toggle() }, onBatch = { openScreen(BoardRoutes.BATCH) }, onCreate = { creating = true })
@@ -235,7 +235,7 @@ internal fun OurAgendaContent(state: OurAgendaState, refresh: () -> Unit, move: 
                 Row(Modifier.fillMaxWidth().testTag("board-held"), verticalAlignment = Alignment.CenterVertically) {
                     Text(requestWords(r, snap) + " · sending in " + secondsLeft(r, nowMs) + " s", Modifier.weight(1f),
                         style = MaterialTheme.typography.bodySmall, maxLines = 2, overflow = TextOverflow.Ellipsis)
-                    TextButton(onClick = { cancel(r.eventId) }) { Text("Cancel") }
+                    TextButton(onClick = { cancel(r.eventId) }) { Text(mcc.app.programs.Language.text("Cancel")) }
                 }
             }
             // what the Agenda did not apply and what is still on its way is one row here; the words of
@@ -275,7 +275,7 @@ internal fun OurAgendaContent(state: OurAgendaState, refresh: () -> Unit, move: 
                                     style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                             }
                             TextButton(onClick = { unpause(row) }, enabled = state.supports(mcc.core.agenda.OurAgendaRequests.PAUSE) &&
-                                boardMovable(row, requests)) { Text("Restore") }
+                                boardMovable(row, requests)) { Text(mcc.app.programs.Language.text("Restore")) }
                         }
                     }
                 }
@@ -290,7 +290,7 @@ internal fun OurAgendaContent(state: OurAgendaState, refresh: () -> Unit, move: 
         val id = row.anchor?.takeUnless { row.anchorAmbiguous || row.withheld }
         AlertDialog(onDismissRequest = { selected = null }, title = { DialogTitle(row.boardTitle(), "our_agenda.item", maxLines = 5, overflow = TextOverflow.Ellipsis) },
             text = { Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(7.dp)) {
-                if (row.withheld) Text("Source snapshot hides the contents.") else {
+                if (row.withheld) Text(mcc.app.programs.Language.text("Source snapshot hides the contents.")) else {
                 BoardView.products(row).takeIf { it.isNotEmpty() }?.let { Text("Product · " + it.joinToString(" · ")) }
                 row.executor?.let { Text("Assignee · $it") }
                 row.waits?.let { Text("Waiting · $it") }
@@ -302,7 +302,7 @@ internal fun OurAgendaContent(state: OurAgendaState, refresh: () -> Unit, move: 
                 if (id == null) Text(if (row.anchorAmbiguous) "Multiple items share this name. Cannot move."
                     else "This item has no stable name. Cannot move.")
                 }
-            } }, confirmButton = { TextButton(onClick = { selected = null }) { Text("Close") } })
+            } }, confirmButton = { TextButton(onClick = { selected = null }) { Text(mcc.app.programs.Language.text("Close")) } })
     }
     if (creating) TextInputDialog(title = "New task", label = "What to do", confirm = "Create", singleLine = true,
         onConfirm = { t -> creating = false; if (t.isNotBlank()) create(t.trim()) }, onDismiss = { creating = false },
@@ -351,7 +351,7 @@ internal fun BoardDeadlineDialog(row: OurAgendaItem, setDeadline: (OurAgendaItem
                 }
             }
             when {
-                clearing -> Text("Clear due date?", fontWeight = FontWeight.Medium)
+                clearing -> Text(mcc.app.programs.Language.text("Clear due date?"), fontWeight = FontWeight.Medium)
                 pick != null -> {   // Show the selected time and remaining interval before requesting confirmation.
                     // Display the local rule or its read failure before confirmation.
                     if (rule == null) Text("Due date rule unchecked · " + (ruleLoad.exceptionOrNull()?.message ?: "no threshold"),
@@ -369,14 +369,14 @@ internal fun BoardDeadlineDialog(row: OurAgendaItem, setDeadline: (OurAgendaItem
                     else "Enter a positive whole number of hours or minutes.", style = MaterialTheme.typography.bodySmall)
                 else -> {
                     TextButton(onClick = { timer = true; pastPick = false }, modifier = Modifier.testTag("deadline-timer")) {
-                        Text("In hours or minutes")
+                        Text(mcc.app.programs.Language.text("In hours or minutes"))
                     }
                     choices.forEach { (label, z) -> TextButton(onClick = { chosen = z; pastPick = false }) { Text(label) } }
                     // Use the system date and time pickers for a custom deadline.
-                    TextButton(onClick = { pickDeadline(ctx, now, openHelp, { pastPick = true }) { chosen = it; pastPick = false } }) { Text("Custom date…") }
-                    if (pastPick) Text("Choose a future due date", style = MaterialTheme.typography.bodySmall,
+                    TextButton(onClick = { pickDeadline(ctx, now, openHelp, { pastPick = true }) { chosen = it; pastPick = false } }) { Text(mcc.app.programs.Language.text("Custom date…")) }
+                    if (pastPick) Text(mcc.app.programs.Language.text("Choose a future due date"), style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.error)
-                    if (row.deadlineAt != null) TextButton(onClick = { clearing = true }) { Text("Remove due date") }
+                    if (row.deadlineAt != null) TextButton(onClick = { clearing = true }) { Text(mcc.app.programs.Language.text("Remove due date")) }
                 }
             }
         } },
@@ -395,9 +395,9 @@ internal fun BoardDeadlineDialog(row: OurAgendaItem, setDeadline: (OurAgendaItem
                     pastPick = true
                 }
             }) { Text(if (clearing) "Unassign" else "Set") }
-            else TextButton(onClick = { shut() }) { Text("Cancel") }
+            else TextButton(onClick = { shut() }) { Text(mcc.app.programs.Language.text("Cancel")) }
         },
-        dismissButton = { if (timer || clearing || pick != null) TextButton(onClick = { chosen = null; clearing = false; timer = false }) { Text("Back") } })
+        dismissButton = { if (timer || clearing || pick != null) TextButton(onClick = { chosen = null; clearing = false; timer = false }) { Text(mcc.app.programs.Language.text("Back")) } })
 }
 
 /** A relative user deadline must fit the four-digit year of the board protocol. */
@@ -486,12 +486,12 @@ private fun BoardPausedPage(paused: List<OurAgendaItem>, canReturn: (OurAgendaIt
     androidx.activity.compose.BackHandler(onBack = onBack)
     Column(modifier.testTag("board-lane-full-" + LANE_PAUSED).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(4.dp)) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-            TextButton(onClick = onBack, modifier = Modifier.testTag("board-lane-back")) { Text("← Back") }
+            TextButton(onClick = onBack, modifier = Modifier.testTag("board-lane-back")) { Text(mcc.app.programs.Language.text("← Back")) }
             Text(boardLists[LANE_PAUSED].orEmpty(), Modifier.weight(1f), style = MaterialTheme.typography.labelLarge)
             Text(paused.size.toString(), Modifier.padding(start = 4.dp), style = MaterialTheme.typography.labelMedium)
         }
         BoardPanel {
-            if (paused.isEmpty()) Text("Nothing here.", style = MaterialTheme.typography.bodySmall)
+            if (paused.isEmpty()) Text(mcc.app.programs.Language.text("Nothing here."), style = MaterialTheme.typography.bodySmall)
             paused.forEach { row ->
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Column(Modifier.weight(1f)) {
@@ -500,7 +500,7 @@ private fun BoardPausedPage(paused: List<OurAgendaItem>, canReturn: (OurAgendaIt
                         Text("until " + (whenWords(row.pausedUntil, java.time.ZoneId.systemDefault()) ?: "pause ends"),
                             style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
-                    TextButton(onClick = { unpause(row) }, enabled = canReturn(row)) { Text("Restore") }
+                    TextButton(onClick = { unpause(row) }, enabled = canReturn(row)) { Text(mcc.app.programs.Language.text("Restore")) }
                 }
             }
         }

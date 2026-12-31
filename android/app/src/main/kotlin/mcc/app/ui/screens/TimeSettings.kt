@@ -1,7 +1,7 @@
 package mcc.app.ui.screens
 
 import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.ui.res.stringResource
+import mcc.app.programs.stringResource
 import mcc.app.R
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -35,7 +35,7 @@ fun TimeSettingsSection() {
         HelpTitle("Time zone", "settings.timezone")
         Text("Time zone · $zoneId (${MccTime.offset(zone, now)}) · now ${MccTime.display(now.toString(), zone, now)}",
             style = MaterialTheme.typography.bodyMedium)
-        Text("This app displays times in your selected time zone. Termux stores times in UTC.",
+        Text(mcc.app.programs.Language.text("This app displays times in your selected time zone. Termux stores times in UTC."),
             style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         Text("In Termux · " + (mccTz?.let { (it.tz ?: "unspecified") + (it.source?.let { s -> " (source · $s)" } ?: "") +
             (it.problem?.let { p -> " - $p" } ?: "") } ?: "unchecked"),
@@ -93,13 +93,13 @@ fun TzPicker(current: String, onPick: (String) -> Unit, initial: String = "") {
         OutlinedTextField(q, { q = it }, label = { mcc.app.ui.screens.FieldLabel(stringResource(R.string.ui_144)) }, singleLine = true, modifier = Modifier.fillMaxWidth())
         Text("current · $current · found · ${found.size}", style = MaterialTheme.typography.labelSmall)
         Column(Modifier.heightIn(max = 360.dp).verticalScroll(rememberScrollState())) {
-            if (found.isEmpty()) Text("Unknown zone. Try Europe/Warsaw, America/New_York or Asia/Tokyo.", style = MaterialTheme.typography.bodySmall)
+            if (found.isEmpty()) Text(mcc.app.programs.Language.text("Unknown zone. Try Europe/Warsaw, America/New_York or Asia/Tokyo."), style = MaterialTheme.typography.bodySmall)
             found.take(80).forEach { z ->
                 Text((if (z == current) "● " else "") + z + "  " + MccTime.offset(MccTime.zone(z), UiClock.now()),
                     modifier = Modifier.fillMaxWidth().clickable { onPick(z) }.padding(vertical = 10.dp),
                     style = MaterialTheme.typography.bodyMedium)
             }
-            if (found.size > 80) Text("Showing first 80. Refine your search.", style = MaterialTheme.typography.labelSmall)
+            if (found.size > 80) Text(mcc.app.programs.Language.text("Showing first 80. Refine your search."), style = MaterialTheme.typography.labelSmall)
         }
     }
 }
@@ -115,7 +115,7 @@ private fun StuckOwnDialog(current: Int, onSave: (Int) -> Unit, onDismiss: () ->
         title = { HelpTitle("Custom stall threshold", "settings.stuck") },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text("How long a task can stay at one stage before Agenda flags it as stalled.",
+                Text(mcc.app.programs.Language.text("How long a task can stay at one stage before Agenda flags it as stalled."),
                     style = MaterialTheme.typography.bodySmall)
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     OutlinedTextField(h, { h = it; why = null }, label = { FieldLabel("hours") }, singleLine = true, keyboardOptions = digits,
@@ -131,6 +131,6 @@ private fun StuckOwnDialog(current: Int, onSave: (Int) -> Unit, onDismiss: () ->
                 is mcc.core.exec.StuckThreshold.Parsed.Ok -> onSave(r.minutes)
                 is mcc.core.exec.StuckThreshold.Parsed.Bad -> why = r.why
             }
-        }) { Text("Save") } },
+        }) { Text(mcc.app.programs.Language.text("Save")) } },
         dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.ui_66)) } })
 }
